@@ -8,6 +8,11 @@ import Workflow from './components/Workflow'
 import Technologies from './components/Technologies'
 import DigitalPackage from './components/DigitalPackage'
 import Developer from './components/developer'
+import Achivement from './components/Achivement'
+import { Testimonial } from './components/Testimonial'
+import Faq from './components/Faq'
+import Talk from './components/Talk'
+import Footer from './components/Footer'
 
 const App = () => {
   return (
@@ -21,6 +26,11 @@ const App = () => {
       <Technologies/>
       <DigitalPackage/>
       <Developer/>
+      <Achivement/>
+      <Testimonial/>
+      <Faq/>
+      <Talk/>
+      <Footer/>
     </div>
   )
 }

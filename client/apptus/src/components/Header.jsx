@@ -6,10 +6,8 @@ import {
   FaInstagram,
   FaBars,
   FaTimes,
-  FaLocationArrow,
-  FaMailBulk,
-  FaPhone,
   FaArrowCircleDown,
+  FaYoutube,
 } from "react-icons/fa";
 import contactUs from "../assets/icons/contactUs.svg";
 import logo from "../assets/icons/logo.png";
@@ -22,8 +20,16 @@ import webdevelopement from "../assets/images/web_developement.jpg";
 import appdevelopement from "../assets/images/app_developement.jpg";
 import ecommercedevelopement from "../assets/images/ecommerce_developement.jpg";
 import softwaredevelopement from "../assets/images/software_developement.jpg";
+import location from "../assets/icons/location.png";
+import mail from "../assets/icons/email.png";
+import phone from "../assets/icons/phone.png";
+import { Mail } from "lucide-react";
+import email from "../assets/icons/email.svg";
+import teams from "../assets/icons/teams.svg";
+
 
 const Header = () => {
+  const [hovered, setHovered] = useState(false);
   const [open, setOpen] = useState(false);
   const [hideHeader, setHideHeader] = useState(false);
   const lastScrollY = useRef(0);
@@ -122,24 +128,24 @@ const Header = () => {
     }
   };
 
-  useEffect(() => {
-    const handleScroll = () => {
-      const currentScrollY = window.scrollY;
+  // useEffect(() => {
+  //   const handleScroll = () => {
+  //     const currentScrollY = window.scrollY;
 
-      if (currentScrollY > lastScrollY.current && currentScrollY > 100) {
-        // scrolling DOWN → hide
-        setHideHeader(true);
-      } else {
-        // scrolling UP → show
-        setHideHeader(false);
-      }
+  //     if (currentScrollY > lastScrollY.current && currentScrollY > 100) {
+  //       // scrolling DOWN → hide
+  //       setHideHeader(true);
+  //     } else {
+  //       // scrolling UP → show
+  //       setHideHeader(false);
+  //     }
 
-      lastScrollY.current = currentScrollY;
-    };
+  //     lastScrollY.current = currentScrollY;
+  //   };
 
-    window.addEventListener("scroll", handleScroll);
-    return () => window.removeEventListener("scroll", handleScroll);
-  }, []);
+  //   window.addEventListener("scroll", handleScroll);
+  //   return () => window.removeEventListener("scroll", handleScroll);
+  // }, []);
 
   return (
     <header
@@ -155,28 +161,29 @@ const Header = () => {
             <span className="hidden sm:block font-medium">Follow us on</span>
             <div className="hidden sm:block w-px h-4 bg-white/70" />
             <div className="flex items-center gap-3">
-              <FaFacebookF />
-              <FaTwitter />
-              <FaLinkedinIn />
-              <FaInstagram />
+              <a href="https://www.facebook.com"><FaFacebookF  className="w-5 h-5 bg-white rounded-4xl p-1 text-fuchsia-800 cursor-pointer"/></a>
+              <a href="https://twitter.com"><FaTwitter className="w-5 h-5 bg-white rounded-4xl p-1 text-fuchsia-800 cursor-pointer"/></a>
+              <a href="https://www.linkedin.com"><FaLinkedinIn className="w-5 h-5 bg-white rounded-4xl p-1 text-fuchsia-800 cursor-pointer"/></a>
+              <a href="https://www.instagram.com"><FaInstagram className="w-5 h-5 bg-white rounded-4xl p-1 text-fuchsia-800 cursor-pointer"/></a>
+              <a href="https://www.youtube.com"><FaYoutube className="w-5 h-5 bg-white rounded-4xl p-1 text-fuchsia-800 cursor-pointer"/></a>
             </div>
           </div>
 
           {/* Right */}
           <div className="hidden md:flex items-center gap-6">
             <div className="flex items-center gap-2">
-              <FaLocationArrow />
+              <img src={location} alt="Location" className="w-5 h-5 bg-white rounded-4xl p-1" />
               <span>Noida Sector-57</span>
             </div>
             <div className="flex items-center gap-2">
               <div className="hidden sm:block w-px h-4 bg-white/70" />
-              <FaMailBulk />
+              <img src={mail} alt="Location" className="w-5 h-5 bg-white rounded-4xl p-1" />
               <span>info@shahwaz.com</span>
             </div>
             <div className="flex items-center gap-2">
               <div className="hidden sm:block w-px h-4 bg-white/70" />
-              <FaPhone />
-              <span>+91 98765 43210</span>
+              <img src={phone} alt="Location" className="w-5 h-5 bg-white rounded-4xl p-1" />
+              <span>+91 8504061727</span>
             </div>
           </div>
         </div>
@@ -184,7 +191,7 @@ const Header = () => {
 
       {/* ================= MAIN HEADER ================= */}
       <div className="w-full bg-white shadow relative">
-        <div className="max-w-8xl mx-auto px-6 md:px-12 lg:px-20 xl:px-28 py-4 flex justify-between items-center">
+        <div className="max-w-8xl mx-auto px-6 md:px-12 lg:px-20 xl:px-28 py-1 flex justify-between items-center">
           {/* Logo */}
           <div className="text-2xl font-bold tracking-wide">
             <img src={logo} className="h-12" />
@@ -192,7 +199,6 @@ const Header = () => {
 
           {/* ================= DESKTOP NAV ================= */}
           <nav className="hidden lg:flex items-center gap-8 font-medium text-gray-700">
-            {/* <a className="hover:text-fuchsia-800 cursor-pointer">INSIGHTS</a> */}
 
             {/* ===== MEGA MENU ===== */}
             <div
@@ -451,9 +457,84 @@ const Header = () => {
             <a className="hover:text-fuchsia-800 cursor-pointer">DESIGN</a>
             <a className="hover:text-fuchsia-800 cursor-pointer">PORTFOLIO</a>
             <a className="hover:text-fuchsia-800 cursor-pointer">CONTACT</a>
-            <div>
-              <img src={contactUs} alt="Development" className="w-full h-20" />
+            <div
+            className="relative w-fit"
+            onMouseEnter={() => setHovered(true)}
+            onMouseLeave={() => setHovered(false)}
+          >
+            {/* IMAGE */}
+            <img
+              src={contactUs}
+              alt="Development"
+              className="w-full h-20 object-cover rounded-lg cursor-pointer"
+            />
+
+            {/* CARD */}
+            <div
+              className={`
+                absolute top-22 right-0 w-80
+                bg-white shadow-2xl rounded-xl p-6
+                transition-all duration-300
+                ${
+                  hovered
+                    ? "opacity-100 translate-y-0 pointer-events-auto"
+                    : "opacity-0 -translate-y-4 pointer-events-none"
+                }
+                z-50
+              `}
+            >
+              <h3 className="text-xl font-bold mb-2 text-fuchsia-800">
+                Let’s Connect With Us!
+              </h3>
+
+              <p className="text-gray-600 mb-4 text-sm leading-relaxed">
+                Looking for a custom app, software, or web app to take your business to
+                the next level? We specialize in custom business solutions.
+              </p>
+
+              <div className="space-y-3 text-sm text-gray-700">
+                <div className="flex gap-2">
+                  <img src={email} size={16} className="text-fuchsia-800 mt-1" />
+                  <div>
+                    <p className="font-semibold">FOR DEVELOPMENT ENQUIRY</p>
+                    <a href="mailto:info@apptus.com" className="text-fuchsia-800">
+                      info@apptus.com
+                    </a>
+                  </div>
+                </div>
+
+                <div className="flex gap-2">
+                  <img src={email} size={16} className="text-fuchsia-800 mt-1" />
+                  <div>
+                    <p className="font-semibold">FOR RESOURCES ENQUIRY</p>
+                    <a href="mailto:faizan@apptus.com" className="text-fuchsia-800">
+                      faizan@apptus.com
+                    </a>
+                  </div>
+                </div>
+
+                <div className="flex gap-2">
+                  <img src={teams} size={16} className="text-fuchsia-800 mt-1 h-10 w-10" />
+                  <div>
+                    <p className="font-semibold">OFFICIAL TEAMS ID</p>
+                    <span className="text-fuchsia-800">
+                      business.apptus@gmail.com
+                    </span>
+                  </div>
+                </div>
+              </div>
+
+              <button className="mt-4 w-full px-4 py-2 cursor-pointer bg-fuchsia-800 text-white rounded-full hover:bg-fuchsia-900">
+                <a
+                  href="tel:+918504061727"
+                >
+                  Let’s Connect to Talk
+                </a>
+              </button>
             </div>
+            </div>
+
+            
           </nav>
 
           {/* ================= MOBILE BUTTON ================= */}

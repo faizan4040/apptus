@@ -1,7 +1,36 @@
-import React from 'react'
+import React, { useEffect, useState } from 'react'
 import Home from "../assets/images/home.png"
 
 const Herosection = () => {
+
+  // 🔹 COUNTER STATES (ADDED)
+  const [experience, setExperience] = useState(0)
+  const [products, setProducts] = useState(0)
+  const [projects, setProjects] = useState(0)
+
+  // 🔹 COUNTING ANIMATION (ADDED)
+  useEffect(() => {
+    countUp(8, setExperience, 1000)
+    countUp(25, setProducts, 1200)
+    countUp(100, setProjects, 1500)
+  }, [])
+
+  const countUp = (target, setter, duration) => {
+    let start = 0
+    const startTime = performance.now()
+
+    const animate = (currentTime) => {
+      const progress = Math.min((currentTime - startTime) / duration, 1)
+      const value = Math.floor(progress * target)
+      setter(value)
+
+      if (progress < 1) {
+        requestAnimationFrame(animate)
+      }
+    }
+
+    requestAnimationFrame(animate)
+  }
 
   return (
     <section className="relative max-w-8xl mx-auto overflow-hidden bg-fuchsia-100 py-52 -mb-12">
@@ -22,53 +51,56 @@ const Herosection = () => {
         <div>
 
           <div className="space-y-1">
-            <div className="h-1 w-90 bg-fuchsia-800" />
+            <div className="h-1 w-118 bg-fuchsia-800" />
 
             <p className="font-bold text-black">
-                Trusted <span className='text-fuchsia-800 font-bold'>Website</span>  & <span className='text-fuchsia-800 font-bold'>Apps</span> Development Company
+              Trusted <span className='text-fuchsia-800 font-bold'>Website</span> &{" "}
+              <span className='text-fuchsia-800 font-bold'>Apps</span> Development Company for the AI Era
             </p>
 
-           <div className="h-1 w-90 bg-fuchsia-800" />
-            </div>
-
+            <div className="h-1 w-118 bg-fuchsia-800" />
+          </div>
 
           <h2 className="text-4xl mt-8 lg:text-5xl font-bold text-gray-900 leading-tight">
             We Turn Your Vision <br /> Into Reality
           </h2>
 
           <p className="mt-6 text-lg text-gray-600 max-w-xl">
-            We design and develop modern websites and apps, with AI-powered
-            features to elevate your business.
+            We turn your vision into reality crafting modern, responsive websites and apps powered by AI to supercharge your business growth.
           </p>
-           <div className="h-1 w-99 bg-fuchsia-800 mt-2" />
+
+          <div className="h-1 w-99 bg-fuchsia-800 mt-2" />
 
           {/* STATS */}
-         <div className="mt-4 flex items-center max-w-md -ml-10">
+          <div className="mt-4 flex items-center max-w-md -ml-10">
             {/* Experience */}
             <div className="flex-1 text-center">
-                <h3 className="text-3xl font-bold text-fuchsia-800">8</h3>
-                <p className="text-sm text-gray-600 mt-1">Experience</p>
+              <h3 className="text-3xl font-bold text-fuchsia-800">
+                {experience}
+              </h3>
+              <p className="text-sm text-gray-600 mt-1">Experience</p>
             </div>
 
-            {/* Divider */}
             <div className="hidden sm:block w-px h-16 bg-fuchsia-800" />
 
             {/* Products */}
             <div className="flex-1 text-center">
-                <h3 className="text-3xl font-bold text-fuchsia-800">25</h3>
-                <p className="text-sm text-gray-600 mt-1">Products</p>
+              <h3 className="text-3xl font-bold text-fuchsia-800">
+                {products}
+              </h3>
+              <p className="text-sm text-gray-600 mt-1">Products</p>
             </div>
 
-            {/* Divider */}
             <div className="hidden sm:block w-px h-16 bg-fuchsia-800" />
 
             {/* Projects */}
             <div className="flex-1 text-center">
-                <h3 className="text-3xl font-bold text-fuchsia-800">100+</h3>
-                <p className="text-sm text-gray-600 mt-1">Projects Done</p>
+              <h3 className="text-3xl font-bold text-fuchsia-800">
+                {projects}+
+              </h3>
+              <p className="text-sm text-gray-600 mt-1">Projects Done</p>
             </div>
-            </div>
-
+          </div>
 
           {/* CTA */}
           <button
@@ -82,7 +114,7 @@ const Herosection = () => {
               hover:bg-fuchsia-900
             "
           >
-            Get a Free Quote
+            Hire Developer
           </button>
 
         </div>
@@ -90,15 +122,14 @@ const Herosection = () => {
         {/* RIGHT IMAGE */}
         <div className="relative">
           <img
-            src={Home} // replace with your image
+            src={Home}
             alt="Vision Illustration"
-            className="w-full h-auto "
+            className="w-full h-auto"
           />
         </div>
       </div>
     </section>
-  );
-};
-
+  )
+}
 
 export default Herosection
