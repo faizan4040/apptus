@@ -8,8 +8,7 @@ const faqs = [
       "The app development process starts with understanding your idea, followed by planning, design, development, testing, and finally deployment.",
   },
   {
-    question:
-      "What Are the Different Types of Apps which Mobulous Can Develop?",
+    question: "What Are the Different Types of Apps which Mobulous Can Develop?",
     answer:
       "We develop native apps, hybrid apps, web apps, enterprise apps, and on-demand solutions for various industries.",
   },
@@ -47,53 +46,51 @@ const Faq = () => {
   };
 
   return (
-    <section className="py-20 bg-fuchsia-100">
-      {/* Heading */}
-      <div className="text-center mb-12">
-        <h2 className="text-4xl font-bold font-serif">
+    <section className="py-12 sm:py-16 lg:py-20 bg-fuchsia-100">
+      <div className="text-center mb-10 px-4">
+        <h2 className="text-2xl sm:text-3xl lg:text-4xl font-bold font-serif">
           Frequently Asked <span className="text-fuchsia-800">Questions</span>
         </h2>
       </div>
 
-      {/* FAQ List */}
-      <div className="max-w-7xl mx-auto px-4 space-y-4">
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 space-y-4">
         {faqs.map((faq, index) => (
           <div
             key={index}
-            className="bg-white shadow-sm rounded-4xl overflow-hidden transition-all"
+            className="bg-white shadow rounded-2xl overflow-hidden transition-all"
           >
-            {/* Question */}
             <button
               onClick={() => toggleFaq(index)}
-              className="w-full flex items-center justify-between px-6 py-5 text-left"
+              className="w-full flex items-center justify-between gap-4 px-4 sm:px-6 py-4 sm:py-5"
             >
-              <span className="font-semibold text-gray-900">
+              <span className="font-semibold text-gray-900 text-sm sm:text-base lg:text-lg">
                 {faq.question}
               </span>
-              {openIndex === index ? (
-                <X className="w-8 h-8 text-white bg-fuchsia-800 rounded-4xl" />
-              ) : (
-                <Plus className="w-8 h-8 text-white bg-fuchsia-800 rounded-4xl" />
-              )}
+
+              <span className="flex items-center justify-center rounded-full bg-fuchsia-800 
+                p-1 sm:p-1.5 md:p-2 lg:p-2.5 transition-transform duration-200">
+                {openIndex === index ? (
+                  <X className="w-4 h-4 sm:w-5 sm:h-5 md:w-6 md:h-6 lg:w-7 lg:h-7 text-white" />
+                ) : (
+                  <Plus className="w-4 h-4 sm:w-5 sm:h-5 md:w-6 md:h-6 lg:w-7 lg:h-7 text-white" />
+                )}
+              </span>
             </button>
 
-            {/* Curved thin line */}
-            <div className="h-px bg-linear-to-r from-transparent via-gray-300 to-transparent" />
+            <div className="h-px bg-gradient-to-r from-transparent via-gray-300 to-transparent" />
 
-            {/* Answer */}
             <div
-              className={`px-6 overflow-hidden transition-all duration-300 ${
-                openIndex === index ? "max-h-96 py-4" : "max-h-0"
+              className={`px-4 sm:px-6 overflow-hidden transition-all duration-300 ${
+                openIndex === index ? "max-h-96 py-3 sm:py-4" : "max-h-0"
               }`}
             >
-              <div className="text-gray-700 text-sm leading-relaxed">
+              <div className="text-gray-700 text-sm sm:text-base leading-relaxed">
                 {faq.answer}
               </div>
             </div>
 
-            {/* Bottom curved thin line */}
             {openIndex === index && (
-              <div className="h-px bg-linear-to-r from-transparent via-gray-300 to-transparent" />
+              <div className="h-px bg-gradient-to-r from-transparent via-gray-300 to-transparent" />
             )}
           </div>
         ))}

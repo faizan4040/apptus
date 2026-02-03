@@ -33,11 +33,11 @@ const Herosection = () => {
   }
 
   return (
-    <section className="relative max-w-8xl mx-auto overflow-hidden bg-fuchsia-100 py-52 -mb-12">
+    <section className="relative max-w-8xl mx-auto overflow-hidden bg-fuchsia-100 py-32 -mb-12">
       {/* Decorative Triangle */}
       <div
         className="
-          absolute top-2 left-0
+          absolute -top-10 left-0
           w-80 h-340
           bg-fuchsia-200
           rotate-245
@@ -103,19 +103,28 @@ const Herosection = () => {
           </div>
 
           {/* CTA */}
-          <button
-            className="
-              mt-10 inline-flex items-center justify-center
-              rounded-full bg-fuchsia-800 px-16 py-2
-              text-white font-semibold cursor-pointer
-              transition-all duration-300
-              shadow-[0_0_20px_rgba(134,25,143,0.6)]
-              hover:shadow-[0_0_35px_rgba(134,25,143,0.9)]
-              hover:bg-fuchsia-900
-            "
-          >
-            Hire Developer
-          </button>
+          <div className='py-12'>
+            <button className="relative cursor-pointer overflow-hidden border-2 border-fuchsia-800 px-8 py-3 rounded-3xl font-semibold text-fuchsia-800 group transition-colors duration-300">
+    
+    {/* Text */}
+    <span className="relative z-10 transition-colors duration-300 group-hover:text-white">
+    Hire Developer
+    </span>
+
+    {/* Diagonal Gradient Layer */}
+    <span
+      className="
+        absolute inset-[-150%]
+        bg-linear-to-tr from-fuchsia-700 via-fuchsia-800 to-purple-700
+        transform rotate-45 scale-0
+        transition-transform duration-700 ease-[cubic-bezier(.22,1,.36,1)]
+        group-hover:scale-100 
+      "
+    ></span>
+
+  </button>
+          </div>
+          
 
         </div>
 

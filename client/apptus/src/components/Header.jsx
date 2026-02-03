@@ -26,6 +26,7 @@ import phone from "../assets/icons/phone.png";
 import { Mail } from "lucide-react";
 import email from "../assets/icons/email.svg";
 import teams from "../assets/icons/teams.svg";
+import { Link } from "react-router-dom";
 
 
 const Header = () => {
@@ -193,9 +194,9 @@ const Header = () => {
       <div className="w-full bg-white shadow relative">
         <div className="max-w-8xl mx-auto px-6 md:px-12 lg:px-20 xl:px-28 py-1 flex justify-between items-center">
           {/* Logo */}
-          <div className="text-2xl font-bold tracking-wide">
+          <Link to='/' className="text-2xl font-bold tracking-wide">
             <img src={logo} className="h-12" />
-          </div>
+          </Link>
 
           {/* ================= DESKTOP NAV ================= */}
           <nav className="hidden lg:flex items-center gap-8 font-medium text-gray-700">
@@ -454,9 +455,9 @@ const Header = () => {
               </div>
             </div>
 
-            <a className="hover:text-fuchsia-800 cursor-pointer">DESIGN</a>
-            <a className="hover:text-fuchsia-800 cursor-pointer">PORTFOLIO</a>
-            <a className="hover:text-fuchsia-800 cursor-pointer">CONTACT</a>
+            <Link to='/design' className="hover:text-fuchsia-800 cursor-pointer">DESIGN</Link>
+            <Link to='/portfolio' className="hover:text-fuchsia-800 cursor-pointer">PORTFOLIO</Link>
+            <Link  to="/contactus" className="hover:text-fuchsia-800 cursor-pointer">CONTACT</Link>
             <div
             className="relative w-fit"
             onMouseEnter={() => setHovered(true)}

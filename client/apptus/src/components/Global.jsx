@@ -21,7 +21,7 @@ const logos = [
 
 const Global = () => {
   return (
-    <section className="w-full px-6 md:px-24 py-16">
+    <section className="w-full px-6 md:px-24 py-16 background-attachment-fixed">
 
       {/* Top Right Heading */}
       <div className="flex justify-end mb-6 mr-12">
@@ -35,7 +35,7 @@ const Global = () => {
         <img
           src={worldImg}
           alt="Global Presence"
-          className="w-full max-w-6xl h-75 object-contain"
+          className="w-full max-w-7xl h-75 object-contain"
         />
       </div>
 

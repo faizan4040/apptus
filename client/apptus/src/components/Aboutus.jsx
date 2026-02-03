@@ -14,8 +14,8 @@ const Aboutus = () => {
       {/* 🔶 TOP DIAGONAL LAYERS */}
       <div className="absolute top-0 left-0 w-full h-64 z-10">
         <div
-          className="absolute top-24  left-0 w-180 h-full bg-fuchsia-200"
-          style={{ clipPath: "polygon(0 60%, 100% 0, 100% 40%, 0 70%)" }}
+          className="absolute top-20  left-0 w-180 h-full bg-fuchsia-200"
+          style={{ clipPath: "polygon(0 60%, 100% 0, 100% 100000%, 0 70%)" }}
         />
         <div
           className="absolute top-25  -left-1 w-220 h-full bg-fuchsia-800 opacity-80"
@@ -33,7 +33,7 @@ const Aboutus = () => {
         <div className="max-w-7xl mx-auto px-6">
 
           {/* ===== ABOUT US ROW ===== */}
-          <div className="grid md:grid-cols-2 gap-12 items-center mb-24">
+          <div className="grid md:grid-cols-2 gap-12 items-center mb-24 ">
             {/* LEFT IMAGE */}
             <div>
               <img
@@ -98,24 +98,43 @@ const Aboutus = () => {
             </div>
 
             {/* RIGHT COUNTERS */}
-            <div className="grid grid-cols-2 gap-8 text-center">
-              {[
-                { value: "150+", label: "Projects" },
-                { value: "100+", label: "Clients" },
-                { value: "80+", label: "Experts" },
-                { value: "6+", label: "Years Experience" },
-              ].map((item, i) => (
-                <div
-                  key={i}
-                  className="bg-white rounded-xl shadow-lg p-6"
-                >
-                  <h4 className="text-4xl font-bold text-fuchsia-800">
-                    {item.value}
-                  </h4>
-                  <p className="text-gray-600 mt-2">{item.label}</p>
-                </div>
-              ))}
-            </div>
+          {/* RIGHT COUNTERS — PLUS (+) STYLE SMALL, NO BORDER */}
+<div className="relative w-full max-w-sm mx-auto aspect-square">
+
+  {/* CENTER LINES */}
+  <div className="absolute inset-0 flex items-center justify-center">
+    {/* horizontal */}
+    <div className="absolute top-1/2 left-0 w-full h-[1.5px] bg-gray-300 -translate-y-1/2"></div>
+    {/* vertical */}
+    <div className="absolute left-1/2 top-0 h-full w-[1.5px] bg-gray-300 -translate-x-1/2"></div>
+  </div>
+
+  {/* 2x2 GRID */}
+  <div className="grid grid-cols-2 grid-rows-2 h-full text-center">
+
+    <div className="flex flex-col items-center justify-center p-4">
+      <h4 className="text-3xl font-bold text-fuchsia-800">150+</h4>
+      <p className="text-gray-600 text-sm mt-1">Projects</p>
+    </div>
+
+    <div className="flex flex-col items-center justify-center p-4">
+      <h4 className="text-3xl font-bold text-fuchsia-800">100+</h4>
+      <p className="text-gray-600 text-sm mt-1">Clients</p>
+    </div>
+
+    <div className="flex flex-col items-center justify-center p-4">
+      <h4 className="text-3xl font-bold text-fuchsia-800">80+</h4>
+      <p className="text-gray-600 text-sm mt-1">Experts</p>
+    </div>
+
+    <div className="flex flex-col items-center justify-center p-4">
+      <h4 className="text-3xl font-bold text-fuchsia-800">6+</h4>
+      <p className="text-gray-600 text-sm mt-1">Years Experience</p>
+    </div>
+
+  </div>
+</div>
+
           </div>
 
           {/* ===== SERVICES GRID ===== */}

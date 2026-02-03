@@ -6,72 +6,82 @@ import icon3 from "../assets/icons/icons3.png";
 import icon4 from "../assets/icons/icons4.png";
 import icon5 from "../assets/icons/icons5.png";
 
-// 🔹 background decorative element
 import bgElement from "../assets/icons/workshadow.png";
 
 const Workflow = () => {
   return (
     <section className="relative w-full overflow-hidden">
 
-      {/* 🔶 TOP DIAGONAL LAYERS */}
-      <div className="absolute top-7 left-0 w-full h-64 z-10">
+      {/* TOP DIAGONAL LAYER */}
+      {/* <div className="absolute top-4 sm:top-7 left-0 w-full h-48 sm:h-64 z-10">
+        <div
+          className="absolute left-0 w-full h-full bg-fuchsia-200"
+          style={{
+            clipPath:
+              "polygon(0 65%, 100% 0, 100% 40%, 0 85%)" // mobile safe
+          }}
+        />
+      </div> */}
+
+      <div className="absolute top-16 left-0 w-full h-64 z-10">
         <div
           className="absolute left-0 w-180 h-full bg-fuchsia-200"
-          style={{ clipPath: "polygon(0 50%, 100% 0, 100% 40%, 0 70%)" }}
+          style={{ clipPath: "polygon(0 45%, 100% 0, 100% 40%, 0 70%)" }}
         />
       </div>
 
-      {/* 🔷 MAIN DIAGONAL SECTION */}
+      {/* MAIN DIAGONAL SECTION */}
       <div
-        className="relative bg-fuchsia-800 pt-40 pb-24 z-10"
-        style={{ clipPath: "polygon(0 20%, 100% 0, 100% 90%, 0 100%)" }}
+        className="relative bg-fuchsia-800 pt-28 sm:pt-40 pb-16 sm:pb-24 z-10"
+        style={{
+          clipPath:
+            "polygon(0 20%, 100% 0, 100% 90%, 0 100%)" // mobile safe shape
+        }}
       >
-        {/* 🔹 BACKGROUND ELEMENT IMAGE */}
+        {/* BACKGROUND IMAGE */}
         <img
           src={bgElement}
           alt=""
-          aria-hidden="true"
           className="
             absolute
             top-1/2 right-0
             -translate-y-1/2
-            w-125
+            w-56 sm:w-80 lg:w-lg
             opacity-10
             pointer-events-none
             z-0
           "
         />
 
-        {/* CONTENT */}
-        <div className="relative max-w-7xl mx-auto px-6 z-10">
+        <div className="relative max-w-7xl mx-auto px-4 sm:px-6 z-10">
 
-          {/* ===== HEADING ===== */}
-          <div className="text-center mb-20">
-            <h2 className="text-4xl text-white font-bold font-serif">
+          {/* HEADING */}
+          <div className="text-center mb-10 sm:mb-20 px-2">
+            <h2 className="text-2xl sm:text-4xl text-white font-bold font-serif leading-snug">
               Our <span className="text-white">Work Flow</span>
             </h2>
-            <p className="text-white mt-4 text-xl max-w-3xl mx-auto">
+            <p className="text-white mt-3 sm:mt-4 text-sm sm:text-xl max-w-3xl mx-auto leading-relaxed">
               A simple and transparent process to deliver high-quality digital solutions.
             </p>
           </div>
 
-          {/* ===== CONTENT ===== */}
-          <div className="grid md:grid-cols-2 gap-16 items-center">
+          {/* CONTENT GRID */}
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-10 sm:gap-16 items-center">
 
             {/* LEFT IMAGE */}
             <div className="flex justify-center">
               <img
                 src={workflowImg}
                 alt="Workflow"
-                className="h-110 w-110"
+                className="w-64 sm:w-96 lg:w-md h-auto"
               />
             </div>
 
-            {/* RIGHT FLOW */}
-            <div className="relative flex flex-col gap-10">
+            {/* RIGHT PROCESS LIST */}
+            <div className="relative flex flex-col gap-8 sm:gap-10">
 
               {/* DOTTED LINE */}
-              <div className="absolute left-7 top-0 h-full border-l-2 border-dotted border-white/40" />
+              <div className="absolute left-6 sm:left-7 top-0 h-full border-l-2 border-dotted border-white/40" />
 
               {[
                 {
@@ -100,13 +110,13 @@ const Workflow = () => {
                   desc: "We provide ongoing updates, improvements, and long-term technical support."
                 }
               ].map((item, i) => (
-                <div key={i} className="relative flex gap-5 items-start">
+                <div key={i} className="relative flex gap-4 sm:gap-5 items-start">
 
                   {/* ICON */}
                   <div
                     className="
                       flex items-center justify-center
-                      w-14 h-14
+                      w-10 h-10 sm:w-14 sm:h-14
                       rounded-full
                       bg-white
                       ring-2 ring-white
@@ -117,16 +127,16 @@ const Workflow = () => {
                     <img
                       src={item.icon}
                       alt={item.title}
-                      className="w-6 h-6 object-contain"
+                      className="w-5 h-5 sm:w-6 sm:h-6 object-contain"
                     />
                   </div>
 
                   {/* TEXT */}
                   <div>
-                    <h4 className="text-xl font-semibold text-white">
+                    <h4 className="text-lg sm:text-xl font-semibold text-white">
                       {item.title}
                     </h4>
-                    <p className="text-white/80 text-lg leading-relaxed mt-1">
+                    <p className="text-white/80 text-sm sm:text-lg leading-relaxed mt-1">
                       {item.desc}
                     </p>
                   </div>
