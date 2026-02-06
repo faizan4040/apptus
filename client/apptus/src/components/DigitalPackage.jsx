@@ -24,17 +24,35 @@ const packages = [
 
 const DigitalPackage = () => {
   return (
-    <section className="py-20">
+   <section
+      className="
+        relative py-28
+        bg-linear-to-br
+        from-[#3b0a45] via-[#6b1f7b] to-[#a855f7]
+      "
+    >
       <div className="max-w-7xl mx-auto px-4">
 
         {/* HEADING */}
-        <div className="text-center max-w-3xl mx-auto mb-14">
-          <h2 className="text-4xl font-bold font-serif">
-            Digital <span className="text-fuchsia-800">Packages</span>
+        <div className="text-center max-w-6xl mx-auto mb-18">
+
+          {/* Eyebrow */}
+          <p className="uppercase tracking-widest text-3xl font-semibold text-fuchsia-200">
+            Complete Digital Package
+          </p>
+
+          {/* Main Heading */}
+          <h2 className="text-4xl md:text-4xl font-bold font-serif text-white mt-3">
+            Transforming Industries Through Expertise
           </h2>
-          <p className="text-gray-600 text-lg mt-4">
-            We specialize in state-of-the-art software, mobile apps, and effective
-            digital marketing strategies to keep your business ahead.
+
+          {/* Description */}
+          <p className="text-white/80 text-lg mt-6 leading-relaxed">
+            At <span className="font-semibold text-white">Apptus Technologies</span>, 
+            we drive innovation and growth through our deep expertise and innovative
+            solutions. We help businesses tackle challenges, embrace change, and
+            discover new opportunities across technology, marketing, and design,
+            enabling impactful results and transforming possibilities.
           </p>
         </div>
 
@@ -42,38 +60,65 @@ const DigitalPackage = () => {
         <div className="flex flex-wrap justify-center gap-6">
 
           {packages.map((item, i) => (
-            <div
-              key={i}
+           <div
+            key={i}
+            className="
+              group
+              relative
+              w-full
+              sm:w-[calc(50%-12px)]
+              lg:w-[calc(20%-19.2px)]
+              max-w-64
+              rounded-2xl
+              bg-linear-to-br from-purple-600 via-fuchsia-600 to-indigo-600
+              shadow-lg
+              hover:shadow-2xl
+              transition-all duration-300
+              p-6
+              text-center
+              hover:-translate-y-2
+              overflow-hidden
+            "
+          >
+            {/* SHINE LAYER */}
+            <span
               className="
-                w-full
-                sm:w-[calc(50%-12px)]
-                lg:w-[calc(20%-19.2px)]
-                max-w-[260px]
-                bg-fuchsia-200
-                rounded-xl
-                shadow-md
-                hover:shadow-xl
-                transition-all duration-300
-                p-6
-                text-center
+                pointer-events-none
+                absolute
+                top-[-50%]
+                left-[-50%]
+                w-[200%]
+                h-[200%]
+                bg-linear-to-r
+                from-transparent
+                via-white/60
+                to-transparent
+                rotate-45
+                -translate-x-full
+                group-hover:translate-x-full
+                transition-transform
+                duration-1200
+                ease-in-out
               "
-            >
-              {/* ICON */}
-              <div className="flex justify-center mb-4">
-                <div className="w-16 h-16 rounded-full bg-gray-100 flex items-center justify-center">
-                  <img
-                    src={item.icon}
-                    alt={item.title}
-                    className="w-8 h-8 object-contain"
-                  />
-                </div>
-              </div>
+            />
 
-              {/* TEXT */}
-              <h4 className="text-lg font-semibold text-gray-900">
-                {item.title}
-              </h4>
+            {/* ICON */}
+            <div className="relative z-10 flex justify-center mb-4">
+              <div className="w-16 h-16 rounded-full bg-white backdrop-blur flex items-center justify-center shadow-inner">
+                <img
+                  src={item.icon}
+                  alt={item.title}
+                  className="w-8 h-8 object-contain"
+                />
+              </div>
             </div>
+
+            {/* TITLE */}
+            <h4 className="relative z-10 text-lg font-semibold text-white">
+              {item.title}
+            </h4>
+          </div>
+
           ))}
 
         </div>

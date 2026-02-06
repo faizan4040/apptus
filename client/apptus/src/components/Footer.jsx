@@ -1,8 +1,21 @@
 import { ArrowRight, MapPin, Mail, Phone } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
 import { FaInstagram, FaLinkedin, FaTwitter, FaYoutube } from "react-icons/fa";
 import { Link } from "react-router-dom";
 
 const Footer = () => {
+
+  const [open, setOpen] = useState(false);
+  const inputRef = useRef(null);
+
+  useEffect(() => {
+    if (open) {
+      inputRef.current?.focus();
+    }
+  }, [open]);
+
+
+
   const quickLinks = [
     { name: "Home", href: "/" },
     { name: "About Us", href: "/about" },
@@ -21,36 +34,65 @@ const Footer = () => {
     { name: "Privacy Policy", href: "/privacy-policy" },
   ];
 
+  
+
   return (
-    <footer className="relative bg-gray-200 pt-24 -mt-20 overflow-hidden">
+    <footer className="relative bg-black pt-24 -mt-20 overflow-hidden">
 
   {/* MAIN FOOTER CONTENT */}
   <div className="relative z-10 max-w-7xl mx-auto px-6 lg:px-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-14">
 
     {/* BRAND */}
     <div className="lg:pr-6">
-      <h2 className="text-2xl font-bold text-black mb-4">APPTUS</h2>
-      <p className="text-sm leading-relaxed text-black/90">
+      <h2 className="text-2xl font-bold text-white mb-4">APPTUS</h2>
+      <p className="text-sm leading-relaxed text-white/90">
         Sed ante est, euismod nec varius sit amet, mattis a justo.
         Suspendisse potenti sed dapibus vehicula libero.
       </p>
 
-      <div className="mt-8 flex w-full max-w-md">
+        <div className="mt-8">
+      <div
+        className={`
+          flex items-center overflow-hidden
+          transition-all duration-500 ease-in-out
+          ${open ? "w-full max-w-md" : "w-14"}
+        `}
+      >
+        {/* INPUT */}
         <input
+          ref={inputRef}
           type="email"
           placeholder="Your e-mail"
-          className="flex-1 px-4 py-3 text-gray-900 outline-none rounded-l-lg bg-fuchsia-200 focus:ring-2 focus:ring-fuchsia-700"
+          className={`
+            bg-fuchsia-200 text-black outline-none
+            transition-all duration-500 ease-in-out
+            ${open ? "w-full px-4 py-3 opacity-100" : "w-0 px-0 py-0 opacity-0"}
+            rounded-l-lg
+          `}
         />
-        <button className="px-5 py-3 bg-fuchsia-800 text-white rounded-r-lg hover:bg-fuchsia-900 transition">
+
+        {/* BUTTON */}
+        <button
+          onClick={() => setOpen(prev => !prev)}
+          className="
+            w-14 h-14 flex items-center justify-center
+            bg-fuchsia-800 text-white
+            rounded-lg
+            hover:bg-fuchsia-900
+            transition-colors duration-300
+            shrink-0 cursor-pointer
+          "
+        >
           <ArrowRight />
         </button>
       </div>
     </div>
+    </div>
 
     {/* QUICK LINKS */}
     <div>
-      <h3 className="text-lg font-semibold text-black mb-5">Quick Links</h3>
-      <ul className="space-y-3 text-sm text-black/90">
+      <h3 className="text-lg font-semibold text-white mb-5">Quick Links</h3>
+      <ul className="space-y-3 text-sm text-white">
         {quickLinks.map((item, i) => (
           <li key={i} className="flex items-center gap-2 hover:text-fuchsia-800 transition">
             <ArrowRight size={14} />
@@ -62,8 +104,8 @@ const Footer = () => {
 
     {/* COMMUNITY */}
     <div>
-      <h3 className="text-lg font-semibold text-black mb-5">Community</h3>
-      <ul className="space-y-3 text-sm text-black/90">
+      <h3 className="text-lg font-semibold text-white mb-5">Community</h3>
+      <ul className="space-y-3 text-sm text-white/90">
         {communityLinks.map((item, i) => (
           <li key={i} className="flex items-center gap-2 hover:text-fuchsia-800 transition">
             <ArrowRight size={14} />
@@ -75,11 +117,11 @@ const Footer = () => {
 
     {/* CONTACT INFO */}
     <div className="lg:pl-4">
-      <h3 className="text-lg font-semibold text-black mb-6">
+      <h3 className="text-lg font-semibold text-white mb-6">
         Contact Information
       </h3>
 
-      <div className="space-y-4 text-sm text-black/90 ">
+      <div className="space-y-4 text-sm text-white/90 ">
         <div className="flex items-start gap-4">
           <div className="w-10 h-10 rounded-full border-2 border-dotted border-fuchsia-800 flex items-center justify-center">
             <MapPin size={18} className="text-fuchsia-800" />

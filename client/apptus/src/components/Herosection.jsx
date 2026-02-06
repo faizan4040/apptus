@@ -3,12 +3,12 @@ import Home from "../assets/images/home.png"
 
 const Herosection = () => {
 
-  // 🔹 COUNTER STATES (ADDED)
+
   const [experience, setExperience] = useState(0)
   const [products, setProducts] = useState(0)
   const [projects, setProjects] = useState(0)
 
-  // 🔹 COUNTING ANIMATION (ADDED)
+
   useEffect(() => {
     countUp(8, setExperience, 1000)
     countUp(25, setProducts, 1200)
