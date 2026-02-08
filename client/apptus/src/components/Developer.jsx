@@ -1,111 +1,100 @@
 import React from "react";
 
-// replace with your real images
+// Images
 import devImg1 from "../assets/images/webdev.png";
 import devImg2 from "../assets/images/hireuiux.png";
 
 const Developer = () => {
   return (
-    <section className="py-20 bg-white">
-      <div className="max-w-7xl mx-auto px-4 space-y-24">
-        {/* ===== SECTION 1 ===== */}
-        <div className="grid lg:grid-cols-2 gap-12 items-center">
+    <section className="relative py-28 bg-linear-to-b from-white to-fuchsia-50 overflow-hidden">
+      
+      {/* BACKGROUND GLOWS */}
+      <div className="absolute -top-40 -left-40 w-96 h-96 bg-fuchsia-400/20 blur-3xl rounded-full" />
+      <div className="absolute -bottom-40 -right-40 w-96 h-96 bg-purple-400/20 blur-3xl rounded-full" />
+
+      <div className="relative max-w-7xl mx-auto px-6 space-y-32">
+
+        {/* ================= SECTION 1 ================= */}
+        <div className="grid lg:grid-cols-2 gap-16 items-center">
+
           {/* LEFT CONTENT */}
           <div>
-            <h2 className="text-4xl font-bold font-serif">
+            <h2 className="text-4xl sm:text-5xl font-extrabold tracking-tight text-gray-900">
               Hire Developers &{" "}
-              <span className="text-fuchsia-800">Professionals</span>
+              <span className="bg-linear-to-r from-fuchsia-600 to-purple-600 bg-clip-text text-transparent">
+                Professionals
+              </span>
             </h2>
-            <p className="text-gray-600 text-lg mt-4">
-              Are you ready to transform your ideas into reality? Our team of
-              seasoned professionals is here to make it happen. Whether you need
-              short-term assistance or a dedicated team, we provide top-tier
-              talent with the precise expertise to meet your project demands.
-              From frontend and backend developers to project managers, we
-              deliver the skills necessary to ensure your success.
+
+            <p className="mt-6 text-gray-600 text-lg leading-relaxed max-w-xl">
+              Transform your ideas into scalable, production-ready products.
+              Whether you need a single expert or a full dedicated team, we
+              provide elite frontend, backend, and full-stack developers who
+              deliver real business results.
             </p>
 
-             <div className='py-12'>
-            <button className="relative cursor-pointer overflow-hidden border-2 border-fuchsia-800 px-8 py-3 rounded-3xl font-semibold text-fuchsia-800 group transition-colors duration-300">
-    
-    {/* Text */}
-    <span className="relative z-10 transition-colors duration-300 group-hover:text-white">
-    Hire Developer
-    </span>
-
-    {/* Diagonal Gradient Layer */}
-    <span
-      className="
-        absolute inset-[-150%]
-        bg-linear-to-tr from-fuchsia-700 via-fuchsia-800 to-purple-700
-        transform rotate-45 scale-0
-        transition-transform duration-700 ease-[cubic-bezier(.22,1,.36,1)]
-        group-hover:scale-100 
-      "
-    ></span>
-
-  </button>
-          </div>
+            {/* CTA */}
+            <div className="mt-10">
+              <button className="relative cursor-pointer overflow-hidden border-2 border-fuchsia-800 px-8 py-3 rounded-3xl font-semibold text-fuchsia-800 group">
+                <span className="relative z-10 group-hover:text-white transition-colors">
+                  Hire Developer
+                </span>
+                <span className="absolute inset-[-150%] bg-linear-to-tr from-fuchsia-700 via-fuchsia-800 to-purple-700 rotate-45 scale-0 group-hover:scale-100 transition-transform duration-700 ease-[cubic-bezier(.22,1,.36,1)]" />
+              </button>
+            </div>
           </div>
 
           {/* RIGHT IMAGE */}
-          <div className="flex justify-center">
+          <div className="relative flex justify-center">
+            <div className="absolute inset-0 bg-linear-to-tr from-fuchsia-300/30 to-purple-300/30 rounded-3xl blur-3xl" />
             <img
               src={devImg1}
               alt="Hire Developer"
-              className="max-w-md w-full"
+              className="relative max-w-md w-full drop-shadow-2xl"
             />
           </div>
         </div>
 
-        {/* ===== SECTION 2 (REVERSED) ===== */}
-        <div className="grid lg:grid-cols-2 gap-12 items-center">
+        {/* ================= SECTION 2 ================= */}
+        <div className="grid lg:grid-cols-2 gap-16 items-center">
+
           {/* LEFT IMAGE */}
-          <div className="flex justify-center order-2 lg:order-1">
+          <div className="relative flex justify-center order-2 lg:order-1">
+            <div className="absolute inset-0 bg-linear-to-tr from-purple-300/30 to-fuchsia-300/30 rounded-3xl blur-3xl" />
             <img
               src={devImg2}
-              alt="Expert Developers"
-              className="max-w-md w-full"
+              alt="Hire UI UX Designer"
+              className="relative max-w-md w-full drop-shadow-2xl"
             />
           </div>
 
           {/* RIGHT CONTENT */}
-          <div className="order-1 lg:order-2 flex flex-col items-end text-right">
-            <h2 className="text-4xl font-bold font-serif">
-              Hire UI/UX <span className="text-fuchsia-800">Designer</span>
+          <div className="order-1 lg:order-2 text-left lg:text-right flex flex-col items-start lg:items-end">
+            <h2 className="text-4xl sm:text-5xl font-extrabold tracking-tight text-gray-900">
+              Hire UI/UX{" "}
+              <span className="bg-linear-to-r from-fuchsia-600 to-purple-600 bg-clip-text text-transparent">
+                Designers
+              </span>
             </h2>
 
-            <p className="text-gray-600 text-lg mt-4 max-w-xl">
-              Are you looking for expert UI/UX designers to transform your ideas
-              into stunning, user-friendly designs? Look no further! Our UI/UX
-              designers are committed to delivering outstanding user experiences
-              that significantly boost engagement, optimize usability, and make
-              a lasting impression on your audience.
+            <p className="mt-6 text-gray-600 text-lg leading-relaxed max-w-xl">
+              Craft interfaces users love. Our UI/UX designers combine research,
+              usability principles, and visual excellence to create experiences
+              that increase engagement, retention, and conversions.
             </p>
 
-             <div className='py-12'>
-            <button className="relative cursor-pointer overflow-hidden border-2 border-fuchsia-800 px-8 py-3 rounded-3xl font-semibold text-fuchsia-800 group transition-colors duration-300">
-    
-    {/* Text */}
-    <span className="relative z-10 transition-colors duration-300 group-hover:text-white">
-     Get Started
-    </span>
-
-    {/* Diagonal Gradient Layer */}
-    <span
-      className="
-        absolute inset-[-150%]
-        bg-linear-to-tr from-fuchsia-700 via-fuchsia-800 to-purple-700
-        transform rotate-45 scale-0
-        transition-transform duration-700 ease-[cubic-bezier(.22,1,.36,1)]
-        group-hover:scale-100 
-      "
-    ></span>
-
-  </button>
-          </div>
+            {/* CTA */}
+            <div className="mt-10">
+              <button className="relative cursor-pointer overflow-hidden border-2 border-fuchsia-800 px-8 py-3 rounded-3xl font-semibold text-fuchsia-800 group">
+                <span className="relative z-10 group-hover:text-white transition-colors">
+                  Get Started
+                </span>
+                <span className="absolute inset-[-150%] bg-linear-to-tr from-fuchsia-700 via-fuchsia-800 to-purple-700 rotate-45 scale-0 group-hover:scale-100 transition-transform duration-700 ease-[cubic-bezier(.22,1,.36,1)]" />
+              </button>
+            </div>
           </div>
         </div>
+
       </div>
     </section>
   );

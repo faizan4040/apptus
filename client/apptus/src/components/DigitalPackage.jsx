@@ -42,8 +42,11 @@ const DigitalPackage = () => {
           </p>
 
           {/* Main Heading */}
-          <h2 className="text-4xl md:text-4xl font-bold font-serif text-white mt-3">
-            Transforming Industries Through Expertise
+          <h2 className="mt-3 text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-black">
+            Transforming Industries Through{" "}
+            <span className="bg-linear-to-r from-fuchsia-400 to-purple-400 bg-clip-text text-transparent">
+              Expertise
+            </span>
           </h2>
 
           {/* Description */}

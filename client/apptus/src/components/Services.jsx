@@ -4,156 +4,148 @@ import {
   FaNodeJs,
   FaDatabase,
   FaMobileAlt,
+  FaFigma,
+  FaCloud,
+  FaRobot,
+  FaShoppingCart,
+  FaGamepad,
+  FaBullhorn,
+  FaCode,
 } from "react-icons/fa";
-import web_icons from "../assets/icons/web_icons.png"
-import app_icons from "../assets/icons/app_icons.png"
-import api_icons from "../assets/icons/api_icons.png"
-import digital_icons from "../assets/icons/digital_icons.png"
-import ecommerce_icons from "../assets/icons/ecommerce_icons.png"
-import game_icons from "../assets/icons/game_icons.png"
-import software_icons from "../assets/icons/software_icons.png"
-import uiux_icons from "../assets/icons/uiux_icons.png"
-import devops_icons from "../assets/icons/devops_icons.png"
+
+import web_icons from "../assets/icons/web_icons.png";
+import app_icons from "../assets/icons/app_icons.png";
+import api_icons from "../assets/icons/api_icons.png";
+import digital_icons from "../assets/icons/digital_icons.png";
+import ecommerce_icons from "../assets/icons/ecommerce_icons.png";
+import game_icons from "../assets/icons/game_icons.png";
+import software_icons from "../assets/icons/software_icons.png";
+import uiux_icons from "../assets/icons/uiux_icons.png";
+import devops_icons from "../assets/icons/devops_icons.png";
 
 const services = [
   {
-    title: "Website Design and Development",
-    desc: "This service encapsulates the entire process of crafting and building a static or dynamic online presence. From the initial conceptualization to the final implementation, we specialize in creating visually appealing, user-friendly, and functional websites tailored to meet your unique needs.",
+    title: "Website Design & Development",
     img: web_icons,
+    icons: [FaReact, FaNodeJs, FaDatabase],
   },
   {
-    title: "App Design and Development",
-    desc: "This service encapsulates the entire process of crafting and building a static or dynamic online presence. From the initial conceptualization to the final implementation, we specialize in creating visually appealing, user-friendly, and functional websites tailored to meet your unique needs.",
+    title: "App Design & Development",
     img: app_icons,
+    icons: [FaMobileAlt, FaReact, FaNodeJs],
   },
   {
-    title: "UI/UX Design",
-    desc: "This service encapsulates the entire process of crafting and building a static or dynamic online presence. From the initial conceptualization to the final implementation, we specialize in creating visually appealing, user-friendly, and functional websites tailored to meet your unique needs.",
+    title: "UI / UX Design",
     img: uiux_icons,
+    icons: [FaFigma, FaCode],
   },
   {
     title: "Software Development",
-    desc: "This service encapsulates the entire process of crafting and building a static or dynamic online presence. From the initial conceptualization to the final implementation, we specialize in creating visually appealing, user-friendly, and functional websites tailored to meet your unique needs.",
     img: software_icons,
+    icons: [FaCode, FaDatabase, FaNodeJs],
   },
   {
     title: "Digital Marketing",
-    desc: "This service encapsulates the entire process of crafting and building a static or dynamic online presence. From the initial conceptualization to the final implementation, we specialize in creating visually appealing, user-friendly, and functional websites tailored to meet your unique needs.",
     img: digital_icons,
+    icons: [FaBullhorn, FaShoppingCart],
   },
   {
-    title: "AI integration",
-    desc: "This service encapsulates the entire process of crafting and building a static or dynamic online presence. From the initial conceptualization to the final implementation, we specialize in creating visually appealing, user-friendly, and functional websites tailored to meet your unique needs.",
+    title: "AI Integration",
     img: api_icons,
+    icons: [FaRobot, FaDatabase],
   },
-
-    {
-    title: "DeVops & Cloud",
-    desc: "This service encapsulates the entire process of crafting and building a static or dynamic online presence. From the initial conceptualization to the final implementation, we specialize in creating visually appealing, user-friendly, and functional websites tailored to meet your unique needs.",
+  {
+    title: "DevOps & Cloud",
     img: devops_icons,
+    icons: [FaCloud, FaNodeJs],
   },
   {
     title: "Game Development",
-    desc: "This service encapsulates the entire process of crafting and building a static or dynamic online presence. From the initial conceptualization to the final implementation, we specialize in creating visually appealing, user-friendly, and functional websites tailored to meet your unique needs.",
     img: game_icons,
+    icons: [FaGamepad, FaCode],
   },
   {
-    title: "E-commerce",
-    desc: "This service encapsulates the entire process of crafting and building a static or dynamic online presence. From the initial conceptualization to the final implementation, we specialize in creating visually appealing, user-friendly, and functional websites tailored to meet your unique needs.",
+    title: "E-commerce Solutions",
     img: ecommerce_icons,
+    icons: [FaShoppingCart, FaDatabase, FaReact],
   },
 ];
 
 const Services = () => {
   return (
-    <section className="bg-white py-20">
-  <div className="max-w-7xl mx-auto px-6">
-    
-    {/* SECTION HEADER */}
-    <div className="max-w-2xl mb-16">
-      <h2 className="text-4xl font-bold mt-2 font-serif">
-        Services <span className="text-fuchsia-800"> We Offer </span>
+    <section className="relative py-28 bg-linear-to-b from-white to-fuchsia-50 overflow-hidden">
+      {/* BACKGROUND GLOWS */}
+      <div className="absolute -top-40 -left-40 w-96 h-96 bg-fuchsia-400/20 rounded-full blur-3xl" />
+      <div className="absolute -bottom-40 -right-40 w-96 h-96 bg-purple-400/20 rounded-full blur-3xl" />
+
+      <div className="relative max-w-7xl mx-auto px-6">
+        {/* HEADER */}
+        <div className="max-w-3xl mb-20">
+        <h2 className="text-4xl sm:text-5xl font-extrabold tracking-tight text-gray-900">
+        Services{" "}
+        <span className="bg-linear-to-r from-fuchsia-600 to-purple-600 bg-clip-text text-transparent">
+          We Offer
+        </span>
       </h2>
-      <p className="text-gray-600 mt-4">
-        We offer a range of services to help businesses and individuals
-        design, develop, and maintain modern websites and applications.
-        Below is an overview of our key services.
-      </p>
-    </div>
 
-    {/* SERVICES GRID */}
-    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-20">
-      {services.map((service, i) => (
-        <div
-  key={i}
-  className="relative bg-white rounded-3xl pt-20 pb-8 px-6 shadow-lg hover:shadow-xl transition overflow-visible"
->
-  {/* INNER CLIPPED LAYER (triangle + line only) */}
-  <div className="absolute inset-0 rounded-3xl overflow-hidden pointer-events-none">
-    
-    {/* DIAGONAL LIGHT SHADOW LINE (170deg) */}
-    <div
-      className="
-        absolute -top-1/2 left-1/2 w-[200%] h-px
-        bg-linear-to-r from-transparent via-gray-200 to-transparent
-        rotate-170
-      "
-    />
+        <p className="mt-6 text-gray-600 text-lg">
+          We help startups and enterprises design, build, scale, and optimize
+          high-performance digital products powered by modern technology and AI.
+        </p>
+      </div>
 
-    {/* TRIANGLE — NOW 100% INSIDE */}
-    <div className="absolute -top-3 -left-2 w-20 h-20 bg-fuchsia-800 rotate-96 clip-triangle" />
 
-    <div className="absolute -top-2 -left-7 w-28 h-22 bg-fuchsia-800 rotate-135 clip-line" />
+        {/* GRID */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-10">
+          {services.map((service, i) => (
+            <div
+              key={i}
+              className="
+                group relative rounded-3xl
+                bg-white/70 backdrop-blur-xl
+                border border-white/40
+                p-8
+                shadow-lg
+                transition-all duration-500
+                hover:-translate-y-2 hover:shadow-2xl
+              "
+            >
+              {/* GRADIENT HOVER */}
+              <div className="absolute inset-0 rounded-3xl bg-linear-to-tr from-fuchsia-500/20 to-purple-500/20 opacity-0 group-hover:opacity-100 transition-opacity" />
 
-  </div>
+              {/* ICON IMAGE */}
+              <div className="relative z-10 w-20 h-20 rounded-2xl bg-white shadow-md flex items-center justify-center mb-6">
+                <img
+                  src={service.img}
+                  alt={service.title}
+                  className="w-12 h-12 object-contain"
+                />
+              </div>
 
-  {/* CENTER CIRCLE (UNCHANGED, NOT CUT) */}
-  <div className="absolute -top-14 left-1/2 -translate-x-1/2 z-10">
-    <div className="w-28 h-28 rounded-full bg-white shadow-md flex items-center justify-center">
-      <img
-        src={service.img}
-        alt={service.title}
-        className="w-20 h-20 rounded-full object-cover"
-      />
-    </div>
-  </div>
+              {/* CONTENT */}
+              <h3 className="relative z-10 text-xl font-semibold text-gray-900">
+                {service.title}
+              </h3>
 
-  {/* CARD CONTENT */}
-  <h3 className="text-xl font-bold text-center mt-6">
-    {service.title}
-  </h3>
+              <p className="relative z-10 mt-3 text-gray-600 text-sm leading-relaxed">
+                From strategy to execution, we deliver scalable, secure, and
+                future-ready solutions tailored to your business goals.
+              </p>
 
-  <p className="text-gray-600 text-sm text-center mt-3">
-    {service.desc}
-  </p>
-
-  <div className="flex justify-center gap-4 mt-6 text-fuchsia-800 text-lg">
-    <FaReact />
-    <FaNodeJs />
-    <FaDatabase />
-    <FaMobileAlt />
-  </div>
-</div>
-
-      ))}
-    </div>
-  </div>
-
-  {/* TRIANGLE CLIP STYLE */}
-  <style>{`
-    .clip-triangle {
-      clip-path: polygon(10% 20%, 10% 100%, 100% 100%);
-    }
-
-    .clip-line {
-    clip-path: polygon( 0% 40%, 100% 45%, 100% 55%, 0% 50%
-  );
-}
-
- 
-  `}</style>
-</section>
-
+              {/* TECH ICONS (FIXED & DIFFERENT) */}
+              <div className="relative z-10 flex gap-5 mt-6 text-fuchsia-800 opacity-80">
+                {service.icons.map((Icon, idx) => (
+                  <Icon
+                    key={idx}
+                    className="text-2xl transition-transform duration-300 group-hover:scale-110"
+                  />
+                ))}
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
   );
 };
 

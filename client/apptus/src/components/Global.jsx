@@ -21,45 +21,76 @@ const logos = [
 
 const Global = () => {
   return (
-    <section className="w-full px-6 md:px-24 py-16 background-attachment-fixed">
+    <section className="w-full px-5 sm:px-8 md:px-16 lg:px-24 py-14">
 
-      {/* Top Right Heading */}
-      <div className="flex justify-end mb-6 mr-12">
-        <h2 className="text-4xl font-bold font-serif">
-          We Serve <span className="text-fuchsia-800">Globally</span>
-        </h2>
+      {/* ================= HEADING ================= */}
+      <div className="flex justify-center lg:justify-end mb-8 lg:mr-12">
+        <h2 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-center lg:text-right text-gray-900">
+        We Serve{" "}
+        <span className="bg-linear-to-r from-fuchsia-600 to-purple-600 bg-clip-text text-transparent">
+          Globally
+        </span>
+      </h2>
+
       </div>
 
-      {/* World Image */}
-      <div className="w-full mb-12 flex justify-center">
+      {/* ================= WORLD IMAGE ================= */}
+      <div className="w-full mb-14 flex justify-center">
         <img
           src={worldImg}
           alt="Global Presence"
-          className="w-full max-w-7xl h-75 object-contain"
+          className="
+            w-full
+            max-w-7xl
+            h-auto
+            max-h-105
+            sm:max-h-120
+            object-contain
+          "
         />
       </div>
 
-      {/* Logos Table (2 rows × 6 columns) */}
-      <div className="max-w-6xl mx-auto grid grid-cols-6">
-        {logos.map((logo, index) => (
-          <div
-            key={index}
-            className={`
-              flex items-center justify-center py-6
-              ${index < 6 ? "border-b border-fuchsia-800" : ""}
-              ${index % 6 !== 5 ? "border-r border-fuchsia-800" : ""}
-            `}
-          >
-            <img
-              src={logo}
-              alt="Client Logo"
-              className="h-10 object-contain"
-            />
-          </div>
-        ))}
-      </div>
+      {/* ================= LOGOS GRID ================= */}
+      <div
+  className="
+    max-w-6xl mx-auto
+    grid
+    grid-cols-2
+    sm:grid-cols-3
+    lg:grid-cols-6
+  "
+>
+  {logos.map((logo, index) => (
+    <div
+      key={index}
+      className={`
+        flex items-center justify-center py-6
+        border-fuchsia-200
 
-    </section>
+        /* DESKTOP (6 columns) */
+        ${index < logos.length - 6 ? "lg:border-b" : ""}
+        ${index % 6 !== 5 ? "lg:border-r" : ""}
+
+        /* TABLET (3 columns) */
+        ${index < logos.length - 3 ? "sm:border-b" : ""}
+        ${index % 3 !== 2 ? "sm:border-r" : ""}
+
+        /* MOBILE (2 columns) */
+        ${index < logos.length - 2 ? "border-b" : ""}
+        ${index % 2 !== 1 ? "border-r" : ""}
+      `}
+    >
+      <img
+        src={logo}
+        alt="Client Logo"
+        className="h-8 sm:h-9 lg:h-10 object-contain"
+      />
+    </div>
+  ))}
+</div>
+
+
+    </section >
   );
 };
 
