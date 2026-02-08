@@ -93,7 +93,7 @@ const Footer = () => {
       <h3 className="text-lg font-semibold text-white mb-5">Quick Links</h3>
       <ul className="space-y-3 text-lg text-white">
         {quickLinks.map((item, i) => (
-          <li key={i} className="flex items-center gap-2 hover:text-fuchsia-800 transition">
+          <li key={i} className="flex items-center gap-2 hover:text-fuchsia-800 transition hover:underline hover:transition-all duration-300">
             <ArrowRight size={14} />
             <Link to={item.href}>{item.name}</Link>
           </li>
@@ -106,7 +106,7 @@ const Footer = () => {
       <h3 className="text-xl font-semibold text-white mb-5">Community</h3>
       <ul className="space-y-3 text-lg text-white/90">
         {communityLinks.map((item, i) => (
-          <li key={i} className="flex items-center gap-2 hover:text-fuchsia-800 transition">
+          <li key={i} className="flex items-center gap-2 hover:text-fuchsia-800 transition hover:underline hover:transition-all duration-300">
             <ArrowRight size={14} />
             <Link to={item.href}>{item.name}</Link>
           </li>
