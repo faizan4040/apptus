@@ -15,7 +15,6 @@ const Footer = () => {
   }, [open]);
 
 
-
   const quickLinks = [
     { name: "Home", href: "/" },
     { name: "About Us", href: "/about" },
@@ -92,7 +91,7 @@ const Footer = () => {
     {/* QUICK LINKS */}
     <div>
       <h3 className="text-lg font-semibold text-white mb-5">Quick Links</h3>
-      <ul className="space-y-3 text-sm text-white">
+      <ul className="space-y-3 text-lg text-white">
         {quickLinks.map((item, i) => (
           <li key={i} className="flex items-center gap-2 hover:text-fuchsia-800 transition">
             <ArrowRight size={14} />
@@ -104,8 +103,8 @@ const Footer = () => {
 
     {/* COMMUNITY */}
     <div>
-      <h3 className="text-lg font-semibold text-white mb-5">Community</h3>
-      <ul className="space-y-3 text-sm text-white/90">
+      <h3 className="text-xl font-semibold text-white mb-5">Community</h3>
+      <ul className="space-y-3 text-lg text-white/90">
         {communityLinks.map((item, i) => (
           <li key={i} className="flex items-center gap-2 hover:text-fuchsia-800 transition">
             <ArrowRight size={14} />
@@ -117,7 +116,7 @@ const Footer = () => {
 
     {/* CONTACT INFO */}
     <div className="lg:pl-4">
-      <h3 className="text-lg font-semibold text-white mb-6">
+      <h3 className="text-xl font-semibold text-white mb-6">
         Contact Information
       </h3>
 
