@@ -42,10 +42,24 @@ const projectsData = [
     image: portfolio_2,
   },
   {
-    id: 5,
+    id: 6,
     title: "Restaurant Marketing App",
     category: "Marketing",
     type: "Marketing",
+    image: portfolio_2,
+  },
+  {
+    id: 7,
+    title: "Restaurant Ordering App",
+    category: "Food & Restaurant",
+    type: "App Development",
+    image: portfolio_2,
+  },
+  {
+    id: 7,
+    title: "Restaurant Ordering App",
+    category: "Food & Restaurant",
+    type: "App Development",
     image: portfolio_2,
   },
 ];
@@ -106,7 +120,7 @@ const projects = [
   return (
     <div className="w-full">
       {/* HERO */}
-    <section className="relative bg-gradient-to-r from-slate-900 to-slate-800 text-white py-28 overflow-hidden">
+    <section className="relative bg-linear-to-r from-slate-900 to-slate-800 text-white py-28 overflow-hidden">
       {/* Floating Blobs */}
       <div className="absolute -top-40 -left-40 w-96 h-96 bg-fuchsia-600/30 rounded-full blur-3xl animate-blob" />
       <div className="absolute -bottom-40 -right-40 w-96 h-96 bg-purple-600/30 rounded-full blur-3xl animate-blob animation-delay-2000" />
@@ -183,7 +197,7 @@ const projects = [
                   className="w-full h-96 object-cover rounded-2xl"
                 />
                 {/* Overlay */}
-                <div className="absolute inset-0 bg-gradient-to-t from-fuchsia-800/60 via-purple-700/40 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 rounded-2xl" />
+                <div className="absolute inset-0 bg-linear-to-t from-fuchsia-800/60 via-purple-700/40 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 rounded-2xl" />
                 {/* Text */}
                 <div className="absolute bottom-5 left-5 text-white opacity-0 group-hover:opacity-100 transition-all duration-500">
                   <h3 className="text-2xl font-bold mb-1">{project.title}</h3>
@@ -217,7 +231,7 @@ const projects = [
           </p>
 
           {/* Animated Button */}
-          <button className="relative overflow-hidden px-8 py-3 rounded-2xl bg-gradient-to-r from-fuchsia-600 to-purple-600 font-semibold text-white shadow-lg group hover:scale-105 transition-transform duration-300">
+          <button className="relative overflow-hidden px-8 py-3 rounded-2xl bg-linear-to-r from-fuchsia-600 to-purple-600 font-semibold text-white shadow-lg group hover:scale-105 transition-transform duration-300">
             <span className="relative z-10">View Case Study</span>
             <span className="absolute inset-0 bg-white/20 opacity-0 group-hover:opacity-30 transition-opacity rounded-2xl"></span>
           </button>
@@ -300,7 +314,7 @@ const projects = [
                           alt={project.title}
                           className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                         />
-                        <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/30 to-transparent opacity-0 group-hover:opacity-100 transition-opacity" />
+                        <div className="absolute inset-0 bg-linear-to-t from-black/70 via-black/30 to-transparent opacity-0 group-hover:opacity-100 transition-opacity" />
                         <div className="absolute bottom-5 left-5 opacity-0 group-hover:opacity-100 transition-all">
                           <p className="text-xs uppercase tracking-widest text-gray-300">
                             {project.category}
@@ -322,34 +336,34 @@ const projects = [
       </section>
 
       {/* CTA */}
-      <section className="relative bg-gradient-to-r from-fuchsia-700 to-purple-700 text-white py-32 overflow-hidden">
+      <section className="relative bg-linear-to-r from-fuchsia-700 to-purple-700 text-white py-32 overflow-hidden">
   {/* Floating Blobs */}
   <div className="absolute -top-40 -left-40 w-96 h-96 bg-purple-500/30 rounded-full blur-3xl animate-blob"></div>
   <div className="absolute -bottom-40 -right-40 w-96 h-96 bg-fuchsia-500/30 rounded-full blur-3xl animate-blob animation-delay-2000"></div>
 
   {/* Floating Portfolio Images */}
-  <div className="absolute top-10 left-1/4 w-40 h-40 rounded-xl overflow-hidden shadow-lg rotate-6 animate-floating">
+  <div className="absolute top-10 left-1/10 w-40 h-40 rounded-xl overflow-hidden shadow-lg rotate-6 animate-floating">
     <img src={reacts} alt="Portfolio 1" className="w-full h-full object-cover" />
   </div>
-  <div className="absolute bottom-20 right-1/3 w-44 h-44 rounded-xl overflow-hidden shadow-lg -rotate-12 animate-floating animation-delay-1000">
+  <div className="absolute bottom-20 right-1/6 w-44 h-44 rounded-xl overflow-hidden shadow-lg -rotate-12 animate-floating animation-delay-1000">
     <img src={reacts} alt="Portfolio 2" className="w-full h-full object-cover" />
   </div>
-  <div className="absolute top-1/3 right-1/4 w-36 h-36 rounded-xl overflow-hidden shadow-lg rotate-12 animate-floating animation-delay-2000">
+  <div className="absolute top-1/6 right-1/10 w-36 h-36 rounded-xl overflow-hidden shadow-lg rotate-12 animate-floating animation-delay-2000">
     <img src={reacts} alt="Portfolio 3" className="w-full h-full object-cover" />
   </div>
 
   <div className="relative max-w-5xl mx-auto px-6 text-center z-10">
     <h2 className="text-4xl sm:text-5xl md:text-6xl font-extrabold mb-6 font-serif drop-shadow-lg animate-text-glow">
-      Interested in <span className="bg-gradient-to-r from-purple-300 via-fuchsia-400 to-purple-300 bg-clip-text text-transparent">Working With Us?</span>
+      Interested in <span className="bg-linear-to-r from-purple-300 via-fuchsia-400 to-purple-300 bg-clip-text text-transparent">Working With Us?</span>
     </h2>
     <p className="text-lg sm:text-xl mb-10 max-w-2xl mx-auto text-gray-200">
       We build custom websites, apps, and software solutions that drive real results. Let's discuss your project and make it happen.
     </p>
 
     <div className="flex justify-center gap-6 flex-wrap">
-      <button className="relative overflow-hidden px-10 py-4 rounded-3xl bg-gradient-to-r from-white to-white/90 text-fuchsia-700 font-semibold shadow-lg hover:scale-105 transition-transform duration-300 group">
+      <button className="relative overflow-hidden px-10 py-4 rounded-3xl bg-linear-to-r from-white to-white/90 text-fuchsia-700 font-semibold shadow-lg hover:scale-105 transition-transform duration-300 group">
         <span className="relative z-10">Contact Us</span>
-        <span className="absolute inset-0 bg-gradient-to-tr from-fuchsia-500 via-purple-600 to-purple-500 transform -translate-x-full group-hover:translate-x-0 transition-transform duration-500 opacity-30 rounded-3xl"></span>
+        <span className="absolute inset-0 bg-linear-to-tr from-fuchsia-500 via-purple-600 to-purple-500 transform -translate-x-full group-hover:translate-x-0 transition-transform duration-500 opacity-30 rounded-3xl"></span>
       </button>
       <button className="px-10 py-4 rounded-3xl border border-white/30 hover:bg-white hover:text-black transition font-semibold">
         View Portfolio

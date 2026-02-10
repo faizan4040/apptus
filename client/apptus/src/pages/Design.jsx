@@ -1,185 +1,132 @@
 import React from "react";
-import { FaPenNib, FaLaptopCode, FaMobileAlt, FaBullhorn } from "react-icons/fa";
-import design from '../assets/images/design.mp4'
+import DiscoverGemsSection from "./DiscoverGemsSection";
+import DesignBanner from "./DesignBanner";
+
+import uiux_1 from "../assets/images/uiux_1.gif";
+import uiux_2 from "../assets/images/uiux_2.jpg";
+import uiux_3 from "../assets/images/uiux_3.jpg";
+
+import {
+  FaPenNib,
+  FaLaptopCode,
+  FaMobileAlt,
+  FaBullhorn,
+} from "react-icons/fa";
+
+const services = [
+  {
+    title: "Logo Design",
+    desc: "Unique, memorable logos that define your brand identity.",
+    icon: FaPenNib,
+    back: "Brand-first logo systems with strategy & research.",
+  },
+  {
+    title: "Web Design",
+    desc: "High-quality UI/UX focused responsive websites.",
+    icon: FaLaptopCode,
+    back: "Conversion-focused layouts with modern UX patterns.",
+  },
+  {
+    title: "Mobile App Design",
+    desc: "Intuitive mobile interfaces for better engagement.",
+    icon: FaMobileAlt,
+    back: "iOS & Android UI systems with smooth flows.",
+  },
+  {
+    title: "Digital Marketing",
+    desc: "Creative campaigns that drive real results.",
+    icon: FaBullhorn,
+    back: "Performance-driven visuals & brand storytelling.",
+  },
+];
 
 const Design = () => {
   return (
     <div className="w-full">
+      {/* HERO */}
+      <DesignBanner />
 
-      {/* ===================== 1. HERO SECTION ===================== */}
-      <section className="bg-linear-to-r from-slate-900 to-slate-800 text-white py-24">
-        <div className="max-w-7xl mx-auto px-6 grid md:grid-cols-2 gap-12 items-center">
-          {/* Left Content */}
-          <div>
-            <h1 className="text-4xl md:text-5xl font-bold mb-6">
-              UI/UX Design
-            </h1>
-            <p className="text-gray-200 mb-6">
-              Transform your digital presence with leading UI/UX Design. At Apptus Technologies, we craft exceptional UI/UX solutions that enhance user engagement and drive business success. Our expert designers blend creativity with functionality to deliver intuitive, visually stunning, and user-centric digital experiences.
-            </p>
-
-            <div className="py-3">
-             <button className="relative cursor-pointer overflow-hidden border-2 border-fuchsia-800 px-8 py-3 rounded-xl font-semibold text-fuchsia-800 group transition-colors duration-300">
-    
-            {/* Text */}
-            <span className="relative z-10 transition-colors duration-300 group-hover:text-white">
-            Contact Apptus
+      {/* CASE STUDY */}
+      <section className="py-32 bg-linear-to-b from-[#0b0b0f] to-[#111827] text-white">
+        <div className="max-w-7xl mx-auto px-6 grid lg:grid-cols-2 gap-16 items-center">
+          <div className="space-y-8">
+            <span className="text-fuchsia-500 font-semibold tracking-wide">
+              UI/UX CASE STUDY
             </span>
 
-            {/* Diagonal Gradient Layer */}
-            <span
-              className="
-              absolute inset-[-150%]
-              bg-linear-to-tr from-fuchsia-700 via-fuchsia-800 to-purple-700
-              transform rotate-45 scale-0
-              transition-transform duration-700 ease-[cubic-bezier(.22,1,.36,1)]
-              group-hover:scale-100 
-              "
-              ></span>
+            <h2 className="text-4xl lg:text-5xl font-extrabold">
+              Designing Experiences <br />
+              <span className="text-fuchsia-500">Users Love & Convert</span>
+            </h2>
 
-          </button>
-              </div>
-          </div>
+            <p className="text-gray-400 max-w-xl">
+              We design data-driven, conversion-focused UI/UX experiences that
+              reduce friction and increase engagement.
+            </p>
 
-          {/* Right Image */}
-          <div className="rounded-xl overflow-hidden shadow-lg">
-            <video
-              className="w-full h-full object-cover"
-              src={design}
-              autoPlay
-              loop
-              muted
-              playsInline
-            />
-          </div>
-
-        </div>
-      </section>
-
-      {/* ===================== 2. MISSION, VISION, PROCESS + IMAGE ===================== */}
-      <section className="py-28 bg-[#f7f8fa]">
-        <div className="max-w-7xl mx-auto px-6 grid md:grid-cols-2 gap-12 items-center">
-          {/* Left Image */}
-          <div className="rounded-xl overflow-hidden shadow-lg">
-            <img
-              src="https://via.placeholder.com/700x500"
-              alt="Design Process"
-              className="w-full h-full object-cover"
-            />
-          </div>
-
-          {/* Right Content */}
-          <div className="space-y-6">
-            <h2 className="text-3xl font-bold text-slate-900 mb-4">Best Design Solutions Agency</h2>
-
-            <div className="space-y-4">
+            <div className="grid grid-cols-3 gap-6 pt-4">
               <div>
-                <h3 className="font-semibold text-lg">Mission</h3>
-                <p className="text-gray-600">
-                  At Apptus Technologies, our mission is to create cutting-edge web and app design solutions that help businesses stand out, engage users, and drive growth. We focus on creativity, innovation, and user-centric designs.
-                </p>
+                <h3 className="text-3xl font-bold">+42%</h3>
+                <p className="text-gray-400 text-sm">Conversion Rate</p>
               </div>
               <div>
-                <h3 className="font-semibold text-lg">Vision</h3>
-                <p className="text-gray-600">
-                  We envision becoming a global leader in web and UI/UX design by delivering high-performance, visually stunning, and conversion-driven websites and apps.
-                </p>
+                <h3 className="text-3xl font-bold">3x</h3>
+                <p className="text-gray-400 text-sm">Engagement</p>
               </div>
               <div>
-                <h3 className="font-semibold text-lg">Process</h3>
-                <p className="text-gray-600">
-                  Research & Strategy → UI/UX Design → Development → Testing & QA → Launch & Support.
-                </p>
+                <h3 className="text-3xl font-bold">90%</h3>
+                <p className="text-gray-400 text-sm">Retention</p>
               </div>
             </div>
 
-            <div className="grid grid-cols-2 gap-6 mt-6">
-              <div className="flex items-center gap-3">
-                <FaPenNib className="text-fuchsia-700 text-2xl" />
-                <p>Logo Design</p>
-              </div>
-              <div className="flex items-center gap-3">
-                <FaLaptopCode className="text-fuchsia-700 text-2xl" />
-                <p>Web Design</p>
-              </div>
-              <div className="flex items-center gap-3">
-                <FaMobileAlt className="text-fuchsia-700 text-2xl" />
-                <p>Mobile App Design</p>
-              </div>
-              <div className="flex items-center gap-3">
-                <FaBullhorn className="text-fuchsia-700 text-2xl" />
-                <p>Digital Marketing</p>
-              </div>
-            </div>
+            <button className="bg-fuchsia-600 hover:bg-fuchsia-700 px-6 py-3 rounded-full font-semibold">
+              View Case Study →
+            </button>
+          </div>
+
+          <div className="relative grid grid-cols-2 gap-6">
+            <img src={uiux_1} className="rounded-2xl shadow-2xl" />
+            <img src={uiux_2} className="rounded-2xl shadow-2xl" />
+            <img src={uiux_2} className="rounded-2xl shadow-2xl" />
+            <img src={uiux_3} className="rounded-2xl shadow-2xl" />
           </div>
         </div>
       </section>
 
-      {/* ===================== 3. 4 FEATURE CARDS ===================== */}
+      <DiscoverGemsSection />
+
+      {/* SERVICES */}
       <section className="py-28 bg-white">
         <div className="max-w-7xl mx-auto px-6">
-          <h2 className="text-4xl font-bold text-center text-slate-900 mb-12">
+          <h2 className="text-4xl font-extrabold text-center mb-14">
             Our Services
           </h2>
 
-          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-8">
-            {/* Logo Design */}
-            <div className="bg-white shadow-lg rounded-2xl p-6 text-center hover:shadow-2xl transition">
-              <FaPenNib className="text-fuchsia-700 text-4xl mx-auto mb-4" />
-              <h3 className="font-semibold text-lg mb-2">Logo Design</h3>
-              <p className="text-gray-600 text-sm">
-                We create unique, memorable, and impactful logos that define your brand identity.
-              </p>
-            </div>
+          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-10">
+            {services.map((item, i) => {
+              const Icon = item.icon;
+              return (
+                <div key={i} className="group perspective">
+                  <div className="relative h-[280px] transition-transform duration-700 transform-style-preserve-3d group-hover:rotate-y-180">
+                    {/* FRONT */}
+                    <div className="absolute inset-0 bg-white rounded-2xl shadow-xl p-6 backface-hidden flex flex-col items-center justify-center text-center">
+                      <Icon className="text-fuchsia-600 text-4xl mb-4" />
+                      <h3 className="font-semibold">{item.title}</h3>
+                      <p className="text-gray-600 text-sm">{item.desc}</p>
+                    </div>
 
-            {/* Web Design */}
-            <div className="bg-white shadow-lg rounded-2xl p-6 text-center hover:shadow-2xl transition">
-              <FaLaptopCode className="text-fuchsia-700 text-4xl mx-auto mb-4" />
-              <h3 className="font-semibold text-lg mb-2">Web Design</h3>
-              <p className="text-gray-600 text-sm">
-                Custom web design solutions focusing on UI/UX excellence and responsiveness.
-              </p>
-            </div>
-
-            {/* Mobile App Design */}
-            <div className="bg-white shadow-lg rounded-2xl p-6 text-center hover:shadow-2xl transition">
-              <FaMobileAlt className="text-fuchsia-700 text-4xl mx-auto mb-4" />
-              <h3 className="font-semibold text-lg mb-2">Mobile App Design</h3>
-              <p className="text-gray-600 text-sm">
-                Intuitive, user-friendly mobile app interfaces enhancing engagement.
-              </p>
-            </div>
-
-            {/* Digital Marketing */}
-            <div className="bg-white shadow-lg rounded-2xl p-6 text-center hover:shadow-2xl transition">
-              <FaBullhorn className="text-fuchsia-700 text-4xl mx-auto mb-4" />
-              <h3 className="font-semibold text-lg mb-2">Digital Marketing</h3>
-              <p className="text-gray-600 text-sm">
-                Creative campaigns and visuals to boost brand engagement and conversions.
-              </p>
-            </div>
+                    {/* BACK */}
+                    <div className="absolute inset-0 rotate-y-180 backface-hidden rounded-2xl bg-gradient-to-br from-fuchsia-600 to-purple-700 text-white p-6">
+                      <h4 className="font-bold mb-2">{item.title}</h4>
+                      <p className="text-sm">{item.back}</p>
+                    </div>
+                  </div>
+                </div>
+              );
+            })}
           </div>
         </div>
       </section>
-
-      {/* ===================== 4. UI/UX DESIGN CTA → FIGMA ===================== */}
-      <section className="bg-linear-to-r from-slate-900 to-slate-800 text-white py-24">
-        <div className="max-w-5xl mx-auto px-6 text-center">
-          <h2 className="text-3xl md:text-4xl font-bold mb-6">Amazing UI/UX Designs</h2>
-          <p className="text-gray-300 mb-10">
-            Explore our UI/UX design concepts and prototypes. Click below to see full designs in Figma.
-          </p>
-          <a
-            href="https://www.figma.com/" // Replace with actual project link
-            target="_blank"
-            rel="noopener noreferrer"
-            className="px-8 py-4 bg-fuchsia-700 text-white font-semibold rounded-lg hover:bg-fuchsia-900 transition"
-          >
-            View in Figma
-          </a>
-        </div>
-      </section>
-
     </div>
   );
 };
