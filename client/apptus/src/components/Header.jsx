@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useRef, useState } from "react";
 import {
   FaFacebookF,
   FaTwitter,
@@ -129,24 +129,6 @@ const Header = () => {
     }
   };
 
-  // useEffect(() => {
-  //   const handleScroll = () => {
-  //     const currentScrollY = window.scrollY;
-
-  //     if (currentScrollY > lastScrollY.current && currentScrollY > 100) {
-  //       // scrolling DOWN → hide
-  //       setHideHeader(true);
-  //     } else {
-  //       // scrolling UP → show
-  //       setHideHeader(false);
-  //     }
-
-  //     lastScrollY.current = currentScrollY;
-  //   };
-
-  //   window.addEventListener("scroll", handleScroll);
-  //   return () => window.removeEventListener("scroll", handleScroll);
-  // }, []);
 
   return (
     <header
@@ -154,7 +136,7 @@ const Header = () => {
         hideHeader ? "-translate-y-full" : "translate-y-0"
       }`}
     >
-      {/* ================= TOP BAR ================= */}
+      
       <div className="w-full bg-fuchsia-800 text-white text-sm">
         <div className="max-w-8xl mx-auto px-6 md:px-12 lg:px-20 xl:px-28 py-2 flex justify-between items-center">
           {/* Left */}
@@ -190,7 +172,7 @@ const Header = () => {
         </div>
       </div>
 
-      {/* ================= MAIN HEADER ================= */}
+     
       <div className="w-full bg-white shadow relative">
         <div className="max-w-8xl mx-auto px-6 md:px-12 lg:px-20 xl:px-28 py-1 flex justify-between items-center">
           {/* Logo */}
@@ -198,7 +180,7 @@ const Header = () => {
             <img src={logo} className="h-12" />
           </Link>
 
-          {/* ================= DESKTOP NAV ================= */}
+        
           <nav className="hidden lg:flex items-center gap-8 font-medium text-gray-700">
 
             {/* ===== MEGA MENU ===== */}
@@ -387,10 +369,10 @@ const Header = () => {
         `}
               >
                 <div className="relative">
-                  {/* Dropdown */}
+                
                   <div className="absolute left-40 top-full mt-4 w-260 rounded-2xl bg-white shadow-xl overflow-hidden border border-transparent">
                     <div className="grid grid-cols-[220px_1fr]">
-                      {/* LEFT IMAGE */}
+                     
                       <div className="bg-gray-50 p-1 flex items-center">
                         <div className="bg-gray-50 p-1 py-2">
                           <video
@@ -538,13 +520,13 @@ const Header = () => {
             
           </nav>
 
-          {/* ================= MOBILE BUTTON ================= */}
+          
           <button className="lg:hidden text-xl" onClick={() => setOpen(!open)}>
             {open ? <FaTimes /> : <FaBars />}
           </button>
         </div>
 
-        {/* ================= MOBILE MENU ================= */}
+       
         {open && (
           <div className="lg:hidden bg-white border-t">
             <nav className="flex flex-col gap-4 px-6 py-6 font-medium text-gray-700">
