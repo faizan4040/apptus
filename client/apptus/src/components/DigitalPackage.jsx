@@ -42,7 +42,7 @@ const DigitalPackage = () => {
           </p>
 
           {/* Main Heading */}
-          <h2 className="mt-3 text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-black">
+          <h2 className="mt-3 text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-white">
             Transforming Industries Through{" "}
             <span className="bg-linear-to-r from-fuchsia-400 to-purple-400 bg-clip-text text-transparent">
               Expertise

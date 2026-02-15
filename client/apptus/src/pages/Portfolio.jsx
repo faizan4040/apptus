@@ -2,7 +2,12 @@ import React, { useEffect, useState } from "react";
 import portfolio from "../assets/images/portfolio.jpg";  
 import portfolio_2 from "../assets/images/portfolio_2.jpg";
 import portfolio_3 from "../assets/images/portfolio_3.jpg";
-import reacts from "../assets/images/reacts.png";
+import { Swiper, SwiperSlide } from "swiper/react";
+import { Autoplay, Scrollbar } from "swiper/modules";
+import "swiper/css";
+
+import portfolioss from "../assets/images/uiux.gif";
+import ProjectShowcase from "./ProjectShowcase";
 
 // Dummy projects, replace with real images
 const projectsData = [
@@ -175,9 +180,10 @@ const projects = [
       </style>
     </section>
 
+     <ProjectShowcase/>
 
       {/* FEATURED PROJECT */}
- <section className="py-24 bg-white">
+    <section className="py-24 bg-white">
       <div className="max-w-7xl mx-auto px-6 grid md:grid-cols-2 gap-12 items-center">
 
         {/* ===== SLIDER LEFT ===== */}
@@ -335,68 +341,124 @@ const projects = [
         </div>
       </section>
 
+     
+
       {/* CTA */}
-      <section className="relative bg-linear-to-r from-fuchsia-700 to-purple-700 text-white py-32 overflow-hidden">
-  {/* Floating Blobs */}
-  <div className="absolute -top-40 -left-40 w-96 h-96 bg-purple-500/30 rounded-full blur-3xl animate-blob"></div>
-  <div className="absolute -bottom-40 -right-40 w-96 h-96 bg-fuchsia-500/30 rounded-full blur-3xl animate-blob animation-delay-2000"></div>
+      <section className="bg-green-900 py-24 overflow-hidden">
 
-  {/* Floating Portfolio Images */}
-  <div className="absolute top-10 left-1/10 w-40 h-40 rounded-xl overflow-hidden shadow-lg rotate-6 animate-floating">
-    <img src={reacts} alt="Portfolio 1" className="w-full h-full object-cover" />
-  </div>
-  <div className="absolute bottom-20 right-1/6 w-44 h-44 rounded-xl overflow-hidden shadow-lg -rotate-12 animate-floating animation-delay-1000">
-    <img src={reacts} alt="Portfolio 2" className="w-full h-full object-cover" />
-  </div>
-  <div className="absolute top-1/6 right-1/10 w-36 h-36 rounded-xl overflow-hidden shadow-lg rotate-12 animate-floating animation-delay-2000">
-    <img src={reacts} alt="Portfolio 3" className="w-full h-full object-cover" />
-  </div>
+  <div className="max-w-7xl mx-auto px-6 grid lg:grid-cols-2 gap-16 items-center">
 
-  <div className="relative max-w-5xl mx-auto px-6 text-center z-10">
-    <h2 className="text-4xl sm:text-5xl md:text-6xl font-extrabold mb-6 font-serif drop-shadow-lg animate-text-glow">
-      Interested in <span className="bg-linear-to-r from-purple-300 via-fuchsia-400 to-purple-300 bg-clip-text text-transparent">Working With Us?</span>
-    </h2>
-    <p className="text-lg sm:text-xl mb-10 max-w-2xl mx-auto text-gray-200">
-      We build custom websites, apps, and software solutions that drive real results. Let's discuss your project and make it happen.
-    </p>
+    {/* LEFT CONTENT */}
+    <div>
+      <h3 className="text-white text-xl mb-2">
+        We Help You To
+      </h3>
 
-    <div className="flex justify-center gap-6 flex-wrap">
-      <button className="relative overflow-hidden px-10 py-4 rounded-3xl bg-linear-to-r from-white to-white/90 text-fuchsia-700 font-semibold shadow-lg hover:scale-105 transition-transform duration-300 group">
-        <span className="relative z-10">Contact Us</span>
-        <span className="absolute inset-0 bg-linear-to-tr from-fuchsia-500 via-purple-600 to-purple-500 transform -translate-x-full group-hover:translate-x-0 transition-transform duration-500 opacity-30 rounded-3xl"></span>
-      </button>
-      <button className="px-10 py-4 rounded-3xl border border-white/30 hover:bg-white hover:text-black transition font-semibold">
-        View Portfolio
-      </button>
+      <h2 className="text-4xl md:text-5xl font-bold text-white relative inline-block mb-6">
+        Grow Confidence
+        <span className="absolute left-0 -bottom-2 h-0.5 w-0 bg-white animate-growLine"></span>
+      </h2>
+
+      <p className="text-white/80 leading-relaxed max-w-md">
+        At any stage of your business journey, we empower you with the
+        right digital tools and technology to scale faster, smarter,
+        and confidently in the modern digital world.
+      </p>
     </div>
+
+    {/* RIGHT VERTICAL SLIDER (NARROW RAIL) */}
+    <div className="h-105 flex justify-end">
+
+      <Swiper
+        direction={"vertical"}
+        slidesPerView={1.3}
+        spaceBetween={20}
+        loop={true}
+        speed={10000}
+        autoplay={{
+          delay: 0,
+          disableOnInteraction: false,
+        }}
+        scrollbar={{
+          draggable: true,
+          hide: false,
+        }}
+        modules={[Autoplay, Scrollbar]}
+        className="h-full w-90"
+      >
+
+        {[1,2,3,4].map((_,i)=>(
+
+          <SwiperSlide
+            key={i}
+            className="flex! justify-center"
+          >
+
+            {/* CARD */}
+            <div className="bg-white rounded-2xl shadow-xl
+            overflow-hidden flex flex-col w-[320px]">
+
+              {/* IMAGE */}
+              <div className="h-36 w-full">
+                <img
+                  src={portfolioss}
+                  className="w-full h-full object-cover"
+                />
+              </div>
+
+              {/* CONTENT */}
+              <div className="p-4 flex flex-col gap-2">
+                <h4 className="font-semibold text-gray-800 text-sm">
+                  Helping To Navigate
+                </h4>
+
+                <p className="text-xs text-gray-600 leading-relaxed">
+                  We guide your business through digital
+                  transformation using scalable modern
+                  solutions.
+                </p>
+
+                <button className="bg-[#0f9d58]
+                text-white px-3 py-2 rounded-lg text-xs w-fit mt-2">
+                  Learn More
+                </button>
+              </div>
+
+            </div>
+
+          </SwiperSlide>
+
+        ))}
+
+      </Swiper>
+
+    </div>
+
   </div>
 
   <style>
     {`
-      @keyframes blob {
-        0%,100% { transform: translate(0px,0px) scale(1); }
-        33% { transform: translate(30px,-20px) scale(1.1); }
-        66% { transform: translate(-20px,30px) scale(0.9); }
+      @keyframes growLine {
+        from { width:0 }
+        to { width:100% }
       }
-      .animate-blob { animation: blob 8s infinite; }
-      .animation-delay-2000 { animation-delay: 2s; }
-
-      @keyframes textGlow {
-        0%,100% { text-shadow: 0 0 10px rgba(255,255,255,0.3); }
-        50% { text-shadow: 0 0 20px rgba(255,255,255,0.5); }
+      .animate-growLine {
+        animation: growLine 2s ease forwards;
       }
-      .animate-text-glow { animation: textGlow 2s infinite; }
-
-      @keyframes floating {
-        0%,100% { transform: translateY(0px); }
-        50% { transform: translateY(-20px); }
+      .swiper-scrollbar {
+        background: rgba(255,255,255,0.2);
+        width: 4px !important;
+        right: 2px;
       }
-      .animate-floating { animation: floating 6s ease-in-out infinite; }
-      .animation-delay-1000 { animation-delay: 1s; }
-      .animation-delay-2000 { animation-delay: 2s; }
+      .swiper-scrollbar-drag {
+        background: white;
+      }
     `}
   </style>
+
       </section>
+
+
 
     </div>
   );

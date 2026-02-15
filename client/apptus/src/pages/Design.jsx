@@ -5,6 +5,7 @@ import DesignBanner from "./DesignBanner";
 import uiux_1 from "../assets/images/uiux_1.gif";
 import uiux_2 from "../assets/images/uiux_2.jpg";
 import uiux_3 from "../assets/images/uiux_3.jpg";
+import designer from "../assets/images/designer.jpg";
 
 import {
   FaPenNib,
@@ -93,6 +94,50 @@ const Design = () => {
         </div>
       </section>
 
+      <section className="py-28 bg-white">
+
+  <div className="max-w-7xl mx-auto px-6 grid md:grid-cols-2 gap-16 items-center">
+
+    {/* LEFT IMAGE */}
+    <div className="relative group">
+
+      <div className="absolute -inset-4 bg-fuchsia-100 rounded-[40px] blur-2xl opacity-40"></div>
+
+      <img
+        src={designer}
+        alt="Help Support"
+        className="relative rounded-[40px] shadow-2xl w-full h-105 object-cover"
+      />
+
+    </div>
+
+    {/* RIGHT CONTENT */}
+    <div>
+
+      <h2 className="text-4xl md:text-5xl font-bold text-gray-900 mb-6">
+        How Can We Help You?
+      </h2>
+
+      <p className="text-gray-600 leading-relaxed mb-8 max-w-lg">
+        Our team of expert developers and consultants is here to assist you at every stage
+        of your digital journey. Whether you're building from scratch or scaling your
+        existing platform, we provide the right solutions to help your business grow faster
+        and smarter in today's competitive market.
+      </p>
+
+      <button className="bg-fuchsia-700 hover:bg-fuchsia-800
+      text-white px-8 py-3 rounded-full text-sm font-medium
+      transition-all duration-300 hover:scale-105 shadow-lg">
+        Get Help →
+      </button>
+
+    </div>
+
+  </div>
+
+      </section>
+
+
       <DiscoverGemsSection />
 
       {/* SERVICES */}
@@ -127,6 +172,8 @@ const Design = () => {
           </div>
         </div>
       </section>
+
+
     </div>
   );
 };

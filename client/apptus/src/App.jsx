@@ -7,6 +7,9 @@ import Portfolio from './pages/Portfolio'
 import Design from './pages/Design'
 import TermsAndCondition from './pages/TermsAndCondition'
 import ScrollToTop from './components/ScrollToTop'
+import Seo from './pages/Seo'
+import Smo from './pages/Smo'
+import Ppc from './pages/Ppc'
 
 const App = () => {
   return (
@@ -19,6 +22,9 @@ const App = () => {
           <Route path="/" element={<Home />} />
           <Route path="/contactus" element={<ContactUs />} />
           <Route path="/portfolio" element={<Portfolio/>} />
+          <Route path="/seo" element={<Seo/>} />
+          <Route path="/smo" element={<Smo/>} />
+          <Route path="/ppc" element={<Ppc/>} />
           <Route path="/design" element={<Design/>} />
           <Route path="/terms-and-condition" element={<TermsAndCondition />} />
           <Route path="*" element={<h1>404 Page Not Found</h1>} />
