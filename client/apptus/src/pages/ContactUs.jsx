@@ -54,7 +54,7 @@ const ContactUs = () => {
         <div className="flex-1 flex justify-center">
           <img
             src={hireuiux}
-            alt="About Zectagon"
+            alt="About Apptus"
             className="max-w-100 h-auto"
           />
         </div>
@@ -168,7 +168,7 @@ const ContactUs = () => {
 
         <label className="flex items-start gap-2 text-sm text-gray-300">
           <input type="checkbox" className="mt-1 accent-fuchsia-600" />
-          I agree to receive communication from Zectagon.
+          I agree to receive communication from Apptus.
         </label>
 
         <label className="flex items-start gap-2 text-sm text-gray-300">

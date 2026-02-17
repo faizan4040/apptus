@@ -26,7 +26,7 @@ const ppcData = [
     {
         title:"Overview",
         heading:"A Glimpse into Pay-Per-Click (PPC) Marketing",
-        desc:"Understanding the customer journey is crucial for maximizing ROI. We implement full funnel tracking to monitor every stage of the customer’s interaction from the first click to final conversion. Our detailed analytics provide insights into what’s working and where we can improve, allowing us to fine tune campaigns for better performance and higher returns.",
+        desc:"Understanding the customer journey is crucial for maximizing ROI. We implement full funnel tracking to monitor every stage of the customer’s interaction from the first click to final conversion. ",
         img:ppcImg
     },
     

@@ -67,7 +67,7 @@ return(
 <div className="text-center mb-20">
 
 <p className="text-fuchsia-600 uppercase tracking-widest text-sm mb-2">
-ZECTAGON SMO PLANS
+Apptus SMO PLANS
 </p>
 
 <h2 className="text-4xl md:text-5xl font-bold mb-4">

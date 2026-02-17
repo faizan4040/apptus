@@ -76,7 +76,13 @@ export default function Header() {
         desc: "Android & iOS apps",
       },
       {
-        name: "Software",
+        name: "E-commerce Development",
+        path: "/ecommerce",
+        icon: <Code size={18} />,
+        desc: "Online store solutions",
+      },
+      {
+        name: "Software Development",
         path: "/software",
         icon: <Code size={18} />,
         desc: "Enterprise grade solutions",

@@ -10,6 +10,11 @@ import ScrollToTop from './components/ScrollToTop'
 import Seo from './pages/Seo'
 import Smo from './pages/Smo'
 import Ppc from './pages/Ppc'
+import Webapps from './pages/Webapps'
+import MobileApp from './pages/MobileApp'
+import EcommerceDev from './pages/EcommerceDev'
+import SoftwareDev from './pages/SoftwareDev'
+import NotFound from './components/NotFound'
 
 const App = () => {
   return (
@@ -25,9 +30,13 @@ const App = () => {
           <Route path="/seo" element={<Seo/>} />
           <Route path="/smo" element={<Smo/>} />
           <Route path="/ppc" element={<Ppc/>} />
+          <Route path="/web" element={<Webapps/>} />
+          <Route path="/mobile" element={<MobileApp/>} />
+          <Route path="/ecommerce" element={<EcommerceDev/>} />
+          <Route path="/software" element={<SoftwareDev/>} />
           <Route path="/design" element={<Design/>} />
           <Route path="/terms-and-condition" element={<TermsAndCondition />} />
-          <Route path="*" element={<h1>404 Page Not Found</h1>} />
+          <Route path="*" element={<NotFound />} />
         </Routes>
       </main>
 

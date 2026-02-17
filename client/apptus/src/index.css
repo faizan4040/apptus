@@ -42,3 +42,19 @@
   transform: rotateY(180deg);
 }
 
+
+.swiper-pagination-vertical.swiper-pagination-bullets {
+right: 10px !important;
+left: auto !important;
+top: 50% !important;
+transform: translateY(-50%);
+}
+
+.swiper-pagination-bullet {
+background:#d946ef !important;
+opacity:0.4;
+}
+
+.swiper-pagination-bullet-active {
+opacity:1;
+}
