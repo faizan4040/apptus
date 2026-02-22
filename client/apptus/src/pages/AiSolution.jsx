@@ -10,8 +10,6 @@ import ui2 from "../assets/images/uiux_2.jpg";
 import ui3 from "../assets/images/uiux_3.jpg";
 import ui4 from "../assets/images/uiux_1.jpg";
 
-  
-
 
 const AiSolution = () => {
 
