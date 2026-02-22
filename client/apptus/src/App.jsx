@@ -15,6 +15,7 @@ import MobileApp from './pages/MobileApp'
 import EcommerceDev from './pages/EcommerceDev'
 import SoftwareDev from './pages/SoftwareDev'
 import NotFound from './components/NotFound'
+import AiSolution from './pages/AiSolution'
 
 const App = () => {
   return (
@@ -35,6 +36,7 @@ const App = () => {
           <Route path="/ecommerce" element={<EcommerceDev/>} />
           <Route path="/software" element={<SoftwareDev/>} />
           <Route path="/design" element={<Design/>} />
+          <Route path="/ai-solution" element={<AiSolution/>} />
           <Route path="/terms-and-condition" element={<TermsAndCondition />} />
           <Route path="*" element={<NotFound />} />
         </Routes>

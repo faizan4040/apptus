@@ -89,7 +89,7 @@ export default function Header() {
       },
       {
         name: "AI Solutions",
-        path: "/ai",
+        path: "/ai-solution",
         icon: <Cpu size={18} />,
         desc: "Automation & ML tools",
       },
