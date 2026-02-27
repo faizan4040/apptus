@@ -9,6 +9,8 @@ import ui1 from "../assets/images/uiux_1.jpg";
 import ui2 from "../assets/images/uiux_2.jpg";
 import ui3 from "../assets/images/uiux_3.jpg";
 import ui4 from "../assets/images/uiux_1.jpg";
+import AISolutionSection from "./AISolutionSection";
+import AIProjectsPage from "./AIProjectsPage";
 
 
 const AiSolution = () => {
@@ -188,74 +190,115 @@ const AiSolution = () => {
 
 
 
-      <section className="py-32 px-6 bg-[#020617] text-white relative overflow-hidden">
+    <section className="py-32 px-6 bg-[#020617] text-white relative overflow-hidden">
 
-      {/* Glow */}
-      <div className="absolute w-[600px] h-[600px] bg-indigo-500/20 blur-[200px] rounded-full top-0 left-1/2 -translate-x-1/2"></div>
+      {/* Background Glow */}
+      <div className="absolute top-[-200px] left-1/2 -translate-x-1/2 
+      w-[900px] h-[900px] bg-indigo-500/10 blur-[200px] rounded-full" />
 
-      <div className="max-w-6xl mx-auto relative z-10 text-center">
+      <div className="max-w-7xl mx-auto relative z-10">
 
-        <h2 className="text-4xl md:text-5xl font-bold mb-20">
-          AI Decision Intelligence Flow
+        {/* Heading */}
+        <h2 className="text-center text-4xl md:text-5xl font-bold mb-24">
+          AI Decision Intelligence System
         </h2>
 
-        {/* FLOW CONTAINER */}
-        <div className="flex flex-col md:flex-row items-center justify-between gap-8">
+        {/* ================= AI PIPELINE ================= */}
+
+        <div className="relative grid grid-cols-1 md:grid-cols-5 gap-10 items-center">
+
+          {/* Signal Line */}
+          <div className="absolute hidden md:block top-1/2 left-0 
+          w-full h-[2px] bg-gradient-to-r 
+          from-transparent via-indigo-500 to-transparent 
+          animate-pulse" />
 
           {nodes.map((node, i) => (
 
-            <div key={i} className="flex items-center">
+            <div
+              key={i}
+              onClick={() => setActiveNode(i)}
+              className={`group relative cursor-pointer transition-all duration-500
+              p-[2px] rounded-2xl
+              ${activeNode === i
+                ? "bg-gradient-to-r from-indigo-500 via-purple-500 to-pink-500 scale-105"
+                : "bg-white/10 hover:bg-white/20"}
+              `}
+            >
 
-              {/* NODE */}
-              <div
-                onClick={() => setActiveNode(i)}
-                className={`cursor-pointer transition duration-500
-                w-40 h-40 rounded-full flex items-center justify-center text-center
-                border 
+              {/* Inner Layer */}
+              <div className={`rounded-2xl p-6 h-52 backdrop-blur-xl
+              flex flex-col justify-center items-center text-center
+              bg-[#020617]/90 transition-all duration-500`}>
+
+                {/* Layer Index */}
+                <div className="text-indigo-400 text-xs mb-3 tracking-widest">
+                  LAYER 0{i + 1}
+                </div>
+
+                {/* Title */}
+                <h3 className="text-lg font-semibold mb-4">
+                  {node}
+                </h3>
+
+                {/* AI Core */}
+                <div className={`w-10 h-10 rounded-full
+                transition-all duration-500
                 ${activeNode === i
-                  ? "bg-indigo-500/20 border-indigo-400 scale-110"
-                  : "bg-white/5 border-white/10 hover:scale-105"}
-                `}
-              >
-                {node}
+                  ? "bg-indigo-500/40 scale-125"
+                  : "bg-indigo-500/10 group-hover:scale-110"}
+                `} />
+
               </div>
 
-              {/* LINE */}
-              {i !== nodes.length - 1 && (
-                <div className={`hidden md:block w-20 h-1 mx-2 transition duration-500
-                ${activeNode !== null && activeNode >= i
-                  ? "bg-indigo-400"
-                  : "bg-white/10"}
-                `}></div>
-              )}
-
             </div>
+
           ))}
 
         </div>
 
-        {/* OUTPUT PANEL */}
-        <div className="mt-20 max-w-xl mx-auto">
+        {/* ================= OUTPUT PANEL ================= */}
+
+        <div className="mt-28 max-w-3xl mx-auto">
 
           {activeNode !== null && (
-            <div className="p-8 rounded-3xl bg-white/5 border border-white/10 backdrop-blur-xl transition duration-500">
 
-              <h3 className="text-xl mb-4 text-indigo-400">
-                {nodes[activeNode]} Activated
-              </h3>
+            <div className="relative p-[2px] rounded-3xl 
+            bg-gradient-to-r from-indigo-500 via-purple-500 to-pink-500
+            animate-pulse">
 
-              <p className="text-gray-400 text-sm">
-                AI pipeline is now processing data through this intelligence layer
-                to generate automated outcomes and optimized business decisions.
-              </p>
+              <div className="rounded-3xl bg-[#020617]/90 
+              backdrop-blur-2xl p-10">
+
+                <h3 className="text-2xl mb-6 text-indigo-400 tracking-widest">
+                  Intelligence Layer Activated
+                </h3>
+
+                <div className="space-y-3 text-sm text-gray-400">
+
+                  <p>• Incoming datasets are being analyzed</p>
+                  <p>• Neural prediction models recalibrating</p>
+                  <p>• Optimization matrix processing</p>
+                  <p>• Decision engine generating outcome</p>
+                  <p>• Automated execution pipeline responding</p>
+
+                </div>
+
+              </div>
 
             </div>
+
           )}
 
         </div>
 
       </div>
+
     </section>
+
+    <AISolutionSection/> 
+
+    <AIProjectsPage/>
 
     
 
