@@ -1,8 +1,9 @@
 import React, { useEffect, useState } from "react";
 import Home from "../assets/images/home.png";
 
+
 const stats = [
-  { label: "Years Experience", value: 8 },
+  { label: "Years Experience", value: 2 },
   { label: "Products Built", value: 25 },
   { label: "Projects Delivered", value: 100, suffix: "+" },
 ];
@@ -32,7 +33,7 @@ const Herosection = () => {
 
   return (
     <section className="relative overflow-hidden bg-[#0b0613] text-white">
-      {/* GRADIENT BLOBS */}
+      
       <div className="absolute -top-40 -left-40 w-125 h-125 bg-fuchsia-600/30 blur-[140px] rounded-full" />
       <div className="absolute -bottom-40 -right-40 w-125 h-125 bg-purple-600/30 blur-[140px] rounded-full" />
 
@@ -42,10 +43,10 @@ const Herosection = () => {
           {/* LEFT */}
           <div>
             <span className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/10 backdrop-blur-md text-sm font-medium text-fuchsia-400 border border-white/20">
-              🚀 AI-Powered Software Company
+              AI-Powered Software Company
             </span>
 
-            <h1 className="mt-6 text-4xl sm:text-5xl lg:text-6xl font-extrabold leading-tight">
+            <h1 className="mt-6 text-4xl sm:text-5xl lg:text-5xl font-extrabold leading-tight">
               We Build{" "}
               <span className="bg-linear-to-r from-fuchsia-400 to-purple-400 bg-clip-text text-transparent">
                 Intelligent
@@ -64,7 +65,6 @@ const Herosection = () => {
               modern cloud architecture.
             </p>
 
-            {/* STATS */}
             <div className="mt-10 grid grid-cols-3 gap-4 max-w-lg">
               {stats.map((stat, i) => (
                 <div

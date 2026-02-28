@@ -108,8 +108,6 @@ const Career = () => {
     </section>
 
 
-
-
     <section className="py-24 px-6 bg-[#020617] min-h-screen text-white">
 
       <div className="max-w-7xl mx-auto">
