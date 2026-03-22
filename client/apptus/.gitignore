@@ -8,7 +8,7 @@ pnpm-debug.log*
 lerna-debug.log*
 
 *.mov
-
+git filter-branch --force --index-filter "git rm --cached --ignore-unmatch client/apptus/src/assets/images/designer.mov" --prune-empty --tag-name-filter cat -- --all
 node_modules
 dist
 dist-ssr
