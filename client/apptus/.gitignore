@@ -6,7 +6,15 @@ yarn-debug.log*
 yarn-error.log*
 pnpm-debug.log*
 lerna-debug.log*
-
+node_modules
+.env
+dist
+build
+*.log
+*.mov
+*.mp4
+*.zip
+*.rar
 *.mov
 git filter-branch --force --index-filter "git rm --cached --ignore-unmatch client/apptus/src/assets/images/designer.mov" --prune-empty --tag-name-filter cat -- --all
 node_modules
