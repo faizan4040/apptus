@@ -16,10 +16,10 @@ const techs = [
   { name: "KOTLIN", desc: "Android App Development", icon: kotlin },
   { name: "OBJECTIVE-C", desc: "Backend Development", icon: objective },
   { name: "FLUTTER", desc: "Hybrid App Development", icon: flutter },
+  { name: "REACT JS", desc: "Frontend Development", icon: react },
   { name: "ANGULAR", desc: "Frontend Development", icon: angular },
   { name: "JAVA", desc: "Backend Development", icon: java },
   { name: "VUE JS", desc: "Frontend Development", icon: vue },
-  { name: "REACT JS", desc: "Frontend Development", icon: react },
   { name: "LARAVEL", desc: "Web Backend Development", icon: laravel },
   { name: "SWIFT", desc: "iOS Development", icon: swift },
 ];

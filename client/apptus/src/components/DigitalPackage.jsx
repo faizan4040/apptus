@@ -51,7 +51,7 @@ const DigitalPackage = () => {
 
           {/* Description */}
           <p className="text-white/80 text-lg mt-6 leading-relaxed">
-            At <span className="font-semibold text-white">Apptus Technologies</span>, 
+            At <span className="font-semibold text-white">kodavvy Technologies</span>, 
             we drive innovation and growth through our deep expertise and innovative
             solutions. We help businesses tackle challenges, embrace change, and
             discover new opportunities across technology, marketing, and design,

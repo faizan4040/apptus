@@ -61,7 +61,7 @@ const CompanyValues = () => {
         >
           <h4 className="text-indigo-700 uppercase 
           tracking-widest mb-4 font-semibold">
-            APPTUS VALUES
+            kodavvy VALUES
           </h4>
 
           <h2 className="text-4xl md:text-5xl 
@@ -70,7 +70,7 @@ const CompanyValues = () => {
           </h2>
 
           <p className="text-gray-700 text-lg leading-relaxed">
-            Apptus offers unmatched expertise and practical 
+            kodavvy offers unmatched expertise and practical 
             technology solutions that empower businesses 
             to grow faster and operate efficiently.
           </p>

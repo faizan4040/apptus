@@ -11,7 +11,7 @@ const faqs = [
       "Search Engine Marketing (SEM) is a powerful digital advertising strategy that promotes your website through paid search ads on platforms like Google Ads and Bing Ads.",
   },
   {
-    question: "How does apptus Technologies optimize Google Ads campaigns for maximum ROI?",
+    question: "How does kodavvy Technologies optimize Google Ads campaigns for maximum ROI?",
     answer:
       "We use advanced keyword research, compelling ad copy, bid management, and A/B testing to improve CTR and conversion rates.",
   },
@@ -21,7 +21,7 @@ const faqs = [
       "SEO builds long-term authority while SEM drives instant traffic. Both strategies complement each other.",
   },
   {
-    question: "How much does it cost to run a successful SEM campaign with apptus?",
+    question: "How much does it cost to run a successful SEM campaign with kodavvy?",
     answer:
       "Costs depend on industry, audience and campaign goals. We offer customized SEM packages tailored to your budget.",
   },

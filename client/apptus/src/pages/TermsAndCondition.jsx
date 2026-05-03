@@ -14,10 +14,10 @@ const TermsAndCondition = () => {
               Terms and Conditions
             </h1>
             <p className="text-gray-200 mb-6">
-              Welcome to Apptus Technologies. These Terms and Conditions govern your use of our website (www.Apptus.com) and services, ensuring clarity on rights, obligations, and liabilities. By accessing or using our website and services, you agree to abide by these terms.
+              Welcome to kodavvy Technologies. These Terms and Conditions govern your use of our website (www.kodavvy.com) and services, ensuring clarity on rights, obligations, and liabilities. By accessing or using our website and services, you agree to abide by these terms.
             </p>
             <button className="px-6 py-3 bg-fuchsia-800 text-white rounded-lg hover:bg-fuchsia-900 transition">
-              Contact Apptus
+              Contact kodavvy
             </button>
           </div>
 
@@ -42,10 +42,10 @@ const TermsAndCondition = () => {
               Definitions
             </h2>
             <ul className="list-disc pl-5 text-gray-700 space-y-2">
-              <li><strong>Company, We, Us, Our:</strong> Apptus Technologies</li>
+              <li><strong>Company, We, Us, Our:</strong> kodavvy Technologies</li>
               <li><strong>User, You, Client:</strong> Any individual or entity using our website or services</li>
               <li><strong>Services:</strong> IT solutions, web development, mobile apps, digital marketing, etc.</li>
-              <li><strong>Website:</strong> www.Apptus.com</li>
+              <li><strong>Website:</strong> www.kodavvy.com</li>
             </ul>
           </div>
 
@@ -71,7 +71,7 @@ const TermsAndCondition = () => {
             <ul className="list-disc pl-5 text-gray-700 space-y-1">
               <li>Reverse-engineering, hacking, or unauthorized access.</li>
               <li>Distribute malware, spam, or conduct fraud.</li>
-              <li>Violate IP rights or privacy rights of Apptus or third parties.</li>
+              <li>Violate IP rights or privacy rights of kodavvy or third parties.</li>
             </ul>
           </div>
 
@@ -81,7 +81,7 @@ const TermsAndCondition = () => {
               Intellectual Property Rights
             </h2>
             <ul className="list-disc pl-5 text-gray-700 space-y-1">
-              <li>All content, trademarks, designs, and materials are owned by Apptus Technologies.</li>
+              <li>All content, trademarks, designs, and materials are owned by kodavvy Technologies.</li>
               <li>Unauthorized reproduction or distribution is prohibited.</li>
             </ul>
           </div>
@@ -124,7 +124,7 @@ const TermsAndCondition = () => {
               <FaShieldAlt className="text-fuchsia-700 text-4xl mx-auto mb-4" />
               <h3 className="font-semibold text-lg mb-2">Limitation of Liability</h3>
               <p className="text-gray-600 text-sm">
-                Apptus Technologies is not liable for indirect, incidental, or consequential damages from using our services.
+                kodavvy Technologies is not liable for indirect, incidental, or consequential damages from using our services.
               </p>
             </div>
 
@@ -165,7 +165,7 @@ const TermsAndCondition = () => {
             Work With Us
           </h3>
           <p className="text-gray-200 mb-10">
-            Look no further. Apptus is where your journey begins! Join the No.1 software company in India and unlock endless opportunities to make an impact.
+            Look no further. kodavvy is where your journey begins! Join the No.1 software company in India and unlock endless opportunities to make an impact.
           </p>
           <button className="px-8 py-4 bg-white text-fuchsia-800 font-semibold rounded-lg hover:bg-gray-100 transition">
             Apply Job Now

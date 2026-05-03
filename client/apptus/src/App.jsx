@@ -27,7 +27,7 @@ const App = () => {
       <Header />
 
       <ScrollToTop/>
-      <main style={{ paddingTop: '70px', paddingBottom: '60px' }}>
+      <main style={{ paddingTop: '0px', paddingBottom: '60px' }}>
         <Routes>
           <Route path="/" element={<Home />} />
           <Route path="/contactus" element={<ContactUs />} />

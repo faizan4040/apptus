@@ -18,7 +18,7 @@ const ContactUs = () => {
           </div>
 
           <p className="text-4xl font-medium mb-4 text-black">
-            Let's discuss how Apptus can transform your business.
+            Let's discuss how kodavvy can transform your business.
           </p>
 
           <p className="text-base leading-relaxed text-black/90">
@@ -32,7 +32,7 @@ const ContactUs = () => {
           <button className="relative cursor-pointer overflow-hidden border-2 border-fuchsia-800 px-8 py-3 rounded-xl font-semibold text-fuchsia-800 group transition-colors duration-300">
             {/* Text */}
             <span className="relative z-10 transition-colors duration-300 group-hover:text-white">
-              About Apptus
+              About kodavvy
             </span>
 
             {/* Diagonal Gradient Layer */}
@@ -54,7 +54,7 @@ const ContactUs = () => {
         <div className="flex-1 flex justify-center">
           <img
             src={hireuiux}
-            alt="About Apptus"
+            alt="About kodavvy"
             className="max-w-100 h-auto"
           />
         </div>
@@ -94,10 +94,10 @@ const ContactUs = () => {
             Our Email
           </h4>
           <p className="text-lg font-semibold mt-2">
-            info@apptus.com
+            info@kodavvy.com
           </p>
           <p className="text-lg font-semibold">
-            sales@apptus.com
+            sales@kodavvy.com
           </p>
         </div>
 
@@ -168,7 +168,7 @@ const ContactUs = () => {
 
         <label className="flex items-start gap-2 text-sm text-gray-300">
           <input type="checkbox" className="mt-1 accent-fuchsia-600" />
-          I agree to receive communication from Apptus.
+          I agree to receive communication from kodavvy.
         </label>
 
         <label className="flex items-start gap-2 text-sm text-gray-300">

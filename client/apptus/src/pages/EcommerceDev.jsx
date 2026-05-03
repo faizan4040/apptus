@@ -120,7 +120,7 @@ const EcommerceDev = () => {
 
   return (
     <div>
-      <section className="py-10 px-6">
+      <section className="py-32 px-6">
         <div
           className="max-w-8xl mx-auto 
         bg-linear-to-br from-[#1e1b4b] via-[#312e81] to-[#4c1d95]
@@ -191,7 +191,7 @@ const EcommerceDev = () => {
             overflow-hidden group transition-all duration-500"
             >
               <span className="relative z-10 cursor-pointer">
-                Contact Apptus
+                Contact kodavvy
               </span>
 
               <span

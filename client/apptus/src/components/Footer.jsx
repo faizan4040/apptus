@@ -43,7 +43,7 @@ const Footer = () => {
 
     {/* BRAND */}
     <div className="lg:pr-6">
-      <h2 className="text-2xl font-bold text-white mb-4">APPTUS</h2>
+      <h2 className="text-2xl font-bold text-white mb-4">kodavvy</h2>
       <p className="text-sm leading-relaxed text-white/90">
         Sed ante est, euismod nec varius sit amet, mattis a justo.
         Suspendisse potenti sed dapibus vehicula libero.
@@ -137,7 +137,7 @@ const Footer = () => {
           </div>
           <p>
             <strong>E-Mail:</strong><br />
-            info@apptus.com
+            info@kodavvy.com
           </p>
         </div>
 
@@ -183,7 +183,7 @@ const Footer = () => {
 
       <div className="flex flex-col sm:flex-row justify-between items-center gap-4 text-sm">
         <p>
-          © 2026. All Rights Reserved by <span className="font-semibold">APPTUS</span>
+          © 2026. All Rights Reserved by <span className="font-semibold">kodavvy</span>
         </p>
         <p className="font-medium cursor-pointer hover:text-black transition">
           Contact Support

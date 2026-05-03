@@ -28,46 +28,55 @@ const services = [
     title: "Website Design & Development",
     img: web_icons,
     icons: [FaReact, FaNodeJs, FaDatabase],
+    desc: "We build fast, SEO-friendly, and scalable websites using modern technologies like React and Node.js, ensuring performance and great user experience."
   },
   {
     title: "App Design & Development",
     img: app_icons,
     icons: [FaMobileAlt, FaReact, FaNodeJs],
+    desc: "We create high-performance mobile apps with seamless UI and smooth functionality, optimized for both Android and iOS platforms."
   },
   {
     title: "UI / UX Design",
     img: uiux_icons,
     icons: [FaFigma, FaCode],
+    desc: "We design intuitive and user-centered interfaces that enhance user engagement and deliver a visually appealing digital experience."
   },
   {
     title: "Software Development",
     img: software_icons,
     icons: [FaCode, FaDatabase, FaNodeJs],
+    desc: "We develop custom software solutions tailored to your business needs, focusing on scalability, security, and efficiency."
   },
   {
     title: "Digital Marketing",
     img: digital_icons,
     icons: [FaBullhorn, FaShoppingCart],
+    desc: "We help you grow your business with SEO, social media marketing, and performance campaigns that drive real results and conversions."
   },
   {
     title: "AI Integration",
     img: api_icons,
     icons: [FaRobot, FaDatabase],
+    desc: "We integrate AI-powered solutions like chatbots, automation, and analytics to make your business smarter and more efficient."
   },
   {
     title: "DevOps & Cloud",
     img: devops_icons,
     icons: [FaCloud, FaNodeJs],
+    desc: "We streamline development and deployment using cloud platforms and DevOps practices for faster delivery and reliable infrastructure."
   },
   {
     title: "Game Development",
     img: game_icons,
     icons: [FaGamepad, FaCode],
+    desc: "We design and develop engaging games with smooth performance, interactive gameplay, and immersive user experiences."
   },
   {
     title: "E-commerce Solutions",
     img: ecommerce_icons,
     icons: [FaShoppingCart, FaDatabase, FaReact],
+    desc: "We build secure and scalable e-commerce platforms with seamless checkout, payment integration, and high conversion rates."
   },
 ];
 
@@ -128,8 +137,7 @@ const Services = () => {
               </h3>
 
               <p className="relative z-10 mt-3 text-gray-600 text-sm leading-relaxed">
-                From strategy to execution, we deliver scalable, secure, and
-                future-ready solutions tailored to your business goals.
+                 {service.desc}
               </p>
 
               {/* TECH ICONS (FIXED & DIFFERENT) */}

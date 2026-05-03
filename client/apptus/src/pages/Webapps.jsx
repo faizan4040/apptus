@@ -148,13 +148,12 @@ const stackData = [
 
 
 
-
 const Webapps = () => {
   return (
     <>
       {/* ================= HERO SECTION ================= */}
 
-      <section className="py-10 px-6">
+      <section className="py-34 px-6">
         <div
           className="max-w-8xl mx-auto 
             bg-linear-to-br from-[#1e1b4b] via-[#312e81] to-[#4c1d95]
@@ -225,7 +224,7 @@ const Webapps = () => {
 
       {/* ================= SECOND SECTION ================= */}
 
-      <section className="py-28 px-6">
+      <section className="py-20 px-6">
        <div className="text-center mb-20">
 
         <h2 className="text-3xl sm:text-5xl lg:text-5xl font-extrabold leading-tight tracking-tight mb-6">
@@ -599,7 +598,7 @@ const Webapps = () => {
         </h2>
 
         <p className="mt-6 text-gray-500 text-lg max-w-3xl mx-auto leading-relaxed">
-            At Apptus Technologies, we specialize in real-time, high-performance
+            At kodavvy Technologies, we specialize in real-time, high-performance
             website development for scalable and secure digital solutions.
         </p>
 
@@ -695,7 +694,7 @@ const Webapps = () => {
         </h2>
 
         <p className="text-gray-400 text-lg max-w-3xl mx-auto leading-relaxed">
-        At Apptus Technologies, we design and develop customized websites
+        At kodavvy Technologies, we design and develop customized websites
         that cater to a variety of industry-specific needs.
         Every solution is scalable, user-friendly, and performance-driven.
         </p>

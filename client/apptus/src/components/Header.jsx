@@ -1,9 +1,12 @@
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { Search, X, Menu } from "lucide-react";
+import { Search, X, Menu, ArrowDown, ShoppingBagIcon } from "lucide-react";
 import { Link } from "react-router-dom";
 import logo from "../assets/icons/logo.png";
 import devImg from "../assets/images/uiux.gif";
+import company from "../assets/images/company.gif";
+import development from "../assets/images/development.gif";
+import marketing from "../assets/images/marketing.gif";
 import { Code, Smartphone, Globe, Cpu } from "lucide-react";
 import {
   BarChart3,
@@ -28,7 +31,7 @@ export default function Header() {
   const menu = [
     {
   title: "INSIGHTS",
-  image: devImg,
+  image: company,
   description: "Know more about our company",
   links: [
     {
@@ -46,7 +49,7 @@ export default function Header() {
     {
       name: "Brochure",
       path: "/brochure",
-      icon: <FileText size={18} />,
+      icon: <ArrowDown size={18} />,
       desc: "Download company profile",
     },
     {
@@ -60,7 +63,7 @@ export default function Header() {
 
   {
     title: "Development",
-    image: devImg,
+    image: development,
     description: "Build scalable software & AI powered apps",
     links: [
       {
@@ -78,7 +81,7 @@ export default function Header() {
       {
         name: "E-commerce Development",
         path: "/ecommerce",
-        icon: <Code size={18} />,
+        icon: <ShoppingBagIcon size={18} />,
         desc: "Online store solutions",
       },
       {
@@ -98,7 +101,7 @@ export default function Header() {
 
   {
   title: "MARKETING",
-  image: devImg,
+  image: marketing,
   description: "Boost visibility & drive traffic growth",
   links: [
     {
@@ -132,9 +135,76 @@ export default function Header() {
       desc: "Rich communication services",
     },
   ],
-}
+},
+
+
+// {
+//   title: "DESIGN",
+//   image: marketing,
+//   description: "Boost visibility & drive traffic growth",
+//   links: [
+//     {
+//       name: "SEO",
+//       path: "/seo",
+//       icon: <BarChart3 size={18} />,
+//       desc: "Search engine optimization",
+//     },
+//     {
+//       name: "SMO",
+//       path: "/smo",
+//       icon: <Megaphone size={18} />,
+//       desc: "Social media marketing",
+//     },
+//     {
+//       name: "PPC",
+//       path: "/ppc",
+//       icon: <MousePointerClick size={18} />,
+//       desc: "Paid ads campaigns",
+//     },
+//     {
+//       name: "Broadcasting",
+//       path: "/broadcasting",
+//       icon: <Radio size={18} />,
+//       desc: "Bulk messaging tools",
+//     },
+//     {
+//       name: "RCS Messaging",
+//       path: "/rcs",
+//       icon: <MessageSquare size={18} />,
+//       desc: "Rich communication services",
+//     },
+//   ],
+// }
 
 ];
+
+
+const itemVariants = {
+  rest: { scale: 1 },
+  hover: {
+    scale: 1.03,
+    transition: { type: "spring", stiffness: 300, damping: 15 }
+  }
+};
+
+const iconVariants = {
+  rest: { rotate: 0, scale: 1 },
+  hover: {
+    rotate: 12,
+    scale: 1.2,
+    transition: { type: "spring", stiffness: 400 }
+  }
+};
+
+const textVariants = {
+  rest: { x: 0, opacity: 0.8 },
+  hover: {
+    x: 8,
+    opacity: 1,
+    transition: { delay: 0.05 }
+  }
+};
+
 
   return (
     <>
@@ -170,85 +240,98 @@ export default function Header() {
                 </span>
 
                <AnimatePresence>
-  {active === i && (
-    <motion.div
-      initial={{ opacity: 0, y: 25 }}
-      animate={{ opacity: 1, y: 0 }}
-      exit={{ opacity: 0, y: 25 }}
-      transition={{ duration: 0.25 }}
-      className="
-      absolute left-1/2 -translate-x-1/2 top-16
-      w-212.5 max-w-[95vw]
-      bg-[#020617]/95 backdrop-blur-xl
-      border border-white/10
-      rounded-3xl shadow-2xl
-      overflow-hidden"
-    >
-      <div className="flex">
+            {active === i && (
+              <motion.div
+                initial={{ opacity: 0, y: 25 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: 25 }}
+                transition={{ duration: 0.25 }}
+                className="
+                absolute left-1/2 -translate-x-1/2 top-16
+                w-212.5 max-w-[95vw]
+                bg-[#020617]/95 backdrop-blur-xl
+                border border-white/10
+                rounded-3xl shadow-2xl
+                overflow-hidden"
+              >
+                <div className="flex">
 
-        {/* 🔵 LEFT IMAGE PANEL */}
-        <div className="w-[40%] relative hidden md:block">
-          <img
-            src={item.image}
-            alt=""
-            className="h-full w-full object-cover"
-          />
+                  {/* LEFT IMAGE PANEL */}
+                  <div className="w-[40%] relative hidden md:block">
+                    <img
+                      src={item.image}
+                      alt=""
+                      className="h-full w-full object-cover"
+                    />
 
-          <div className="absolute inset-0 bg-black/50 p-6 flex flex-col justify-end">
-            <h3 className="text-white text-lg font-semibold">
-              {item.title}
-            </h3>
-            <p className="text-sm text-gray-300 mt-1">
-              {item.description}
-            </p>
-          </div>
-        </div>
+                    <div className="absolute inset-0 bg-black/10 p-6 flex flex-col justify-end">
+                      <h3 className="text-white text-lg font-semibold">
+                        {item.title}
+                      </h3>
+                      <p className="text-sm text-gray-300 mt-1">
+                        {item.description}
+                      </p>
+                    </div>
+                  </div>
 
-        {/* 🟣 RIGHT OPTIONS PANEL */}
-        <div className="w-full md:w-[60%] p-6 space-y-2">
+                  {/*  RIGHT OPTIONS PANEL */}
+                  <div className="w-full md:w-[60%] p-6 space-y-3">
+                  {item.links.map((sub, idx) => (
+                    <motion.div
+                      key={idx}
+                      initial="rest"
+                      whileHover="hover"
+                      animate="rest"
+                      variants={itemVariants}
+                    >
+                      <Link
+                        to={sub.path}
+                        className="relative flex items-center gap-4 px-4 py-3 rounded-xl overflow-hidden"
+                      >
 
-          {item.links.map((sub, idx) => (
-            <Link
-              key={idx}
-              to={sub.path}
-              className="
-              flex items-center gap-4
-              px-4 py-3
-              rounded-xl
-              hover:bg-purple-500/10
-              transition-all
-              group"
-            >
+                        {/* Animated Background */}
+                        <motion.div
+                          className="absolute inset-0 bg-linear-to-r from-purple-500/0 via-purple-500/20 to-purple-500/0"
+                          initial={{ x: "-100%" }}
+                          variants={{
+                            hover: { x: "100%", transition: { duration: 0.6 } }
+                          }}
+                        />
 
-              <div className="
-              w-10 h-10 flex items-center justify-center
-              rounded-lg
-              bg-purple-500/10
-              group-hover:bg-purple-500/20
-              text-purple-400">
-                {sub.icon}
-              </div>
+                        {/* ICON */}
+                        <motion.div
+                          variants={iconVariants}
+                          className="relative z-10 w-10 h-10 flex items-center justify-center rounded-lg bg-purple-500/10 text-purple-400 shadow-md"
+                        >
+                          {sub.icon}
+                        </motion.div>
 
-              <div className="flex flex-col">
-                <span className="
-                text-gray-200
-                group-hover:text-purple-400">
-                  {sub.name}
-                </span>
-                <span className="text-xs text-gray-500">
-                  {sub.desc}
-                </span>
-              </div>
+                        {/* TEXT */}
+                        <div className="relative z-10 flex flex-col">
+                          <motion.span
+                            variants={textVariants}
+                            className="text-gray-200 font-medium"
+                          >
+                            {sub.name}
+                          </motion.span>
 
-            </Link>
-          ))}
+                          <motion.span
+                            variants={textVariants}
+                            className="text-xs text-gray-500"
+                          >
+                            {sub.desc}
+                          </motion.span>
+                        </div>
 
-        </div>
+                      </Link>
+                    </motion.div>
+                  ))}
+                </div>
 
-      </div>
-    </motion.div>
-  )}
-</AnimatePresence>
+                </div>
+              </motion.div>
+            )}
+          </AnimatePresence>
 
 
               </div>

@@ -56,7 +56,7 @@ const plans = [
 
 const Seo = () => {
   return (
-    <div className="overflow-x-hidden">
+    <div className="overflow-x-hidden  py-32">
 
       {/* ================= HERO ================= */}
         <section className="sticky top-0 z-10 h-screen flex items-center bg-[#f7f8fa] px-2 md:px-6">
@@ -272,7 +272,7 @@ const Seo = () => {
             >
 
             <p className="uppercase tracking-widest text-fuchsia-600 text-sm mb-2">
-                APPTUS SEO SERVICES
+                kodavvy SEO SERVICES
             </p>
 
             <h2 className="text-4xl md:text-5xl font-bold mb-4">
@@ -451,7 +451,7 @@ const Seo = () => {
             className="text-center mb-20"
             >
             <p className="uppercase tracking-widest text-fuchsia-600 text-sm mb-2">
-                Apptus EXPERTIES
+                kodavvy EXPERTIES
             </p>
 
             <h2 className="text-4xl md:text-5xl font-bold mb-4">
@@ -459,7 +459,7 @@ const Seo = () => {
             </h2>
 
             <p className="text-gray-500 max-w-3xl mx-auto">
-                At Apptus Technologies, we integrate AI driven SEO solutions
+                At kodavvy Technologies, we integrate AI driven SEO solutions
                 to revolutionize how businesses improve search rankings,
                 enhance online visibility and drive organic traffic.
             </p>
@@ -545,7 +545,7 @@ const Seo = () => {
          <section className="py-28 bg-linear-to-br from-[#f7f8fa] to-white">
       <div className="max-w-7xl mx-auto px-6 text-center">
         <h4 className="text-[#0f9d58] font-semibold mb-3">
-          APPTUS SEO PLANS
+          kodavvy SEO PLANS
         </h4>
 
         <h2 className="text-4xl md:text-5xl font-bold mb-6">

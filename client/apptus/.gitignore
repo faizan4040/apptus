@@ -16,7 +16,7 @@ build
 *.zip
 *.rar
 *.mov
-git filter-branch --force --index-filter "git rm --cached --ignore-unmatch client/apptus/src/assets/images/designer.mov" --prune-empty --tag-name-filter cat -- --all
+git filter-branch --force --index-filter "git rm --cached --ignore-unmatch client/kodavvy/src/assets/images/designer.mov" --prune-empty --tag-name-filter cat -- --all
 node_modules
 dist
 dist-ssr

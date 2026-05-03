@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from "react";
 import Home from "../assets/images/home.png";
+import { Link } from "react-router-dom";
 
 
 const stats = [
@@ -84,13 +85,17 @@ const Herosection = () => {
 
             {/* CTA */}
             <div className="mt-12 flex flex-wrap gap-4">
-              <button className="relative px-8 py-4 rounded-2xl cursor-pointer font-semibold bg-linear-to-r from-fuchsia-600 to-purple-600 hover:scale-105 transition-transform shadow-lg shadow-fuchsia-600/30">
+              <Link to="/contactus">
+              <button  className="relative px-8 py-4 rounded-2xl cursor-pointer font-semibold bg-linear-to-r from-fuchsia-600 to-purple-600 hover:scale-105 transition-transform shadow-lg shadow-fuchsia-600/30">
                 Hire Developers
               </button>
-
-              <button className="px-8 py-4 cursor-pointer rounded-2xl font-semibold border border-white/30 text-white hover:bg-white hover:text-black transition">
-                View Portfolio
-              </button>
+              </Link>
+              
+              <Link to="/portfolio">
+                <button className="px-8 py-4 cursor-pointer rounded-2xl font-semibold border border-white/30 text-white hover:bg-white hover:text-black transition">
+                  View Portfolio
+                </button>
+              </Link>
             </div>
           </div>
 

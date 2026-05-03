@@ -137,7 +137,7 @@ const MobileApp = () => {
   return (
     <div>
 
-    <section className="py-14 px-4 md:px-8 bg-linear-to-br from-[#f4a6f3] via-[#dc4fef] to-[#6d1858]">
+    <section className="py-32 px-4 md:px-8 bg-linear-to-br from-[#f4a6f3] via-[#dc4fef] to-[#6d1858]">
 
     <div className="max-w-8xl mx-auto 
         bg-[#0f172a] 
@@ -220,7 +220,7 @@ const MobileApp = () => {
         group-hover:opacity-70 transition-all duration-500"></span>
 
         <span className="relative z-10 transition-all duration-300 group-hover:tracking-wider">
-            Contact Apptus
+            Contact kodavvy
         </span>
 
         </button>
@@ -288,7 +288,7 @@ const MobileApp = () => {
         Powerful Tools for your Customers
       </h2>
       <p className="text-gray-400 max-w-2xl mx-auto">
-        At Apptus Technologies, we equip businesses with mobile-first tools
+        At kodavvy Technologies, we equip businesses with mobile-first tools
         that simplify operations, enhance user engagement, and improve customer
         satisfaction directly through real-time mobile applications.
       </p>
@@ -493,7 +493,7 @@ const MobileApp = () => {
       <div className="max-w-7xl mx-auto text-center mb-12">
 
         <p className="text-purple-400 uppercase tracking-widest text-xs mb-3">
-          Apptus EXPERTISE
+          kodavvy EXPERTISE
         </p>
 
         <h2 className="text-3xl md:text-4xl font-bold text-white mb-4">

@@ -158,7 +158,7 @@ features:[
 
 
   return (
-    <div>
+    <div className="py-32">
      <section className="sticky top-0 z-10 h-screen flex items-center bg-[#f7f8fa] px-2 md:px-6">
     
             {/* HERO FLOATING WRAPPER */}
@@ -195,7 +195,7 @@ features:[
                     className="text-white/80 text-lg mb-8 max-w-lg"
                     >
                     Looking for a fast and effective way to boost
-                     leads and sales? At APPTUS Technologies SMO,
+                     leads and sales? At kodavvy Technologies SMO,
                       we design and manage high-performance Pay-Per-Click
                        (PPC) campaigns that drive real revenue growth.
                     </motion.p>
@@ -250,7 +250,7 @@ features:[
             </h2>
 
             <p className="text-gray-600 mb-6 max-w-md">
-            At APPTUS Technologies, we help businesses 
+            At kodavvy Technologies, we help businesses 
             accelerate growth and maximize revenue through
                 powerful paid advertising campaigns. Whether
                 you’re looking to generate more leads, boost 
@@ -323,7 +323,7 @@ features:[
             </h2>
 
             <p className="text-gray-500">
-                At APPTUS Technologies, we help businesses 
+                At kodavvy Technologies, we help businesses 
                 accelerate growth and maximize revenue through 
                 powerful paid advertising campaigns. Whether you’re
                 looking to generate more leads, boost sales, or 
@@ -348,7 +348,7 @@ features:[
 
             <ul className="space-y-2 text-gray-600 text-sm">
                 <p>
-                At APPTUS Technologies, our mission is 
+                At kodavvy Technologies, our mission is 
                 to empower businesses with strategic, result driven paid 
                 marketing solutions that drive measurable growth. We are committed 
                 to helping brands connect with their ideal customers 
@@ -493,15 +493,15 @@ features:[
         >
 
           <p className="text-fuchsia-600 tracking-widest text-sm uppercase mb-3">
-            APPTUS SMO SERVICES
+            kodavvy SMO SERVICES
           </p>
 
           <h2 className="text-4xl md:text-5xl font-bold mb-4">
-            Services of APPTUS PPC
+            Services of kodavvy PPC
           </h2>
 
           <p className="text-gray-500 max-w-5xl mx-auto">
-            At APPTUS Technologies, our Pay Per Click (PPC) 
+            At kodavvy Technologies, our Pay Per Click (PPC) 
             services are designed to drive targeted traffic, 
             increase conversions, and deliver measurable business
              growth. We craft tailored PPC strategies that align
@@ -578,7 +578,7 @@ features:[
             <div className="text-center mb-20">
 
             <p className="text-fuchsia-600 uppercase tracking-widest text-sm mb-2">
-            APPTUS PPC PLANS
+            kodavvy PPC PLANS
             </p>
 
             <h2 className="text-4xl md:text-5xl font-bold mb-4">
@@ -586,7 +586,7 @@ features:[
             </h2>
 
             <p className="text-gray-500 max-w-5xl mx-auto">
-            At APPTUS Technologies, we offer affordable and flexible PPC packages
+            At kodavvy Technologies, we offer affordable and flexible PPC packages
             designed to suit businesses of all sizes. Whether you're a startup looking
             to build visibility or an established brand aiming to maximize ROI,
             our packages are tailored to meet your specific goals and budget.

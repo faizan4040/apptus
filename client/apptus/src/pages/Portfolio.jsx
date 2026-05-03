@@ -233,7 +233,7 @@ const projects = [
             High-Impact Digital Solutions
           </h2>
           <p className="text-gray-600 leading-relaxed mb-6 text-lg">
-            Apptus builds scalable software products for startups and enterprises. From mobile apps to AI systems, we focus on performance, design, and business results.
+            kodavvy builds scalable software products for startups and enterprises. From mobile apps to AI systems, we focus on performance, design, and business results.
           </p>
 
           {/* Animated Button */}

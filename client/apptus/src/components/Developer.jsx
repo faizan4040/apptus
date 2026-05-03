@@ -3,6 +3,7 @@ import React from "react";
 // Images
 import devImg1 from "../assets/images/webdev.png";
 import devImg2 from "../assets/images/hireuiux.png";
+import { Link } from "react-router-dom";
 
 const Developer = () => {
   return (
@@ -35,12 +36,14 @@ const Developer = () => {
 
             {/* CTA */}
             <div className="mt-10">
+              <Link to="/contactus" >
               <button className="relative cursor-pointer overflow-hidden border-2 border-fuchsia-800 px-8 py-3 rounded-3xl font-semibold text-fuchsia-800 group">
                 <span className="relative z-10 group-hover:text-white transition-colors">
                   Hire Developer
                 </span>
                 <span className="absolute inset-[-150%] bg-linear-to-tr from-fuchsia-700 via-fuchsia-800 to-purple-700 rotate-45 scale-0 group-hover:scale-100 transition-transform duration-700 ease-[cubic-bezier(.22,1,.36,1)]" />
               </button>
+              </Link>
             </div>
           </div>
 
@@ -78,19 +81,23 @@ const Developer = () => {
             </h2>
 
             <p className="mt-6 text-gray-600 text-lg leading-relaxed max-w-xl">
-              Craft interfaces users love. Our UI/UX designers combine research,
-              usability principles, and visual excellence to create experiences
-              that increase engagement, retention, and conversions.
-            </p>
+            We provide professional UI/UX design services focused on creating intuitive,
+            user-friendly, and visually engaging interfaces for websites and mobile
+            applications. Our design process combines user research, usability testing,
+            and modern design principles to improve user experience, increase engagement,
+            and boost conversions for your digital products.
+          </p>
 
             {/* CTA */}
             <div className="mt-10">
-              <button className="relative cursor-pointer overflow-hidden border-2 border-fuchsia-800 px-8 py-3 rounded-3xl font-semibold text-fuchsia-800 group">
-                <span className="relative z-10 group-hover:text-white transition-colors">
-                  Get Started
-                </span>
-                <span className="absolute inset-[-150%] bg-linear-to-tr from-fuchsia-700 via-fuchsia-800 to-purple-700 rotate-45 scale-0 group-hover:scale-100 transition-transform duration-700 ease-[cubic-bezier(.22,1,.36,1)]" />
-              </button>
+              <Link to="/contactus">
+                <button className="relative cursor-pointer overflow-hidden border-2 border-fuchsia-800 px-8 py-3 rounded-3xl font-semibold text-fuchsia-800 group">
+                  <span className="relative z-10 group-hover:text-white transition-colors">
+                    Get Started
+                  </span>
+                  <span className="absolute inset-[-150%] bg-linear-to-tr from-fuchsia-700 via-fuchsia-800 to-purple-700 rotate-45 scale-0 group-hover:scale-100 transition-transform duration-700 ease-[cubic-bezier(.22,1,.36,1)]" />
+                </button>
+              </Link>
             </div>
           </div>
         </div>

@@ -62,7 +62,7 @@ const servicess = [
 
 const Smo = () => {
   return (
-    <div>
+    <div className="py-32">
      <section className="sticky top-0 z-10 h-screen flex items-center bg-[#f7f8fa] px-2 md:px-6">
     
             {/* HERO FLOATING WRAPPER */}
@@ -99,7 +99,7 @@ const Smo = () => {
                     className="text-white/80 text-lg mb-8 max-w-lg"
                     >
                     Looking to amplify your brand’s presence online? 
-                    At The Best Social Media Apptus Technologies,
+                    At The Best Social Media kodavvy Technologies,
                      we specialize in turning your social media platforms 
                      into powerful marketing tools that drive engagement,
                       increase visibility, and boost conversions.
@@ -155,7 +155,7 @@ const Smo = () => {
                 </h2>
     
                 <p className="text-gray-600 mb-6 max-w-md">
-                At Apptus Technologies, we transform ordinary
+                At kodavvy Technologies, we transform ordinary
                 social media profiles into irresistible digital 
                 experiences. Our team focuses on creating visually 
                 stunning, engaging, and strategically optimized
@@ -227,7 +227,7 @@ const Smo = () => {
     </h2>
 
     <p className="text-gray-500">
-        At APPTUS Technologies, we believe that social media is more than 
+        At kodavvy Technologies, we believe that social media is more than 
         just posting content. It's about building meaningful connections 
         and delivering refreshing results that actually drive growth 
         and long-term business impact.
@@ -306,11 +306,11 @@ const Smo = () => {
         >
 
           <p className="text-fuchsia-600 tracking-widest text-sm uppercase mb-3">
-            APPTUS SMO SERVICES
+            kodavvy SMO SERVICES
           </p>
 
           <h2 className="text-4xl md:text-5xl font-bold mb-4">
-            Services of APPTUS SMO
+            Services of kodavvy SMO
           </h2>
 
           <p className="text-gray-500 max-w-3xl mx-auto">

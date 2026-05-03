@@ -27,11 +27,11 @@ const KnowWhoWeAre = () => {
 
           <h2 className="text-4xl md:text-5xl 
           font-extrabold text-gray-800 mb-6 leading-tight">
-            Why Choose Apptus as Your Premier IT Partner?
+            Why Choose kodavvy as Your Premier IT Partner?
           </h2>
 
           <p className="text-gray-600 text-lg mb-6 leading-relaxed">
-            Apptus Technologies stands out by creating 
+            kodavvy Technologies stands out by creating 
             intelligent digital solutions that empower 
             businesses to grow efficiently.
           </p>
