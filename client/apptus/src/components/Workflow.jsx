@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from "react";
-import workflowImg from "../assets/images/workflow.png";
+import workflowImg from "../assets/images/Workflow.png";
 
 import icon1 from "../assets/icons/icons1.png";
 import icon2 from "../assets/icons/icons2.png";
