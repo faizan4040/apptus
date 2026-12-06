@@ -283,7 +283,8 @@ const Aboutus = () => {
     })}
 
   </div>
-</div>
+       </div>
+
 
       </div>
     </section>
