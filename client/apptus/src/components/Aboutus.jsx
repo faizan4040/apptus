@@ -1,10 +1,4 @@
 import aboutus from "../assets/images/aboutus.png";
-import icon1 from "../assets/icons/icons.png";
-import icon2 from "../assets/icons/icons.png";
-import icon3 from "../assets/icons/icons.png";
-import icon4 from "../assets/icons/icons.png";
-import icon5 from "../assets/icons/icons.png";
-import icon6 from "../assets/icons/icons.png";
 import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
 import { FaRocket, FaUsers, FaCode, FaChartLine } from "react-icons/fa";
@@ -17,13 +11,16 @@ import {
   FaShoppingCart,
 } from "react-icons/fa";
 
+/* ------------------------------------------------------------------ */
+/*  DATA                                                               */
+/* ------------------------------------------------------------------ */
+
 const stats = [
   { count: "15+", label: "Projects Delivered", icon: FaRocket },
   { count: "15+", label: "Happy Clients", icon: FaUsers },
   { count: "2+", label: "Tech Experts", icon: FaCode },
   { count: "1+", label: "Years Experience", icon: FaChartLine },
 ];
-
 
 const services = [
   { icon: FaReact, title: "Web Development" },
@@ -34,258 +31,347 @@ const services = [
   { icon: FaShoppingCart, title: "E-commerce" },
 ];
 
+const points = [
+  "Modern tech stack & clean architecture",
+  "Performance-driven development approach",
+  "Scalable & future-ready solutions",
+];
+
+const founders = [
+  { name: "Shahwaz Saifi", role: "Founder & CEO", initials: "SS" },
+  { name: "Faizan Saifi", role: "Co-Founder", initials: "FS" },
+];
+
+const viewport = { once: true, amount: 0.2 };
+
+/* gradient text helper */
+const GradText = ({ children }) => (
+  <span className="bg-gradient-to-r from-[#B7F63B] to-white bg-clip-text text-transparent">
+    {children}
+  </span>
+);
+
+/* small clay pill label above headings */
+const Eyebrow = ({ children, className = "" }) => (
+  <span
+    className={`ab-chip inline-block px-5 py-1.5 text-xs font-bold uppercase tracking-[0.25em] text-[#B7F63B] ${className}`}
+  >
+    {children}
+  </span>
+);
+
+/* ------------------------------------------------------------------ */
+/*  COMPONENT                                                          */
+/* ------------------------------------------------------------------ */
+
 const Aboutus = () => {
   return (
-    <section className="relative overflow-hidden bg-linear-to-br from-gray-50 via-white to-fuchsia-50 py-28">
-      
-      {/* BACKGROUND GLOWS */}
-      <div className="absolute -top-40 -left-40 w-96 h-96 bg-fuchsia-400/20 blur-3xl rounded-full" />
-      <div className="absolute -bottom-40 -right-40 w-96 h-96 bg-purple-400/20 blur-3xl rounded-full" />
+    <section className="relative overflow-hidden bg-[#080908] py-24 sm:py-28">
+      <style>
+        {`
+          /* ---------- claymorphism (Aboutus) ---------- */
+          .ab-panel {
+            background: linear-gradient(145deg, #20241c 0%, #1A1D18 100%);
+            border-radius: 40px;
+            box-shadow:
+              18px 18px 40px rgba(0, 0, 0, 0.65),
+              -14px -14px 34px rgba(255, 255, 255, 0.04),
+              inset -10px -10px 22px rgba(0, 0, 0, 0.45),
+              inset 10px 10px 22px rgba(255, 255, 255, 0.05);
+          }
+          .ab-inset {
+            background: linear-gradient(145deg, #0d0f0c, #12150f);
+            border-radius: 28px;
+            box-shadow:
+              inset 8px 8px 18px rgba(0, 0, 0, 0.70),
+              inset -8px -8px 18px rgba(255, 255, 255, 0.04);
+          }
+          .ab-tile {
+            background: linear-gradient(145deg, #20241c, #1A1D18);
+            border-radius: 28px;
+            box-shadow:
+              10px 10px 22px rgba(0, 0, 0, 0.60),
+              -8px -8px 18px rgba(255, 255, 255, 0.04),
+              inset -4px -4px 8px rgba(0, 0, 0, 0.35),
+              inset 4px 4px 8px rgba(255, 255, 255, 0.05);
+            transition: transform .3s ease, box-shadow .3s ease;
+          }
+          .ab-tile:hover {
+            transform: translateY(-8px);
+            box-shadow:
+              14px 22px 30px rgba(0, 0, 0, 0.65),
+              0 0 24px rgba(183, 246, 59, 0.22),
+              inset -4px -4px 8px rgba(0, 0, 0, 0.35),
+              inset 4px 4px 8px rgba(255, 255, 255, 0.06);
+          }
+          .ab-chip {
+            background: linear-gradient(145deg, #20241c, #1A1D18);
+            border-radius: 9999px;
+            box-shadow:
+              5px 5px 12px rgba(0, 0, 0, 0.60),
+              -4px -4px 10px rgba(255, 255, 255, 0.04),
+              inset -2px -2px 5px rgba(0, 0, 0, 0.35),
+              inset 2px 2px 5px rgba(255, 255, 255, 0.05);
+          }
+          /* puffy gradient ball — icons / numbers */
+          .ab-ball {
+            background: radial-gradient(circle at 30% 26%, #e3ffa6 0%, #B7F63B 55%, #6f9a14 100%);
+            border-radius: 9999px;
+            color: #080908;
+            box-shadow:
+              0 0 14px rgba(183, 246, 59, 0.40),
+              6px 8px 14px rgba(0, 0, 0, 0.50),
+              inset -4px -4px 8px rgba(60, 90, 5, 0.35),
+              inset 4px 4px 8px rgba(255, 255, 255, 0.55);
+          }
+          .ab-ball-sq {
+            background: linear-gradient(145deg, #c9ff62 0%, #B7F63B 100%);
+            border-radius: 20px;
+            color: #080908;
+            box-shadow:
+              0 0 14px rgba(183, 246, 59, 0.35),
+              6px 8px 14px rgba(0, 0, 0, 0.50),
+              inset -4px -4px 8px rgba(60, 90, 5, 0.35),
+              inset 4px 4px 8px rgba(255, 255, 255, 0.50);
+            transition: transform .3s ease;
+          }
+          /* clay button */
+          .ab-btn {
+            background: linear-gradient(145deg, #c9ff62 0%, #B7F63B 100%);
+            color: #080908;
+            border-radius: 9999px;
+            padding: 1rem 2.4rem;
+            font-weight: 700;
+            cursor: pointer;
+            box-shadow:
+              10px 10px 22px rgba(0, 0, 0, 0.55),
+              0 0 26px rgba(183, 246, 59, 0.35),
+              inset -5px -5px 10px rgba(80, 120, 5, 0.35),
+              inset 5px 5px 10px rgba(255, 255, 255, 0.45);
+            transition: transform .2s ease, box-shadow .2s ease;
+          }
+          .ab-btn:hover { transform: translateY(-4px); }
+          .ab-btn:active {
+            transform: translateY(2px);
+            box-shadow:
+              3px 3px 8px rgba(0, 0, 0, 0.55),
+              inset 6px 6px 12px rgba(80, 120, 5, 0.50),
+              inset -4px -4px 8px rgba(255, 255, 255, 0.25);
+          }
 
-      <div className="relative max-w-7xl mx-auto px-6">
+          @keyframes ab-float { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-12px); } }
+          @keyframes ab-float-2 { 0%,100% { transform: translateY(0); } 50% { transform: translateY(10px); } }
 
-        {/* ================= ABOUT SECTION ================= */}
-        <div className="grid lg:grid-cols-2 gap-16 items-center mb-28">
+          @media (prefers-reduced-motion: reduce) {
+            .ab-anim { animation: none !important; }
+            .ab-tile, .ab-btn { transition: none !important; }
+          }
+        `}
+      </style>
 
+      {/* ambient blobs */}
+      <div className="pointer-events-none absolute -left-32 -top-32 h-96 w-96 rounded-full bg-[#B7F63B]/15 blur-[110px]" />
+      <div className="pointer-events-none absolute -right-32 top-1/2 h-96 w-96 rounded-full bg-[#B7F63B]/10 blur-[120px]" />
+      <div className="pointer-events-none absolute -bottom-32 left-1/4 h-80 w-80 rounded-full bg-[#1A1D18] blur-[110px]" />
+
+      <div className="relative mx-auto max-w-7xl px-5 sm:px-6">
+        {/* ================= ABOUT ================= */}
+        <div className="mb-28 grid items-center gap-14 lg:grid-cols-2 lg:gap-20">
           {/* IMAGE */}
-          <div className="relative flex justify-center">
-            <div className="absolute inset-0 bg-linear-to-tr from-fuchsia-300/30 to-purple-300/30 rounded-3xl blur-2xl" />
-            <img
-              src={aboutus}
-              alt="About Us"
-              className="relative max-w-md w-full drop-shadow-2xl"
-            />
-          </div>
+          <motion.div
+            initial={{ opacity: 0, x: -60 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={viewport}
+            transition={{ duration: 0.7 }}
+            className="relative mx-auto w-full max-w-md pb-6 pt-4"
+          >
+            <div className="ab-panel p-4 sm:p-5">
+              <div className="ab-inset p-4 sm:p-6">
+                <img
+                  src={aboutus}
+                  alt="About Us"
+                  className="ab-anim block w-full"
+                  style={{ animation: "ab-float 6s ease-in-out infinite" }}
+                />
+              </div>
+            </div>
+
+            {/* floating clay badges */}
+            <div
+              className="ab-anim ab-chip absolute -left-3 top-2 flex items-center gap-2 px-4 py-2 text-xs font-bold text-white sm:-left-8 sm:text-sm"
+              style={{ animation: "ab-float-2 5s ease-in-out infinite" }}
+            >
+              <span className="ab-ball inline-block h-3 w-3" />
+              Trusted by 15+ clients
+            </div>
+
+            <div
+              className="ab-anim ab-ball absolute -bottom-2 -right-2 grid h-16 w-16 place-items-center text-2xl sm:-right-6"
+              style={{ animation: "ab-float 4.5s ease-in-out infinite" }}
+            >
+              <FaRocket />
+            </div>
+          </motion.div>
 
           {/* CONTENT */}
-          <div>
-           <h2 className="text-4xl sm:text-5xl font-extrabold tracking-tight">
-            About{" "}
-            <span className="bg-linear-to-r from-fuchsia-600 to-purple-600 bg-clip-text text-transparent">
-              Us
-            </span>
-          </h2>
+          <motion.div
+            initial={{ opacity: 0, x: 60 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={viewport}
+            transition={{ duration: 0.7 }}
+          >
+            <Eyebrow>Who we are</Eyebrow>
 
+            <h2 className="mt-5 text-4xl font-extrabold tracking-tight text-white sm:text-5xl">
+              About <GradText>Us</GradText>
+            </h2>
 
-            <p className="mt-6 text-gray-600 text-lg leading-relaxed">
-            We are a modern software and AI development company focused on
-            building scalable, secure, and performance-driven digital products
-            that help businesses grow faster.
-          </p>
+            <p className="mt-6 text-lg leading-relaxed text-[#A3A3A3]">
+              We are a modern software and AI development company focused on
+              building scalable, secure, and performance-driven digital products
+              that help businesses grow faster.
+            </p>
 
-          <p className="mt-4 text-gray-600 text-lg leading-relaxed">
-            Founded by two brothers, <span className="font-semibold text-gray-900">Shahwaz Saifi (Founder  & CEO) </span> and{" "}
-            <span className="font-semibold text-gray-900">Faizan Saifi (Co-Founder)</span>, we combine technology,
-            creativity, and strategy to turn ideas into impactful, real-world solutions.
-          </p>
+            <p className="mt-4 text-lg leading-relaxed text-[#A3A3A3]">
+              Founded by two brothers, we combine technology, creativity, and
+              strategy to turn ideas into impactful, real-world solutions.
+            </p>
+
+            {/* founders */}
+            <div className="mt-8 grid gap-5 sm:grid-cols-2">
+              {founders.map((f) => (
+                <div key={f.name} className="ab-tile flex items-center gap-4 p-4">
+                  <div className="ab-ball grid h-14 w-14 shrink-0 place-items-center text-lg font-extrabold">
+                    {f.initials}
+                  </div>
+                  <div className="min-w-0">
+                    <p className="truncate font-bold leading-tight text-white">{f.name}</p>
+                    <p className="mt-1 text-xs font-semibold uppercase tracking-wide text-[#B7F63B]">
+                      {f.role}
+                    </p>
+                  </div>
+                </div>
+              ))}
+            </div>
 
             {/* BUTTON */}
             <div className="mt-10">
               <Link to="/contactus">
-                <button className="relative overflow-hidden border-2 cursor-pointer border-fuchsia-800 px-8 py-3 rounded-3xl font-semibold text-fuchsia-800 group transition-colors duration-300">
-                  <span className="relative z-10 group-hover:text-white ">
+                <button className="ab-btn group">
+                  <span className="flex items-center gap-2">
                     Know More
+                    <span className="transition-transform group-hover:translate-x-1.5">→</span>
                   </span>
-                  <span className="absolute inset-[-150%] bg-linear-to-tr from-fuchsia-700 via-fuchsia-800 to-purple-700 rotate-45 scale-0 transition-transform duration-700 ease-[cubic-bezier(.22,1,.36,1)] group-hover:scale-100" />
-              </button>
+                </button>
               </Link>
+            </div>
+          </motion.div>
+        </div>
+
+        {/* ================= WHY CHOOSE US ================= */}
+        <div className="mb-28 grid items-stretch gap-14 lg:grid-cols-2 lg:gap-16">
+          {/* LEFT */}
+          <motion.div
+            initial={{ opacity: 0, x: -60 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={viewport}
+            transition={{ duration: 0.7 }}
+            className="flex flex-col justify-center"
+          >
+            <Eyebrow className="w-fit">Our edge</Eyebrow>
+
+            <h3 className="mt-5 text-3xl font-extrabold leading-tight tracking-tight text-white sm:text-4xl">
+              Why <GradText>Choose Us</GradText>
+            </h3>
+
+            <p className="mt-6 max-w-xl text-lg leading-relaxed text-[#A3A3A3]">
+              We craft scalable, high-performance digital solutions with a focus
+              on modern architecture, seamless user experience, and long-term
+              growth.
+            </p>
+
+            <div className="mt-8 space-y-5">
+              {points.map((point, i) => (
+                <motion.div
+                  key={i}
+                  initial={{ opacity: 0, x: -30 }}
+                  whileInView={{ opacity: 1, x: 0 }}
+                  viewport={viewport}
+                  transition={{ delay: i * 0.15 }}
+                  whileHover={{ x: 8 }}
+                  className="ab-chip flex items-center gap-4 p-2.5 pr-6"
+                >
+                  <span className="ab-ball grid h-11 w-11 shrink-0 place-items-center text-sm font-extrabold">
+                    0{i + 1}
+                  </span>
+                  <p className="font-semibold text-white">{point}</p>
+                </motion.div>
+              ))}
+            </div>
+          </motion.div>
+
+          {/* RIGHT STATS */}
+          <div className="ab-panel self-center p-5 sm:p-7">
+            <div className="grid auto-rows-fr grid-cols-1 gap-5 sm:grid-cols-2">
+              {stats.map((item, i) => {
+                const Icon = item.icon;
+                return (
+                  <motion.div
+                    key={i}
+                    initial={{ opacity: 0, y: 50 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={viewport}
+                    transition={{ delay: i * 0.12, type: "spring", stiffness: 120 }}
+                    className="ab-tile group flex cursor-pointer flex-col p-6"
+                  >
+                    <div className="ab-ball grid h-12 w-12 place-items-center text-xl transition-transform duration-300 group-hover:scale-110">
+                      <Icon />
+                    </div>
+
+                    <h4 className="mt-5 bg-gradient-to-r from-[#B7F63B] to-white bg-clip-text text-4xl font-extrabold text-transparent">
+                      {item.count}
+                    </h4>
+                    <p className="mt-1 text-sm font-medium text-[#A3A3A3]">{item.label}</p>
+                  </motion.div>
+                );
+              })}
             </div>
           </div>
         </div>
 
-        {/* ================= WHY CHOOSE US ================= */}
-     
-      <div className="grid lg:grid-cols-2 gap-16 items-center mb-28">
-
-        {/* LEFT CONTENT */}
-        <motion.div
-          initial={{ opacity: 0, x: -60 }}
-          whileInView={{ opacity: 1, x: 0 }}
-          transition={{ duration: 0.7 }}
-          className="space-y-6"
-        >
-          <h3 className="text-3xl sm:text-4xl font-extrabold tracking-tight leading-tight">
-            Why{" "}
-            <span className="bg-linear-to-r from-fuchsia-600 to-purple-600 bg-clip-text text-transparent">
-              Choose Us
-            </span>
-          </h3>
-
-          <p className="text-gray-600 text-lg leading-relaxed max-w-xl">
-            We craft scalable, high-performance digital solutions with a focus on
-            modern architecture, seamless user experience, and long-term growth.
-          </p>
-
-          {/* FEATURE POINTS */}
-          <div className="space-y-4">
-            {[
-              "Modern tech stack & clean architecture",
-              "Performance-driven development approach",
-              "Scalable & future-ready solutions",
-            ].map((point, i) => (
-              <motion.div
-                key={i}
-                initial={{ opacity: 0, x: -20 }}
-                whileInView={{ opacity: 1, x: 0 }}
-                transition={{ delay: i * 0.2 }}
-                className="flex items-center gap-3"
-              >
-                <span className="w-2 h-2 rounded-full bg-fuchsia-500"></span>
-                <p className="text-gray-700">{point}</p>
-              </motion.div>
-            ))}
-          </div>
-        </motion.div>
-
-
-        {/* RIGHT STATS */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
-
-        {stats.map((item, i) => {
-          const Icon = item.icon;
-          return (
-            <motion.div
-              key={i}
-              initial={{ opacity: 0, y: 50 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              transition={{ delay: i * 0.15 }}
-              whileHover={{ scale: 1.05, rotate: 1 }}
-              className="
-              relative p-8 rounded-3xl overflow-hidden
-              bg-white/70 backdrop-blur-xl
-              border border-white/40
-              shadow-xl
-              group cursor-pointer
-              "
-            >
-
-              {/* GRADIENT BORDER GLOW */}
-              <div className="
-              absolute inset-0 rounded-3xl p-px
-              bg-linear-to-br from-fuchsia-500 to-purple-500
-              opacity-0 group-hover:opacity-100 transition duration-500
-              "></div>
-
-              <div className="relative z-10 bg-white/80 rounded-3xl p-6">
-
-                {/* ICON */}
-                <div className="
-                w-12 h-12 flex items-center justify-center
-                rounded-xl mb-4
-                bg-linear-to-r from-fuchsia-600 to-purple-600
-                text-white text-xl
-                shadow-lg group-hover:scale-110 transition
-                ">
-                  <Icon />
-                </div>
-
-                {/* COUNT */}
-                <h4 className="
-                text-3xl font-extrabold
-                bg-linear-to-r from-fuchsia-600 to-purple-600
-                bg-clip-text text-transparent
-                ">
-                  {item.count}
-                </h4>
-
-                {/* LABEL */}
-                <p className="mt-1 text-gray-600 text-sm">
-                  {item.label}
-                </p>
-
-              </div>
-
-            </motion.div>
-          );
-        })}
-
-      </div>
-      </div>
-
-
         {/* ================= SERVICES ================= */}
-       <div className="mb-24">
-
-  {/* HEADING */}
-  <h3 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-center mb-16">
-    What We Do{" "}
-    <span className="bg-linear-to-r from-fuchsia-600 to-purple-600 bg-clip-text text-transparent">
-      Best
-    </span>
-  </h3>
-
-  {/* GRID */}
-  <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-6">
-
-    {services.map((service, i) => {
-      const Icon = service.icon;
-
-      return (
-        <motion.div
-          key={i}
-          initial={{ opacity: 0, y: 40 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ delay: i * 0.1 }}
-          whileHover={{ scale: 1.08, rotate: 1 }}
-          className="
-          relative group rounded-2xl p-px
-          bg-linear-to-br from-transparent to-transparent
-          hover:from-fuchsia-500 hover:to-purple-500
-          transition-all duration-500
-          "
-        >
-
-          {/* INNER CARD */}
-          <div className="
-          bg-white/80 backdrop-blur-xl
-          rounded-2xl p-6 text-center
-          shadow-lg
-          transition-all duration-500
-          group-hover:bg-white
-          ">
-
-            {/* ICON */}
-            <div className="
-            w-14 h-14 mx-auto mb-4
-            flex items-center justify-center
-            rounded-xl
-            bg-linear-to-r from-fuchsia-600 to-purple-600
-            text-white text-2xl
-            shadow-md
-            transition-all duration-500
-            group-hover:scale-110 group-hover:shadow-lg
-            ">
-              <Icon />
-            </div>
-
-            {/* TITLE */}
-            <h4 className="
-            font-semibold text-gray-800 text-sm
-            transition-colors duration-300
-            group-hover:text-fuchsia-600
-            ">
-              {service.title}
-            </h4>
-
+        <div className="mb-8">
+          <div className="mb-14 flex flex-col items-center text-center">
+            <Eyebrow>Services</Eyebrow>
+            <h3 className="mt-5 text-3xl font-extrabold tracking-tight text-white sm:text-4xl">
+              What We Do <GradText>Best</GradText>
+            </h3>
           </div>
 
-          {/* GLOW EFFECT */}
-          <div className="
-          absolute inset-0 rounded-2xl opacity-0
-          group-hover:opacity-100
-          bg-linear-to-br from-fuchsia-500/20 to-purple-500/20
-          blur-xl transition duration-500
-          -z-10
-          "></div>
+          <div className="grid grid-cols-2 gap-6 sm:grid-cols-3 lg:grid-cols-6">
+            {services.map((service, i) => {
+              const Icon = service.icon;
+              return (
+                <motion.div
+                  key={i}
+                  initial={{ opacity: 0, y: 40 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={viewport}
+                  transition={{ delay: i * 0.08 }}
+                  className="ab-tile group flex h-full cursor-pointer flex-col items-center px-4 pb-7 pt-8 text-center"
+                >
+                  <div className="ab-ball-sq grid h-16 w-16 place-items-center text-3xl group-hover:scale-110 group-hover:-rotate-6">
+                    <Icon />
+                  </div>
 
-        </motion.div>
-      );
-    })}
-
-  </div>
-       </div>
-
-
+                  <h4 className="mt-5 text-sm font-bold leading-tight text-white transition-colors duration-300 group-hover:text-[#B7F63B]">
+                    {service.title}
+                  </h4>
+                </motion.div>
+              );
+            })}
+          </div>
+        </div>
       </div>
     </section>
   );

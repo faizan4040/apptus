@@ -1,10 +1,16 @@
+
 import { ArrowRight, MapPin, Mail, Phone } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
-import { FaInstagram, FaLinkedin, FaTwitter, FaYoutube } from "react-icons/fa";
+import logo from "../assets/icons/logo.png";
+import {
+  FaInstagram,
+  FaLinkedin,
+  FaTwitter,
+  FaYoutube,
+} from "react-icons/fa";
 import { Link } from "react-router-dom";
 
 const Footer = () => {
-
   const [open, setOpen] = useState(false);
   const inputRef = useRef(null);
 
@@ -13,7 +19,6 @@ const Footer = () => {
       inputRef.current?.focus();
     }
   }, [open]);
-
 
   const quickLinks = [
     { name: "Home", href: "/" },
@@ -33,166 +38,302 @@ const Footer = () => {
     { name: "Privacy Policy", href: "/privacy-policy" },
   ];
 
-  
+  const socialLinks = [
+    {
+      icon: <FaInstagram />,
+      href: "https://instagram.com",
+      label: "Instagram",
+    },
+    {
+      icon: <FaTwitter />,
+      href: "https://twitter.com",
+      label: "Twitter",
+    },
+    {
+      icon: <FaYoutube />,
+      href: "https://youtube.com",
+      label: "YouTube",
+    },
+    {
+      icon: <FaLinkedin />,
+      href: "https://linkedin.com",
+      label: "LinkedIn",
+    },
+  ];
 
   return (
-    <footer className="relative bg-black pt-24 -mt-20 overflow-hidden">
+    <footer className="relative mt-[-80px] overflow-hidden bg-[#080908] pt-24">
 
-  {/* MAIN FOOTER CONTENT */}
-  <div className="relative z-10 max-w-7xl mx-auto px-6 lg:px-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-14">
+      {/* BACKGROUND DECORATION */}
+      <div className="pointer-events-none absolute -top-40 -left-40 h-96 w-96 rounded-full bg-[#B7F63B]/5 blur-[130px]" />
+      <div className="pointer-events-none absolute -bottom-40 -right-40 h-96 w-96 rounded-full bg-[#B7F63B]/5 blur-[130px]" />
 
-    {/* BRAND */}
-    <div className="lg:pr-6">
-      <h2 className="text-2xl font-bold text-white mb-4">kodavvy</h2>
-      <p className="text-sm leading-relaxed text-white/90">
-        Sed ante est, euismod nec varius sit amet, mattis a justo.
-        Suspendisse potenti sed dapibus vehicula libero.
-      </p>
+      {/* MAIN FOOTER CONTENT */}
+      <div className="relative z-10 mx-auto grid max-w-7xl grid-cols-1 gap-14 px-6 sm:grid-cols-2 lg:grid-cols-4 lg:px-10">
 
-        <div className="mt-8">
-      <div
-        className={`
-          flex items-center overflow-hidden
-          transition-all duration-500 ease-in-out
-          ${open ? "w-full max-w-md" : "w-14"}
-        `}
-      >
-        {/* INPUT */}
-        <input
-          ref={inputRef}
-          type="email"
-          placeholder="Your e-mail"
-          className={`
-            bg-fuchsia-200 text-black outline-none
-            transition-all duration-500 ease-in-out
-            ${open ? "w-full px-4 py-3 opacity-100" : "w-0 px-0 py-0 opacity-0"}
-            rounded-l-lg
-          `}
-        />
+        {/* BRAND */}
+        <div className="lg:pr-6">
 
-        {/* BUTTON */}
-        <button
-          onClick={() => setOpen(prev => !prev)}
-          className="
-            w-14 h-14 flex items-center justify-center
-            bg-fuchsia-800 text-white
-            rounded-lg
-            hover:bg-fuchsia-900
-            transition-colors duration-300
-            shrink-0 cursor-pointer
-          "
-        >
-          <ArrowRight />
-        </button>
-      </div>
-    </div>
-    </div>
+          {/* COMPANY LOGO */}
+          <Link to="/" className="inline-flex items-center">
+            <img
+              src={logo} 
+              alt="Kodavvy Logo"
+              className="h-12 w-auto max-w-[190px] object-contain object-left"
+            />
+          </Link>
 
-    {/* QUICK LINKS */}
-    <div>
-      <h3 className="text-lg font-semibold text-white mb-5">Quick Links</h3>
-      <ul className="space-y-3 text-lg text-white">
-        {quickLinks.map((item, i) => (
-          <li key={i} className="flex items-center gap-2 hover:text-fuchsia-800 transition hover:underline hover:transition-all duration-300">
-            <ArrowRight size={14} />
-            <Link to={item.href}>{item.name}</Link>
-          </li>
-        ))}
-      </ul>
-    </div>
-
-    {/* COMMUNITY */}
-    <div>
-      <h3 className="text-xl font-semibold text-white mb-5">Community</h3>
-      <ul className="space-y-3 text-lg text-white/90">
-        {communityLinks.map((item, i) => (
-          <li key={i} className="flex items-center gap-2 hover:text-fuchsia-800 transition hover:underline hover:transition-all duration-300">
-            <ArrowRight size={14} />
-            <Link to={item.href}>{item.name}</Link>
-          </li>
-        ))}
-      </ul>
-    </div>
-
-    {/* CONTACT INFO */}
-    <div className="lg:pl-4">
-      <h3 className="text-xl font-semibold text-white mb-6">
-        Contact Information
-      </h3>
-
-      <div className="space-y-4 text-sm text-white/90 ">
-        <div className="flex items-start gap-4">
-          <div className="w-10 h-10 rounded-full border-2 border-dotted border-fuchsia-800 flex items-center justify-center">
-            <MapPin size={18} className="text-fuchsia-800" />
-          </div>
-          <p>
-            <strong>Office Address:</strong><br />
-            5919 Trussville Crossings Pkwy
+          <p className="mt-5 text-sm leading-relaxed text-[#A3A3A3]">
+            Sed ante est, euismod nec varius sit amet, mattis a justo.
+            Suspendisse potenti sed dapibus vehicula libero.
           </p>
+
+          {/* NEWSLETTER */}
+          <div className="mt-8">
+            <div
+              className={`
+                flex items-center overflow-hidden rounded-lg
+                border border-[#B7F63B]/20
+                transition-all duration-500 ease-in-out
+                ${open ? "w-full max-w-md" : "w-14"}
+              `}
+            >
+
+              {/* EMAIL INPUT */}
+              <input
+                ref={inputRef}
+                type="email"
+                placeholder="Your e-mail"
+                aria-label="Your email address"
+                className={`
+                  min-w-0 bg-[#1A1D18] text-white outline-none
+                  placeholder:text-[#A3A3A3]
+                  transition-all duration-500 ease-in-out
+                  ${open
+                    ? "w-full px-4 py-3 opacity-100"
+                    : "w-0 px-0 py-0 opacity-0"
+                  }
+                `}
+              />
+
+              {/* NEWSLETTER BUTTON */}
+              <button
+                type="button"
+                onClick={() => setOpen((prev) => !prev)}
+                aria-label={open ? "Close newsletter input" : "Open newsletter input"}
+                className="
+                  flex h-14 w-14 shrink-0 cursor-pointer
+                  items-center justify-center
+                  bg-[#B7F63B] text-[#080908]
+                  transition-all duration-300
+                  hover:bg-white
+                "
+              >
+                <ArrowRight
+                  size={22}
+                  className={`transition-transform duration-300 ${
+                    open ? "rotate-180" : ""
+                  }`}
+                />
+              </button>
+
+            </div>
+          </div>
         </div>
 
-        <div className="flex items-start gap-4">
-          <div className="w-10 h-10 rounded-full border-2 border-dotted border-fuchsia-800 flex items-center justify-center">
-            <Mail size={18} className="text-fuchsia-800" />
-          </div>
-          <p>
-            <strong>E-Mail:</strong><br />
-            info@kodavvy.com
-          </p>
-        </div>
-
-        <div className="flex items-start gap-4">
-          <div className="w-10 h-10 rounded-full border-2 border-dotted border-fuchsia-800 flex items-center justify-center">
-            <Phone size={18} className="text-fuchsia-800" />
-          </div>
-          <p>
-            <strong>Phone:</strong><br />
-            +91-7568-889-550
-          </p>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  {/* BOTTOM BAR */}
-  <div className="bg-fuchsia-800 mt-16">
-    <div className="max-w-7xl mx-auto px-6 lg:px-10 py-10 text-white space-y-6">
-
-      <div className="flex flex-col sm:flex-row justify-between items-center gap-6">
+        {/* QUICK LINKS */}
         <div>
-          <h4 className="font-semibold text-lg">
-            Hi! We are always here to help you.
-          </h4>
-          <p className="text-sm mt-1 text-gray-300">
-            Reach out to us through any of these support channels
-          </p>
+          <h3 className="mb-6 text-lg font-bold text-white">
+            Quick Links
+            <span className="mt-2 block h-1 w-10 rounded-full bg-[#B7F63B]" />
+          </h3>
+
+          <ul className="space-y-4 text-base text-[#A3A3A3]">
+            {quickLinks.map((item, i) => (
+              <li
+                key={i}
+                className="group flex items-center gap-2 transition-all duration-300 hover:translate-x-1 hover:text-[#B7F63B]"
+              >
+                <ArrowRight
+                  size={15}
+                  className="text-[#B7F63B] transition-transform duration-300 group-hover:translate-x-1"
+                />
+
+                <Link
+                  to={item.href}
+                  className="transition-colors duration-300"
+                >
+                  {item.name}
+                </Link>
+              </li>
+            ))}
+          </ul>
         </div>
 
+        {/* COMMUNITY */}
         <div>
-          <h4 className="font-semibold text-lg mb-3">Connect with us</h4>
-          <div className="flex gap-5 text-xl">
-            <FaInstagram className="hover:text-yellow-300 cursor-pointer transition" />
-            <FaTwitter className="hover:text-blue-400 cursor-pointer transition" />
-            <FaYoutube className="hover:text-red-700 cursor-pointer transition" />
-            <FaLinkedin className="hover:text-blue-800 cursor-pointer transition" />
+          <h3 className="mb-6 text-lg font-bold text-white">
+            Community
+            <span className="mt-2 block h-1 w-10 rounded-full bg-[#B7F63B]" />
+          </h3>
+
+          <ul className="space-y-4 text-base text-[#A3A3A3]">
+            {communityLinks.map((item, i) => (
+              <li
+                key={i}
+                className="group flex items-center gap-2 transition-all duration-300 hover:translate-x-1 hover:text-[#B7F63B]"
+              >
+                <ArrowRight
+                  size={15}
+                  className="text-[#B7F63B] transition-transform duration-300 group-hover:translate-x-1"
+                />
+
+                <Link
+                  to={item.href}
+                  className="transition-colors duration-300"
+                >
+                  {item.name}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        {/* CONTACT INFORMATION */}
+        <div className="lg:pl-4">
+          <h3 className="mb-6 text-lg font-bold text-white">
+            Contact Information
+            <span className="mt-2 block h-1 w-10 rounded-full bg-[#B7F63B]" />
+          </h3>
+
+          <div className="space-y-5 text-sm text-[#A3A3A3]">
+
+            {/* ADDRESS */}
+            <div className="flex items-start gap-4">
+              <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-dashed border-[#B7F63B]/60 bg-[#B7F63B]/10">
+                <MapPin size={19} className="text-[#B7F63B]" />
+              </div>
+
+              <p className="leading-relaxed">
+                <strong className="mb-1 block text-white">
+                  Office Address:
+                </strong>
+                5919 Trussville Crossings Pkwy
+              </p>
+            </div>
+
+            {/* EMAIL */}
+            <div className="flex items-start gap-4">
+              <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-dashed border-[#B7F63B]/60 bg-[#B7F63B]/10">
+                <Mail size={19} className="text-[#B7F63B]" />
+              </div>
+
+              <p className="leading-relaxed">
+                <strong className="mb-1 block text-white">
+                  E-Mail:
+                </strong>
+                info@kodavvy.com
+              </p>
+            </div>
+
+            {/* PHONE */}
+            <div className="flex items-start gap-4">
+              <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-dashed border-[#B7F63B]/60 bg-[#B7F63B]/10">
+                <Phone size={19} className="text-[#B7F63B]" />
+              </div>
+
+              <p className="leading-relaxed">
+                <strong className="mb-1 block text-white">
+                  Phone:
+                </strong>
+                +91-7568-889-550
+              </p>
+            </div>
+
           </div>
         </div>
+
       </div>
 
-      <div className="border-t border-white/20" />
+      {/* BOTTOM BAR */}
+      <div className="relative mt-16 bg-[#B7F63B]">
 
-      <div className="flex flex-col sm:flex-row justify-between items-center gap-4 text-sm">
-        <p>
-          © 2026. All Rights Reserved by <span className="font-semibold">kodavvy</span>
-        </p>
-        <p className="font-medium cursor-pointer hover:text-black transition">
-          Contact Support
-        </p>
+        <div className="mx-auto max-w-7xl space-y-6 px-6 py-9 text-[#080908] lg:px-10">
+
+          {/* SUPPORT + SOCIAL */}
+          <div className="flex flex-col items-center justify-between gap-7 sm:flex-row">
+
+            <div className="text-center sm:text-left">
+              <h4 className="text-lg font-bold">
+                Hi! We are always here to help you.
+              </h4>
+
+              <p className="mt-1 text-sm text-[#080908]/70">
+                Reach out to us through any of these support channels
+              </p>
+            </div>
+
+            {/* SOCIAL LINKS */}
+            <div className="text-center sm:text-left">
+              <h4 className="mb-3 text-base font-bold">
+                Connect with us
+              </h4>
+
+              <div className="flex justify-center gap-3 sm:justify-start">
+                {socialLinks.map((item, i) => (
+                  <a
+                    key={i}
+                    href={item.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={item.label}
+                    className="
+                      flex h-10 w-10 items-center justify-center
+                      rounded-full border border-[#080908]/20
+                      bg-[#080908] text-white
+                      transition-all duration-300
+                      hover:-translate-y-1 hover:bg-white hover:text-[#080908]
+                    "
+                  >
+                    {item.icon}
+                  </a>
+                ))}
+              </div>
+            </div>
+
+          </div>
+
+          {/* DIVIDER */}
+          <div className="border-t border-[#080908]/20" />
+
+          {/* COPYRIGHT */}
+          <div className="flex flex-col items-center justify-between gap-4 text-sm sm:flex-row">
+
+            <div className="flex flex-wrap items-center justify-center gap-2 text-center">
+              <span>
+                © 2026. All Rights Reserved by
+              </span>
+
+              <img
+                src={logo} 
+                alt="Kodavvy"
+                className="h-6 w-auto max-w-[100px] object-contain"
+              />
+            </div>
+
+            <Link
+              to="/contact"
+              className="font-semibold transition-colors duration-300 hover:text-white"
+            >
+              Contact Support
+            </Link>
+
+          </div>
+
+        </div>
       </div>
-    </div>
-  </div>
-</footer>
 
+    </footer>
   );
 };
 

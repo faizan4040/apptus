@@ -214,9 +214,9 @@ const textVariants = {
         animate={{ y: 0 }}
         className="fixed top-4 left-1/2 -translate-x-1/2
         w-[94%] max-w-7xl z-50 rounded-2xl
-        backdrop-blur-xl bg-white/10
-        border border-white/20
-        shadow-[0_8px_32px_rgba(0,0,0,0.2)]
+        backdrop-blur-xl bg-[#1A1D18]/85
+        border border-[#B7F63B]/20
+        shadow-[0_8px_32px_rgba(0,0,0,0.45)]
         px-4 md:px-6 py-3"
       >
         <div className="flex justify-between items-center">
@@ -226,7 +226,7 @@ const textVariants = {
           </Link> 
 
           {/* DESKTOP NAV */}
-          <nav className="hidden lg:flex gap-8 text-black relative">
+          <nav className="hidden lg:flex gap-8 text-white relative">
 
             {menu.map((item, i) => (
               <div
@@ -235,7 +235,7 @@ const textVariants = {
                 onMouseLeave={() => setActive(null)}
                 className="relative cursor-pointer"
               >
-                <span className="hover:text-purple-400">
+                <span className="hover:text-[#B7F63B] transition-colors">
                   {item.title}
                 </span>
 
@@ -249,8 +249,8 @@ const textVariants = {
                 className="
                 absolute left-1/2 -translate-x-1/2 top-16
                 w-212.5 max-w-[95vw]
-                bg-[#020617]/95 backdrop-blur-xl
-                border border-white/10
+                bg-[#1A1D18]/95 backdrop-blur-xl
+                border border-[#B7F63B]/15
                 rounded-3xl shadow-2xl
                 overflow-hidden"
               >
@@ -268,7 +268,7 @@ const textVariants = {
                       <h3 className="text-white text-lg font-semibold">
                         {item.title}
                       </h3>
-                      <p className="text-sm text-gray-300 mt-1">
+                      <p className="text-sm text-[#A3A3A3] mt-1">
                         {item.description}
                       </p>
                     </div>
@@ -291,7 +291,7 @@ const textVariants = {
 
                         {/* Animated Background */}
                         <motion.div
-                          className="absolute inset-0 bg-linear-to-r from-purple-500/0 via-purple-500/20 to-purple-500/0"
+                          className="absolute inset-0 bg-linear-to-r from-[#B7F63B]/0 via-[#B7F63B]/15 to-[#B7F63B]/0"
                           initial={{ x: "-100%" }}
                           variants={{
                             hover: { x: "100%", transition: { duration: 0.6 } }
@@ -301,7 +301,7 @@ const textVariants = {
                         {/* ICON */}
                         <motion.div
                           variants={iconVariants}
-                          className="relative z-10 w-10 h-10 flex items-center justify-center rounded-lg bg-purple-500/10 text-purple-400 shadow-md"
+                          className="relative z-10 w-10 h-10 flex items-center justify-center rounded-lg bg-[#B7F63B]/10 text-[#B7F63B] shadow-md"
                         >
                           {sub.icon}
                         </motion.div>
@@ -310,14 +310,14 @@ const textVariants = {
                         <div className="relative z-10 flex flex-col">
                           <motion.span
                             variants={textVariants}
-                            className="text-gray-200 font-medium"
+                            className="text-white font-medium"
                           >
                             {sub.name}
                           </motion.span>
 
                           <motion.span
                             variants={textVariants}
-                            className="text-xs text-gray-500"
+                            className="text-xs text-[#A3A3A3]"
                           >
                             {sub.desc}
                           </motion.span>
@@ -338,15 +338,15 @@ const textVariants = {
             ))}
 
             {/* NO DROPDOWN LINKS */}
-            <Link to="/design" className="hover:text-purple-400">
+            <Link to="/design" className="hover:text-[#B7F63B] transition-colors">
               DESIGN
             </Link>
 
-            <Link to="/portfolio" className="hover:text-purple-400">
+            <Link to="/portfolio" className="hover:text-[#B7F63B] transition-colors">
               PORTFOLIO
             </Link>
 
-            <Link to="/contactus" className="hover:text-purple-400">
+            <Link to="/contactus" className="hover:text-[#B7F63B] transition-colors">
               CONTACT
             </Link>
 
@@ -356,7 +356,7 @@ const textVariants = {
           <div className="flex items-center gap-4 text-white">
 
             <Search
-              className="cursor-pointer"
+              className="cursor-pointer hover:text-[#B7F63B] transition-colors"
               onClick={() => setSearchOpen(true)}
             />
 
@@ -378,7 +378,7 @@ const textVariants = {
             animate={{ x: 0 }}
             exit={{ x: "100%" }}
             className="fixed top-0 right-0 w-[80%] h-full
-            bg-[#020617] z-100 p-6 overflow-y-auto"
+            bg-[#080908] z-100 p-6 overflow-y-auto"
           >
             <X
               className="text-white mb-6 cursor-pointer"
@@ -409,7 +409,7 @@ const textVariants = {
                         <Link
                           key={idx}
                           to={sub.path}
-                          className="block text-gray-400 py-2"
+                          className="block text-[#A3A3A3] hover:text-[#B7F63B] py-2"
                           onClick={() => setMobileMenu(false)}
                         >
                           {sub.name}
@@ -450,15 +450,15 @@ const textVariants = {
               initial={{ y: -80 }}
               animate={{ y: 0 }}
               exit={{ y: -80 }}
-              className="bg-[#020617] w-[90%] max-w-xl
-              p-4 rounded-xl border border-white/10"
+              className="bg-[#1A1D18] w-[90%] max-w-xl
+              p-4 rounded-xl border border-[#B7F63B]/20"
             >
               <div className="flex items-center gap-3">
 
                 <input
                   autoFocus
                   placeholder="Search services..."
-                  className="bg-transparent outline-none w-full text-white"
+                  className="bg-transparent outline-none w-full text-white placeholder:text-[#A3A3A3]"
                 />
 
                 <X
@@ -474,6 +474,3 @@ const textVariants = {
     </>
   );
 }
-
-
-
