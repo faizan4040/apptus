@@ -11,9 +11,6 @@ import uiux_3 from "../assets/videos/uiux_3.mp4";
 
 import { FaPenNib, FaLaptopCode, FaMobileAlt, FaBullhorn } from "react-icons/fa";
 
-/* Palette: bg #080908 | lime #B7F63B | white #FFFFFF | grey #A3A3A3 | surface #1A1D18 */
-
-// Buttons ke links, apne routes ke hisaab se badlo
 const CASE_STUDY_LINK = "/portfolio";
 const CONTACT_LINK = "/contact";
 
