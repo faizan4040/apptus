@@ -12,7 +12,6 @@ dist
 build
 *.log
 *.mov
-*.mp4
 *.zip
 *.rar
 *.mov
