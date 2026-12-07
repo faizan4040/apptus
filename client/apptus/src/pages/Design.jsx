@@ -83,7 +83,7 @@ const VideoTile = ({ src, poster, alt }) => {
   }, [reduce, failed]);
 
   if (failed) {
-    return <img src={poster} alt={alt} className="w-full h-full object-cover rounded-[1.5rem]" />;
+    return <img src={poster} alt={alt} className="w-full h-full object-cover rounded-3xl" />;
   }
 
   const toggle = () => {
@@ -94,7 +94,7 @@ const VideoTile = ({ src, poster, alt }) => {
   };
 
   return (
-    <div className="relative w-full h-full overflow-hidden rounded-[1.5rem]">
+    <div className="relative w-full h-full overflow-hidden rounded-3xl">
       <video
         ref={ref}
         src={src}
@@ -135,14 +135,14 @@ const FlipCard = ({ item }) => {
   };
 
   return (
-    <div className={`flip h-[300px] ${flipped ? "is-flipped" : ""}`}>
+    <div className={`flip h-75 ${flipped ? "is-flipped" : ""}`}>
       <div className="flip-inner">
         {/* FRONT */}
         <button
           type="button"
           onClick={onClick}
           aria-label={`${item.title}: ${item.desc} Tap to see more.`}
-          className="flip-face clay rounded-[2rem] p-7 flex flex-col items-center justify-center text-center"
+          className="flip-face clay rounded-4xl p-7 flex flex-col items-center justify-center text-center"
         >
           <span className="clay-lime w-16 h-16 rounded-full grid place-items-center mb-5">
             <Icon className="text-2xl" />
@@ -152,7 +152,7 @@ const FlipCard = ({ item }) => {
         </button>
 
         {/* BACK */}
-        <div className="flip-face flip-back clay-lime rounded-[2rem] p-7 flex flex-col items-center justify-center text-center">
+        <div className="flip-face flip-back clay-lime rounded-4xl p-7 flex flex-col items-center justify-center text-center">
           <h4 className="font-extrabold text-xl mb-3">{item.title}</h4>
           <p className="text-sm leading-relaxed mb-6">{item.back}</p>
           <a
@@ -194,7 +194,7 @@ const Design = () => {
 
             <div className="grid grid-cols-3 gap-4 sm:gap-6 mt-10">
               {stats.map(([n, l]) => (
-                <div key={l} className="clay rounded-[1.5rem] p-4 sm:p-5">
+                <div key={l} className="clay rounded-3xl p-4 sm:p-5">
                   <p className="text-2xl sm:text-3xl font-extrabold text-[#B7F63B]">{n}</p>
                   <p className="text-[#A3A3A3] text-xs sm:text-sm mt-1">{l}</p>
                 </div>
@@ -210,15 +210,15 @@ const Design = () => {
           </div>
 
           {/* Media: 2 VIDEO (lamba + upar wala) + 1 chhota image */}
-          <div className="grid grid-cols-2 grid-rows-2 gap-5 h-[420px] sm:h-[540px]">
-            <div className="clay rounded-[2rem] p-2 row-span-2">
+          <div className="grid grid-cols-2 grid-rows-2 gap-5 h-105 sm:h-135">
+            <div className="clay rounded-4xl p-2 row-span-2">
               <VideoTile src={uiux_3} poster={uiux_1} alt="UI/UX case study video" />
             </div>
-            <div className="clay rounded-[2rem] p-2">
+            <div className="clay rounded-4xl p-2">
               <VideoTile src={uiux_5} poster={uiux_1} alt="UI/UX screen design video" />
             </div>
-            <div className="clay rounded-[2rem] p-2">
-              <img src={uiux_1} alt="UI/UX design preview, animated" className="w-full h-full object-cover rounded-[1.5rem]" />
+            <div className="clay rounded-4xl p-2">
+              <img src={uiux_1} alt="UI/UX design preview, animated" className="w-full h-full object-cover rounded-3xl" />
             </div>
           </div>
         </div>
@@ -231,7 +231,7 @@ const Design = () => {
             <img
               src={designer}
               alt="Our designer at work"
-              className="w-full h-[420px] object-cover rounded-[2.4rem]"
+              className="w-full h-105 object-cover rounded-[2.4rem]"
             />
           </div>
 

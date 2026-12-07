@@ -1,613 +1,485 @@
-import { motion } from "framer-motion";
-import { FaArrowRight, FaYoutube } from "react-icons/fa";
+import React, { useEffect, useState } from "react";
+import { motion, useReducedMotion } from "framer-motion";
+import {
+  FaSearch, FaMapMarkerAlt, FaShoppingCart, FaCogs, FaLink, FaChartLine,
+  FaPenNib, FaStar, FaBullhorn, FaCheck, FaTwitter, FaInstagram, FaDribbble,
+} from "react-icons/fa";
 import seo from "../assets/images/seo.jpg";
 import SemFaqSection from "./SemFaqSection";
 
-const services = [
-  "Strategy",
-  "Content Creation",
-  "SEO Optimization",
-  "UI / UX Design",
-  "Analytics",
-  "Email Marketing",
+const CONTACT_LINK = "/contact";
+
+// Banner menu and social links: change the paths to match your site
+const NAV = [
+  { label: "Home", href: "/" },
+  { label: "About", href: "/about" },
+  { label: "Service", href: "/seo", active: true },
+  { label: "Contact", href: CONTACT_LINK },
+];
+const SOCIAL = [
+  { label: "Twitter", href: "#", icon: FaTwitter },
+  { label: "Instagram", href: "#", icon: FaInstagram },
+  { label: "Dribbble", href: "#", icon: FaDribbble },
 ];
 
+const slides = [
+  { a: "Rank higher", b: "on Google", text: "Search campaigns that bring qualified visitors to your website, with clear monthly numbers." },
+  { a: "Local", b: "SEO", text: "Show up in your city's searches with an optimized Google Business Profile and local pages." },
+  { a: "Content that", b: "converts", text: "Blogs, landing pages and on-page fixes written to attract search traffic and turn it into leads." },
+];
+
+const Arrow = () => (
+  <svg viewBox="0 0 24 24" className="w-4 h-4" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+    <path d="M7 17 17 7M8 7h9v9" />
+  </svg>
+);
+
+// Sample numbers: replace with your real client results
+const stats = [
+  ["+120%", "Organic traffic"],
+  ["Top 10", "Keyword rankings"],
+  ["3x", "Qualified leads"],
+];
+
+const focusAreas = [
+  "Keyword strategy", "On-page optimization", "Technical SEO",
+  "Local SEO", "Link building", "Monthly reporting",
+];
+
+const services = [
+  { icon: FaSearch, title: "Enterprise SEO", desc: "Scalable SEO for large sites: competitive keywords, advanced technical fixes and multi-location targeting." },
+  { icon: FaMapMarkerAlt, title: "Local SEO", desc: "Rank in your city with an optimized Google Business Profile, local citations and geo-targeted pages." },
+  { icon: FaShoppingCart, title: "E-commerce SEO", desc: "Product page optimization, structured data and clean site structure to turn searches into orders." },
+  { icon: FaCogs, title: "Technical SEO", desc: "Faster loading, mobile friendliness, crawlability and indexing fixes that search engines reward." },
+  { icon: FaLink, title: "Off-page SEO", desc: "Authority building through quality backlinks, guest posts and digital PR." },
+  { icon: FaChartLine, title: "Conversion optimization", desc: "Landing page testing and user behavior analysis to turn more visitors into leads and sales." },
+];
+
+const process = [
+  { title: "Audit", desc: "We review your site's technical health, content and competitors to find what holds your rankings back." },
+  { title: "Strategy", desc: "We pick the keywords and pages worth targeting, and set a clear plan with monthly goals." },
+  { title: "Optimize", desc: "We fix technical issues, improve content and build links, starting with the biggest gains." },
+  { title: "Report", desc: "You get a monthly report on rankings, traffic and leads, plus the next steps." },
+];
+
+const benefits = [
+  { icon: FaChartLine, title: "Smarter keyword research", desc: "AI tools surface search topics and questions your customers actually use." },
+  { icon: FaPenNib, title: "Better content", desc: "Content briefs and optimization guided by what already ranks, reviewed by our editors." },
+  { icon: FaCogs, title: "Faster technical audits", desc: "Automated crawls catch broken links, slow pages and indexing errors early." },
+  { icon: FaStar, title: "Review management", desc: "Collect positive reviews and respond to feedback to build trust on Google and social." },
+  { icon: FaBullhorn, title: "Google Ads support", desc: "PPC campaigns that bring traffic while your organic rankings grow." },
+  { icon: FaLink, title: "Content marketing", desc: "Blogs, infographics and video made to attract, inform and convert." },
+];
 
 const plans = [
   {
-    title: "Basic Package",
-    price: "₹12000",
-    features: [
-      "Keyword Research & Analysis",
-      "On-Page SEO Optimization",
-      "Google My Business Setup",
-      "Monthly Performance Reports",
-      "Basic Link Building",
-      "Website Audit",
-    ],
+    title: "Basic", price: "₹12,000",
+    features: ["Keyword research and analysis", "On-page SEO optimization", "Google Business Profile setup", "Basic link building", "Website audit", "Monthly performance report"],
   },
   {
-    title: "Standard Package",
-    price: "₹20000",
-    popular: true,
-    features: [
-      "Everything in Basic Package",
-      "Advanced Keyword Targeting",
-      "Content Optimization",
-      "Technical SEO",
-      "Local & National SEO",
-      "Competitor Analysis",
-      "Monthly Reports & Insights",
-    ],
+    title: "Standard", price: "₹20,000", popular: true,
+    features: ["Everything in Basic", "Advanced keyword targeting", "Content optimization", "Technical SEO", "Local and national SEO", "Competitor analysis", "Monthly report with insights"],
   },
   {
-    title: "Premium Package",
-    price: "₹35000",
-    features: [
-      "Everything in Standard Package",
-      "Custom SEO Strategy Development",
-      "Advanced Link Building & Outreach",
-      "Conversion Rate Optimization (CRO)",
-      "Content Marketing & Blogging",
-      "Review & Reputation Management",
-    ],
+    title: "Premium", price: "₹35,000",
+    features: ["Everything in Standard", "Custom SEO strategy", "Advanced link building and outreach", "Conversion rate optimization", "Content marketing and blogging", "Review and reputation management"],
   },
 ];
 
+const reveal = {
+  initial: { opacity: 0, y: 30 },
+  whileInView: { opacity: 1, y: 0 },
+  viewport: { once: true, margin: "-60px" },
+  transition: { duration: 0.5 },
+};
+
+const Heading = ({ title, text, dark }) => (
+  <div className="text-center mb-14">
+    <h2 className={`text-4xl md:text-5xl font-extrabold ${dark ? "text-white" : "text-[#080908]"}`}>{title}</h2>
+    {text && (
+      <p className={`mt-4 max-w-2xl mx-auto leading-relaxed ${dark ? "text-[#A3A3A3]" : "text-[#5c6057]"}`}>{text}</p>
+    )}
+  </div>
+);
+
 const Seo = () => {
+  const [url, setUrl] = useState("");
+  const [phone, setPhone] = useState("");
+  const [sent, setSent] = useState(false);
+  const [slide, setSlide] = useState(0);
+  const [playing, setPlaying] = useState(true);
+  const reduce = useReducedMotion();
+
+  useEffect(() => {
+    if (!playing || reduce) return;
+    const t = setInterval(() => setSlide((n) => (n + 1) % slides.length), 5000);
+    return () => clearInterval(t);
+  }, [playing, reduce]);
+
+  const go = (n) => setSlide((n + slides.length) % slides.length);
+  const current = slides[slide];
+
+  const onSubmit = (e) => {
+    e.preventDefault();
+    // TODO: send { url, phone } to your backend or email service
+    setSent(true);
+  };
+
   return (
-    <div className="overflow-x-hidden  py-32">
+    <div className="w-full bg-white text-[#080908] overflow-x-hidden">
+      {/* ============ HERO BANNER ============ */}
+      <section className="relative pt-28 pb-12 overflow-hidden">
+        <div className="absolute top-20 left-1/2 -translate-x-1/2 w-[70%] h-72 rounded-full bg-[#B7F63B]/25 blur-3xl" />
 
-      {/* ================= HERO ================= */}
-        <section className="sticky top-0 z-10 h-screen flex items-center bg-[#f7f8fa] px-2 md:px-6">
-
-        {/* HERO FLOATING WRAPPER */}
-        <div className="relative w-full h-[92vh] max-w-412.5 mx-auto rounded-[60px] overflow-hidden shadow-[0px_40px_80px_rgba(0,0,0,0.25)]">
-
-            {/* BG IMAGE */}
-            <img
-            src={seo}
-            className="absolute inset-0 w-full h-full object-cover scale-105"
-            alt=""
-            />
-
-            {/* OVERLAY */}
-            <div className="absolute inset-0 bg-linear-to-r from-black via-black/60 to-transparent" />
-
-            {/* CONTENT */}
-            <div className="relative h-full flex items-center px-6 md:px-20 text-white">
-
-            <div className="max-w-2xl">
-
-                <motion.h1
-                initial={{ y: 80, opacity: 0 }}
-                animate={{ y: 0, opacity: 1 }}
-                transition={{ duration: 0.8 }}
-                className="text-4xl md:text-6xl lg:text-7xl font-bold leading-tight mb-6"
-                >
-                Digital Marketing <br /> Services
-                </motion.h1>
-
-                <motion.p
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                transition={{ delay: 0.3 }}
-                className="text-white/80 text-lg mb-8 max-w-lg"
-                >
-                Grow your business faster with performance-driven
-                digital marketing strategies and smart automation
-                solutions tailored for your brand.
-                </motion.p>
-
-                <motion.button
-                initial={{ scale: 0.9, opacity: 0 }}
-                animate={{ scale: 1, opacity: 1 }}
-                transition={{ delay: 0.5 }}
-                whileHover={{ scale: 1.05 }}
-                className="bg-fuchsia-600 hover:bg-fuchsia-700 transition px-8 py-3 rounded-full font-medium shadow-lg"
-                >
-                Get Started →
-                </motion.button>
-
+        <div className="relative max-w-[1500px] mx-auto px-4 md:px-8">
+          <div className="clay rounded-[3rem] md:rounded-[4rem] p-6 md:p-10 md:min-h-[590px]">
+            {/* Top bar: menu + social */}
+            <div className="flex flex-wrap items-center justify-between gap-4">
+              <nav aria-label="Banner menu" className="clay-inset rounded-full p-2 flex items-center gap-1 overflow-x-auto max-w-full">
+                {NAV.map((n) => (
+                  <a
+                    key={n.label}
+                    href={n.href}
+                    aria-current={n.active ? "page" : undefined}
+                    className={`px-5 py-2.5 rounded-full text-sm md:text-base font-semibold whitespace-nowrap ${n.active ? "clay-lime" : "text-[#E5E5E5] hover:text-[#B7F63B]"}`}
+                  >
+                    {n.label}
+                  </a>
+                ))}
+              </nav>
+              <div className="flex gap-3">
+                {SOCIAL.map(({ label, href, icon: Icon }) => (
+                  <a key={label} href={href} aria-label={label} className="clay-round w-11 h-11 rounded-full grid place-items-center text-[#B7F63B] btn-press">
+                    <Icon />
+                  </a>
+                ))}
+              </div>
             </div>
 
-            </div>
-
-        </div>
-
-        </section>
-
-
-
-      {/* ================= OVERLAP ================= */}
-      <section className="relative z-20 -mt-[20vh] pb-32 px-4">
-
-        <div className="w-[92%] mx-auto bg-white/80 backdrop-blur-2xl rounded-[50px] shadow-[0_30px_60px_rgba(0,0,0,0.08)] p-8 md:p-14 grid lg:grid-cols-3 gap-16 items-center">
-
-        <div className="space-y-6">
-            {services.map((item, i) => (
-            <motion.div
-                key={i}
-                whileHover={{ x: 6 }}
-                className="flex items-center gap-3 text-lg font-medium text-gray-700 cursor-pointer"
-            >
-                <FaArrowRight className="text-fuchsia-600 text-sm" />
-                {item}
-            </motion.div>
-            ))}
-        </div>
-
-
-        {/* MIDDLE CONTENT */}
-        <motion.div
-            initial={{ y: 60, opacity: 0 }}
-            whileInView={{ y: 0, opacity: 1 }}
-            transition={{ duration: 0.6 }}
-            className="flex flex-col justify-center"
-        >
-            <h2 className="text-4xl font-bold mb-4 leading-snug">
-            Social Media Management
-            </h2>
-
-            <p className="text-gray-600 mb-6 max-w-md">
-            Boost brand engagement using strategic campaigns
-            and performance-driven marketing automation.
-            </p>
-
-            <button className="bg-fuchsia-600 text-white px-7 py-3 rounded-full w-fit hover:bg-fuchsia-700 transition">
-            Explore More
-            </button>
-        </motion.div>
-
-
-        {/* RIGHT PROFESSIONAL CARD */}
-        <motion.div
-            whileHover={{ y: -6 }}
-            className="bg-white rounded-3xl shadow-lg p-4"
-        >
-            <img
-            src={seo}
-            className="w-full h-65 md:h-75 object-cover rounded-2xl"
-            alt=""
-            />
-
-            <div className="mt-5">
-            <h3 className="text-xl font-semibold mb-1">
-                Build Strong Brand Identity
-            </h3>
-
-            <p className="text-sm text-gray-500">
-                Enhance your digital presence with modern
-                marketing solutions.
-            </p>
-            </div>
-        </motion.div>
-
-        </div>
-
-
-        {/* ================= VIDEO SECTION ================= */}
-       <div className="mt-32 bg-white rounded-[60px] shadow-[0_20px_60px_rgba(0,0,0,0.06)] py-20 px-6 md:px-14">
-
-        {/* HEADING */}
-        <div className="text-center -mt-16">
-            <h2 className="text-4xl md:text-5xl font-bold mb-3">
-            Collaborate Together
-            </h2>
-            <p className="text-gray-500 max-w-xl mx-auto">
-            Discover powerful digital solutions that help you
-            grow faster and smarter in today’s online world.
-            </p>
-        </div>
-
-  {/* CARDS */}
-  <div className="grid sm:grid-cols-2 lg:grid-cols-5 gap-8">
-
-    {[1,2,3,4,5].map((_,i)=>(
-      <motion.div
-        key={i}
-        whileHover={{ y:-6 }}
-        transition={{ duration:0.3 }}
-        className="bg-white rounded-3xl p-3 shadow-md hover:shadow-xl transition cursor-pointer"
-      >
-
-        {/* IMAGE */}
-        <div className="relative overflow-hidden rounded-2xl">
-          <img
-            src={seo}
-            className="w-full h-42.5 object-cover group-hover:scale-105 transition duration-500"
-            alt=""
-          />
-
-          {/* SEARCH ICON */}
-          <div className="absolute top-3 right-3 bg-white/80 backdrop-blur-md p-2 rounded-full shadow">
-            <svg
-              xmlns="http://www.w3.org/2000/svg"
-              className="h-4 w-4 text-gray-700"
-              fill="none"
-              viewBox="0 0 24 24"
-              stroke="currentColor"
-            >
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2}
-                d="M21 21l-4.35-4.35m1.85-5.15a7 7 0 11-14 0 7 7 0 0114 0z"
-              />
-            </svg>
-          </div>
-        </div>
-
-        {/* CONTENT */}
-        <div className="mt-4 px-1 pb-2">
-          <h4 className="text-base font-semibold mb-1">
-            Marketing Strategy
-          </h4>
-          <p className="text-sm text-gray-500">
-            Improve brand reach with smart digital planning.
-          </p>
-        </div>
-
-      </motion.div>
-    ))}
-
-  </div>
-
-      </div>
-
-
-      </section>
-
-
-        <section className=" bg-white relative overflow-hidden">
-
-        {/* LIGHT GRADIENT BLOB */}
-        <div className="absolute -bottom-24 -right-24 w-105 h-105 bg-fuchsia-100 rounded-full blur-[120px] opacity-40"></div>
-
-        <div className="max-w-350 mx-auto px-6 md:px-12 relative z-10">
-
-            {/* HEADING */}
-            <motion.div
-            initial={{ y:40, opacity:0 }}
-            whileInView={{ y:0, opacity:1 }}
-            transition={{ duration:0.6 }}
-            className="text-center mb-20"
-            >
-
-            <p className="uppercase tracking-widest text-fuchsia-600 text-sm mb-2">
-                kodavvy SEO SERVICES
-            </p>
-
-            <h2 className="text-4xl md:text-5xl font-bold mb-4">
-                Our SEO Services That Deliver Results
-            </h2>
-
-            <p className="text-gray-500 max-w-2xl mx-auto">
-                Data-driven SEO strategies designed to increase visibility,
-                drive qualified traffic and accelerate measurable growth.
-            </p>
-
-            </motion.div>
-
-
-            {/* SERVICE CARDS */}
-            <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-8">
-
-            {[
-                {
-                title:"Enterprise SEO",
-                desc:"Scalable SEO solutions for large businesses focusing on high competition keywords and multi location targeting."
-                },
-                {
-                title:"Local SEO",
-                desc:"Improve local search rankings with optimized GMB listings and geo targeted content strategies."
-                },
-                {
-                title:"E-Commerce SEO",
-                desc:"Optimize product pages and site structure to increase discoverability and boost conversions."
-                },
-                {
-                title:"Technical SEO",
-                desc:"Enhance speed, indexing and mobile friendliness for better performance and rankings."
-                },
-                {
-                title:"Off Page SEO",
-                desc:"Build authority through strategic link building and digital PR campaigns."
-                },
-                {
-                title:"Conversion Optimization",
-                desc:"Analyze user behaviour and improve landing pages to maximize leads and sales."
-                }
-            ].map((item,i)=>(
-
-                <motion.div
-                key={i}
-                initial={{ y:60, opacity:0 }}
-                whileInView={{ y:0, opacity:1 }}
-                transition={{ delay:i*0.1 }}
-                whileHover={{ y:-8 }}
-                className="group relative bg-white p-7 rounded-3xl border border-gray-100 shadow-md hover:shadow-2xl transition duration-500"
-                >
-
-                {/* HOVER GLOW BORDER */}
-                <div className="absolute inset-0 rounded-3xl opacity-0 group-hover:opacity-100 transition duration-500 
-                bg-linear-to-r from-fuchsia-500/20 via-purple-500/20 to-pink-500/20 blur-lg"></div>
-
-                {/* ICON */}
-                <div className="w-12 h-12 flex items-center justify-center rounded-full bg-fuchsia-100 mb-5 relative z-10">
-                    🔎
-                </div>
-
-                <h3 className="text-lg font-semibold mb-2 relative z-10">
-                    {item.title}
-                </h3>
-
-                <p className="text-gray-500 text-sm leading-relaxed relative z-10">
-                    {item.desc}
-                </p>
-
+            <div className="grid lg:grid-cols-2 gap-10 items-center mt-8 lg:mt-4">
+              {/* Left: slide text */}
+              <div className="flex flex-col justify-between min-h-[340px]">
+                <motion.div key={slide} initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5 }}>
+                  <h1 className="text-5xl md:text-6xl font-extrabold leading-[0.98] mb-5">
+                    {current.a}
+                    <br />
+                    <span className="text-[#B7F63B]">{current.b}</span>
+                  </h1>
+                  <p className="text-[#A3A3A3] text-base md:text-lg leading-relaxed max-w-lg mb-7">{current.text}</p>
+                  <a href="#audit" className="clay-lime inline-flex items-center gap-2 px-8 py-4 rounded-full font-bold text-base btn-press">
+                    Get a free audit <Arrow />
+                  </a>
                 </motion.div>
 
-            ))}
-
-            </div>
-
-        </div>
-
-        </section>
-
-
-        <section className="py-28 bg-[#f7f8fa] relative overflow-hidden">
-
-  {/* BACKGROUND GLOW */}
-  <div className="absolute -top-24 -left-24 w-[420px] h-[420px] bg-fuchsia-200 rounded-full blur-[120px] opacity-30"></div>
-
-  <div className="max-w-[1300px] mx-auto px-6 md:px-10">
-
-    <div className="grid lg:grid-cols-2 gap-16 items-center">
-
-      {/* LEFT CONTENT */}
-      <motion.div
-        initial={{ x:-80, opacity:0 }}
-        whileInView={{ x:0, opacity:1 }}
-        transition={{ duration:0.6 }}
-      >
-
-        <p className="uppercase tracking-widest text-fuchsia-600 text-sm mb-3">
-          Get A Free Website Audit
-        </p>
-
-        <h2 className="text-4xl md:text-5xl font-bold mb-5 leading-tight">
-          Unlock the full potential <br/>
-          of your website
-        </h2>
-
-        <p className="text-gray-500 max-w-lg">
-          Our AI powered audit analyzes your SEO performance,
-          technical health, user experience and loading speed
-          to identify growth opportunities.
-        </p>
-
-      </motion.div>
-
-
-      {/* RIGHT FORM CARD */}
-      <motion.div
-        initial={{ x:80, opacity:0 }}
-        whileInView={{ x:0, opacity:1 }}
-        transition={{ duration:0.6 }}
-        className="relative bg-white p-8 md:p-10 rounded-[30px] shadow-2xl border border-gray-100"
-      >
-
-        {/* INPUT URL */}
-        <div className="mb-5">
-          <label className="text-sm text-gray-600 mb-1 block">
-            Enter URL
-          </label>
-          <input
-            type="text"
-            placeholder="https://yourwebsite.com"
-            className="w-full px-4 py-3 rounded-xl border border-gray-200 focus:outline-none focus:ring-2 focus:ring-fuchsia-500"
-          />
-        </div>
-
-        {/* PHONE */}
-        <div className="mb-6">
-          <label className="text-sm text-gray-600 mb-1 block">
-            Enter Phone
-          </label>
-          <input
-            type="text"
-            placeholder="+91 9876543210"
-            className="w-full px-4 py-3 rounded-xl border border-gray-200 focus:outline-none focus:ring-2 focus:ring-fuchsia-500"
-          />
-        </div>
-
-        {/* BUTTON */}
-        <button className="w-full bg-fuchsia-600 hover:bg-fuchsia-700 text-white py-3 rounded-xl font-semibold transition">
-          Audit My Site →
-        </button>
-
-      </motion.div>
-
-    </div>
-
-  </div>
-
-        </section>
-
-
-
-      {/* ================= AI SEO BENEFITS ================= */}
-        <section className="py-20 bg-[#f7f8fa] relative overflow-hidden">
-
-        {/* BACKGROUND GRADIENT BLOB */}
-        <div className="absolute -top-20 -left-20 max-w-125 h-125 bg-fuchsia-200 rounded-full blur-[120px] opacity-30"></div>
-
-        <div className="max-w-7xl mx-auto px-4 md:px-10 relative z-10">
-
-            {/* SECTION HEADING */}
-            <motion.div
-            initial={{ y: 50, opacity: 0 }}
-            whileInView={{ y: 0, opacity: 1 }}
-            transition={{ duration: 0.6 }}
-            className="text-center mb-20"
-            >
-            <p className="uppercase tracking-widest text-fuchsia-600 text-sm mb-2">
-                kodavvy EXPERTIES
-            </p>
-
-            <h2 className="text-4xl md:text-5xl font-bold mb-4">
-                Benefits of SEO Powered by AI
-            </h2>
-
-            <p className="text-gray-500 max-w-3xl mx-auto">
-                At kodavvy Technologies, we integrate AI driven SEO solutions
-                to revolutionize how businesses improve search rankings,
-                enhance online visibility and drive organic traffic.
-            </p>
-            </motion.div>
-
-            {/* CARDS GRID */}
-            <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-10 ">
-
-            {[
-                {
-                title:"Enterprise SEO",
-                desc:"Scalable SEO solutions designed for large businesses and enterprises, focusing on high competition keywords, advanced technical optimization, and multi location targeting to enhance global visibility and brand authority."
-                },
-                {
-                title:"Local SEO",
-                desc:"Get found by customers in your area with our Local SEO services. We optimize your Google My Business (GMB) listing, enhance local citations, and improve geo-targeted content to drive foot traffic and increase local search rankings."
-                },
-                {
-                title:"E-Commerce SEO",
-                desc:"Boost your online store’s visibility with our specialized E Commerce SEO strategies. We optimize product pages, implement structured data, and improve site architecture to increase organic traffic, product discoverability, and conversion rates."
-                },
-                {
-                title:"Technical SEO",
-                desc:"Ensure your website is technically sound with our Technical SEO services. We focus on site speed optimization, mobile friendliness, crawlability, indexing, and security to improve search engine rankings and provide a seamless user experience."
-                },
-                {
-                title:"Off Page SEO",
-                desc:"Build your domain authority and brand reputation through strategic link building, guest posting, and digital PR. Our Off Page SEO efforts strengthen your website’s credibility and increase its visibility in search engine results"
-                },
-                {
-                title:"Conversion Optimization",
-                desc:"Drive more leads and sales with our Conversion Rate Optimization (CRO) services. We analyze user behavior, conduct A/B testing, and optimize landing pages to improve engagement and maximize conversions."
-                },
-                {
-                title:"Review Management",
-                desc:"Boost your online reputation with our Review Management services. We help you gather positive customer reviews, manage negative feedback, and build trust and credibility across review platforms and social channels."
-                },
-                {
-                title:"Content Marketing",
-                desc:"Engage your audience with high quality, SEO friendly content. Our Content Marketing services include blog creation, infographics, video content, and more strategically designed to attract, inform, and convert your target audience."
-                },
-                {
-                title:"Google Ads",
-                desc:"Enhance your SEO efforts with Google Ads campaigns that drive immediate traffic and qualified leads. Our experts craft high converting PPC strategies, manage ad spend, and optimize performance for maximum ROI."
-                }
-            ].map((item,i)=>(
-
-                <motion.div
-                key={i}
-                initial={{ y: 60, opacity: 0 }}
-                whileInView={{ y: 0, opacity: 1 }}
-                transition={{ delay:i*0.1 }}
-                whileHover={{ y:-8 }}
-                className="bg-white p-8 rounded-[30px] shadow-lg hover:shadow-2xl transition duration-500 group border border-gray-100"
-                >
-
-                {/* ICON CIRCLE */}
-                <div className="w-14 h-14 flex items-center justify-center rounded-full bg-fuchsia-100 mb-6 group-hover:scale-110 transition">
-
-                    🔍
-
+                <div className="flex items-center gap-4 mt-8" role="group" aria-label="Slide controls">
+                  <button type="button" onClick={() => go(slide - 1)} aria-label="Previous slide" className="clay-round w-12 h-12 rounded-full text-[#B7F63B] text-xl btn-press">‹</button>
+                  <div className="flex items-center gap-3">
+                    {slides.map((_, n) => (
+                      <button
+                        key={n} type="button" onClick={() => setSlide(n)} aria-label={`Go to slide ${n + 1}`}
+                        aria-current={n === slide}
+                        className={`h-3 rounded-full transition-all ${n === slide ? "w-12 bg-[#B7F63B]" : "w-3 bg-[#5c6057]"}`}
+                      />
+                    ))}
+                  </div>
+                  <button type="button" onClick={() => go(slide + 1)} aria-label="Next slide" className="clay-round w-12 h-12 rounded-full text-[#B7F63B] text-xl btn-press">›</button>
                 </div>
-
-                <h3 className="text-xl font-semibold mb-3">
-                    {item.title}
-                </h3>
-
-                <p className="text-gray-500 text-sm leading-relaxed">
-                    {item.desc}
-                </p>
-
-                </motion.div>
-
-            ))}
-
-            </div>
-
-        </div>
-
-        </section>
-
-
-         <section className="py-28 bg-linear-to-br from-[#f7f8fa] to-white">
-      <div className="max-w-7xl mx-auto px-6 text-center">
-        <h4 className="text-[#0f9d58] font-semibold mb-3">
-          kodavvy SEO PLANS
-        </h4>
-
-        <h2 className="text-4xl md:text-5xl font-bold mb-6">
-          Our SEO Affordable Packages
-        </h2>
-
-        <p className="text-gray-600 max-w-2xl mx-auto mb-16">
-          Flexible SEO packages designed to meet the needs of businesses at every stage.
-        </p>
-
-        <div className="grid md:grid-cols-3 gap-10">
-          {plans.map((plan, index) => (
-            <motion.div
-              key={index}
-              initial={{ y: 80, opacity: 0 }}
-              whileInView={{ y: 0, opacity: 1 }}
-              transition={{ duration: 0.6, delay: index * 0.2 }}
-              viewport={{ once: true }}
-              className={`relative backdrop-blur-lg bg-white/70 border 
-              ${plan.popular ? "border-[#0f9d58] scale-105" : "border-gray-200"} 
-              rounded-3xl shadow-xl p-10 hover:-translate-y-4 
-              transition-all duration-500`}
-            >
-              {plan.popular && (
-                <span className="absolute -top-4 left-1/2 -translate-x-1/2 
-                bg-[#0f9d58] text-white px-4 py-1 rounded-full text-sm">
-                  Most Popular
-                </span>
-              )}
-
-              <h3 className="text-2xl font-semibold mb-4">
-                {plan.title}
-              </h3>
-
-              <div className="text-5xl font-bold text-[#0f9d58] mb-2">
-                {plan.price}
               </div>
 
-              <p className="text-gray-500 mb-6">Per Month</p>
+              {/* Right: media frame */}
+              <div className="clay-inset rounded-[2.5rem] p-3">
+                <div className="relative rounded-[2rem] overflow-hidden">
+                  <img src={seo} alt="SEO dashboard and search analytics" className="w-full h-[260px] md:h-[380px] object-cover" />
+                  <button
+                    type="button" onClick={() => setPlaying((p) => !p)}
+                    aria-label={playing ? "Pause slideshow" : "Play slideshow"}
+                    className="absolute bottom-4 right-4 bg-white text-[#080908] rounded-full px-5 py-2 text-sm font-semibold shadow-lg"
+                  >
+                    {playing ? "Pause" : "Play"}
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
 
-              <ul className="space-y-3 text-gray-600 mb-8 text-left">
-                {plan.features.map((item, i) => (
-                  <li key={i}>✔ {item}</li>
-                ))}
-              </ul>
-
-              <button className="w-full py-3 rounded-full bg-[#0f9d58] 
-              text-white hover:bg-black transition duration-300">
-                GET STARTED NOW
-              </button>
-            </motion.div>
-          ))}
+          {/* Stats */}
+          <div className="mt-10 grid grid-cols-3 gap-4 sm:gap-6">
+            {stats.map(([n, l]) => (
+              <div key={l} className="clay rounded-[1.5rem] p-4 sm:p-6">
+                <p className="text-2xl sm:text-4xl font-extrabold text-[#B7F63B]">{n}</p>
+                <p className="text-[#A3A3A3] text-xs sm:text-sm mt-1">{l}</p>
+              </div>
+            ))}
+          </div>
         </div>
-      </div>
-        </section>
+      </section>
 
+      {/* ============ WHAT WE COVER ============ */}
+      <section className="py-24">
+        <div className="max-w-7xl mx-auto px-6">
+          <div className="clay rounded-[3rem] p-8 md:p-14 grid lg:grid-cols-3 gap-12 items-center">
+            <ul className="space-y-4">
+              {focusAreas.map((item) => (
+                <li key={item} className="flex items-center gap-3 text-lg font-medium">
+                  <span className="clay-lime w-7 h-7 rounded-full grid place-items-center shrink-0">
+                    <FaCheck className="text-xs" />
+                  </span>
+                  {item}
+                </li>
+              ))}
+            </ul>
 
-        <SemFaqSection/>
+            <div>
+              <h2 className="text-3xl md:text-4xl font-extrabold mb-4 leading-snug">
+                One team for rankings, content and reporting
+              </h2>
+              <p className="text-[#A3A3A3] mb-6 leading-relaxed">
+                Search, content and social work best when they are planned together. We handle all
+                three so your messages and results stay consistent.
+              </p>
+              <a href={CONTACT_LINK} className="clay-lime inline-flex items-center gap-2 px-7 py-3 rounded-full font-bold btn-press">
+                Talk to our team <Arrow />
+              </a>
+            </div>
 
+            <div className="clay rounded-[2rem] p-3">
+              <img src={seo} alt="Search ranking report" className="w-full h-56 object-cover rounded-[1.5rem]" />
+              <div className="p-4">
+                <h3 className="font-bold text-lg mb-1">Build a stronger brand online</h3>
+                <p className="text-sm text-[#A3A3A3]">Show up where your customers search, with a site that is easy to find and easy to trust.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
 
+      {/* ============ SERVICES ============ */}
+      <section className="dk py-24 bg-[#080908] text-white">
+        <div className="max-w-7xl mx-auto px-6">
+          <Heading dark title="Our SEO services" text="Data-driven strategies that increase visibility, bring in qualified traffic and show measurable growth." />
+          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-8">
+            {services.map((s, i) => {
+              const Icon = s.icon;
+              return (
+                <motion.div key={s.title} {...reveal} transition={{ duration: 0.5, delay: i * 0.05 }} className="clay rounded-[2rem] p-8 hover-lift">
+                  <span className="clay-lime w-14 h-14 rounded-full grid place-items-center mb-6">
+                    <Icon className="text-xl" />
+                  </span>
+                  <h3 className="text-xl font-bold mb-2">{s.title}</h3>
+                  <p className="text-[#A3A3A3] text-sm leading-relaxed">{s.desc}</p>
+                </motion.div>
+              );
+            })}
+          </div>
+        </div>
+      </section>
 
+      {/* ============ PROCESS ============ */}
+      <section className="py-24">
+        <div className="max-w-7xl mx-auto px-6">
+          <Heading title="How we work" text="A simple four-step process, repeated every month." />
+          <ol className="grid sm:grid-cols-2 lg:grid-cols-4 gap-8">
+            {process.map((p, i) => (
+              <li key={p.title} className="clay rounded-[2rem] p-7">
+                <span className="clay-lime w-11 h-11 rounded-full grid place-items-center font-extrabold mb-5">{i + 1}</span>
+                <h3 className="text-xl font-bold mb-2">{p.title}</h3>
+                <p className="text-[#A3A3A3] text-sm leading-relaxed">{p.desc}</p>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </section>
 
+      {/* ============ FREE AUDIT ============ */}
+      <section id="audit" className="dk py-24 relative overflow-hidden bg-[#080908] text-white">
+        <div className="absolute -bottom-24 -right-24 w-96 h-96 rounded-full bg-[#B7F63B]/10 blur-3xl" />
+        <div className="relative max-w-7xl mx-auto px-6 grid lg:grid-cols-2 gap-16 items-center">
+          <div>
+            <h2 className="text-4xl md:text-5xl font-extrabold leading-tight mb-5">
+              Find out what is holding your website back
+            </h2>
+            <p className="text-[#A3A3A3] text-lg leading-relaxed max-w-lg">
+              Share your website and phone number. We will review your SEO, technical health,
+              user experience and loading speed, then call you with the biggest opportunities.
+            </p>
+          </div>
+
+          <form onSubmit={onSubmit} className="clay rounded-[2.5rem] p-8 md:p-10">
+            {sent ? (
+              <div className="text-center py-8" role="status">
+                <span className="clay-lime w-14 h-14 rounded-full grid place-items-center mx-auto mb-4"><FaCheck /></span>
+                <h3 className="text-2xl font-bold mb-2">Request received</h3>
+                <p className="text-[#A3A3A3]">We will contact you on {phone} with your audit.</p>
+              </div>
+            ) : (
+              <>
+                <label className="block mb-5">
+                  <span className="text-sm text-[#A3A3A3] mb-2 block">Website URL</span>
+                  <input
+                    type="url" required value={url} onChange={(e) => setUrl(e.target.value)}
+                    placeholder="https://yourwebsite.com" className="clay-input"
+                  />
+                </label>
+                <label className="block mb-7">
+                  <span className="text-sm text-[#A3A3A3] mb-2 block">Phone number</span>
+                  <input
+                    type="tel" required value={phone} onChange={(e) => setPhone(e.target.value)}
+                    placeholder="+91 98765 43210" className="clay-input"
+                  />
+                </label>
+                <button type="submit" className="clay-lime w-full py-3.5 rounded-full font-bold btn-press">
+                  Get my free audit
+                </button>
+              </>
+            )}
+          </form>
+        </div>
+      </section>
+
+      {/* ============ AI BENEFITS ============ */}
+      <section className="py-24">
+        <div className="max-w-7xl mx-auto px-6">
+          <Heading title="Benefits of AI-assisted SEO" text="We use AI tools to work faster on research and audits, and our specialists make the decisions." />
+          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-8">
+            {benefits.map((b) => {
+              const Icon = b.icon;
+              return (
+                <div key={b.title} className="clay rounded-[2rem] p-8 hover-lift">
+                  <span className="clay-lime w-12 h-12 rounded-full grid place-items-center mb-5">
+                    <Icon />
+                  </span>
+                  <h3 className="text-lg font-bold mb-2">{b.title}</h3>
+                  <p className="text-[#A3A3A3] text-sm leading-relaxed">{b.desc}</p>
+                </div>
+              );
+            })}
+          </div>
+        </div>
+      </section>
+
+      {/* ============ PRICING ============ */}
+      <section id="plans" className="dk py-24 bg-[#080908] text-white">
+        <div className="max-w-7xl mx-auto px-6">
+          <Heading dark title="Affordable SEO packages" text="Monthly plans for businesses at every stage. Pick one now and change it as you grow." />
+          <div className="grid md:grid-cols-3 gap-10 items-stretch">
+            {plans.map((plan) => (
+              <div key={plan.title} className={`relative flex flex-col rounded-[2.5rem] p-9 ${plan.popular ? "clay-lime-card" : "clay"}`}>
+                {plan.popular && (
+                  <span className="clay-lime absolute -top-4 left-1/2 -translate-x-1/2 px-4 py-1 rounded-full text-sm font-bold">
+                    Most popular
+                  </span>
+                )}
+                <h3 className="text-2xl font-bold mb-3">{plan.title}</h3>
+                <p className="text-5xl font-extrabold text-[#B7F63B] mb-1">{plan.price}</p>
+                <p className="text-[#A3A3A3] mb-7">per month</p>
+                <ul className="space-y-3 text-sm mb-9 flex-1">
+                  {plan.features.map((f) => (
+                    <li key={f} className="flex gap-3 text-[#E5E5E5]">
+                      <FaCheck className="text-[#B7F63B] mt-0.5 shrink-0" />
+                      {f}
+                    </li>
+                  ))}
+                </ul>
+                <a
+                  href={CONTACT_LINK}
+                  className={`${plan.popular ? "clay-lime" : "clay"} text-center py-3.5 rounded-full font-bold btn-press`}
+                >
+                  Choose {plan.title}
+                </a>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* FAQ (white section) */}
+      <SemFaqSection />
+
+      {/* ============ STYLES ============ */}
+      <style>{`
+        /* White page, black cards */
+        .clay {
+          background: #1A1D18;
+          color: #fff;
+          box-shadow:
+            14px 14px 30px rgba(8,9,8,.3),
+            -8px -8px 22px rgba(255,255,255,.9),
+            inset 5px 5px 10px rgba(255,255,255,.07),
+            inset -7px -7px 14px rgba(0,0,0,.55);
+        }
+        .clay-inset {
+          background: #131512;
+          box-shadow: inset 6px 6px 12px rgba(0,0,0,.6), inset -4px -4px 10px rgba(255,255,255,.04);
+        }
+        .clay-round {
+          background: #1A1D18;
+          box-shadow: 6px 6px 14px rgba(0,0,0,.55), -3px -3px 10px rgba(255,255,255,.04), inset 2px 2px 4px rgba(255,255,255,.06);
+        }
+        .dk .clay {
+          box-shadow:
+            14px 14px 30px rgba(0,0,0,.65),
+            -8px -8px 22px rgba(255,255,255,.035),
+            inset 5px 5px 10px rgba(255,255,255,.07),
+            inset -7px -7px 14px rgba(0,0,0,.55);
+        }
+        .dk .clay-lime {
+          box-shadow:
+            8px 8px 18px rgba(0,0,0,.55),
+            0 0 24px rgba(183,246,59,.18),
+            inset 4px 4px 8px rgba(255,255,255,.55),
+            inset -5px -5px 10px rgba(90,130,0,.45);
+        }
+        .dk .clay-lime-card {
+          box-shadow:
+            14px 14px 30px rgba(0,0,0,.65),
+            0 0 40px rgba(183,246,59,.15),
+            inset 5px 5px 10px rgba(255,255,255,.07),
+            inset -7px -7px 14px rgba(0,0,0,.55);
+        }
+        .clay-lime {
+          background: #B7F63B;
+          color: #080908;
+          box-shadow:
+            8px 8px 18px rgba(8,9,8,.25),
+            inset 4px 4px 8px rgba(255,255,255,.55),
+            inset -5px -5px 10px rgba(90,130,0,.45);
+        }
+        .clay-lime-card {
+          background: #1A1D18;
+          color: #fff;
+          outline: 2px solid #B7F63B;
+          box-shadow:
+            14px 14px 30px rgba(8,9,8,.3),
+            -8px -8px 22px rgba(255,255,255,.9),
+            0 0 40px rgba(183,246,59,.3),
+            inset 5px 5px 10px rgba(255,255,255,.07),
+            inset -7px -7px 14px rgba(0,0,0,.55);
+        }
+        .clay-input {
+          width: 100%;
+          padding: 14px 18px;
+          border-radius: 999px;
+          background: #131512;
+          color: #fff;
+          box-shadow: inset 5px 5px 10px rgba(0,0,0,.6), inset -4px -4px 8px rgba(255,255,255,.04);
+        }
+        .clay-input::placeholder { color: #6b6f66; }
+        .clay-input:focus { outline: 2px solid #B7F63B; outline-offset: 2px; }
+
+        .btn-press { transition: transform .2s; }
+        .btn-press:hover { transform: translateY(-3px); }
+        .btn-press:active { transform: translateY(2px); }
+        .hover-lift { transition: transform .3s; }
+        .hover-lift:hover { transform: translateY(-6px); }
+
+        a:focus-visible, button:focus-visible { outline: 2px solid #080908; outline-offset: 3px; }
+        .dk a:focus-visible, .dk button:focus-visible { outline-color: #B7F63B; }
+        .clay a:focus-visible, .clay button:focus-visible,
+        .clay-lime-card a:focus-visible { outline-color: #B7F63B; }
+        @media (prefers-reduced-motion: reduce) {
+          .btn-press, .hover-lift { transition: none; }
+        }
+      `}</style>
     </div>
   );
 };
