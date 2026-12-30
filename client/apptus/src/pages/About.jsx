@@ -1,60 +1,11 @@
-import React, { useState, useEffect, useRef } from "react";
-
-// ── Minimal animation hook (no framer-motion dependency assumed) ──
-function useInView(threshold = 0.15) {
-  const ref = useRef(null);
-  const [visible, setVisible] = useState(false);
-  useEffect(() => {
-    const obs = new IntersectionObserver(
-      ([e]) => { if (e.isIntersecting) setVisible(true); },
-      { threshold }
-    );
-    if (ref.current) obs.observe(ref.current);
-    return () => obs.disconnect();
-  }, []);
-  return [ref, visible];
-}
-
-// ── Reusable reveal wrapper ──
-function Reveal({ children, delay = 0, dir = "up", className = "" }) {
-  const [ref, vis] = useInView();
-  const translate = dir === "left" ? "translateX(-60px)" : dir === "right" ? "translateX(60px)" : "translateY(40px)";
-  return (
-    <div
-      ref={ref}
-      className={className}
-      style={{
-        opacity: vis ? 1 : 0,
-        transform: vis ? "none" : translate,
-        transition: `opacity 0.75s ease ${delay}s, transform 0.75s ease ${delay}s`,
-      }}
-    >
-      {children}
-    </div>
-  );
-}
-
-// ── Marquee ticker ──
-function Ticker() {
-  const items = ["Web Development", "UI/UX Design", "App Development", "Innovative Ideas", "Development Agency", "AI & GenAI", "Automation"];
-  const repeated = [...items, ...items];
-  return (
-    <div className="overflow-hidden bg-[#b5f23d] py-3 border-y-2 border-black">
-      <div className="flex gap-0 animate-marquee whitespace-nowrap">
-        {repeated.map((item, i) => (
-          <span key={i} className="flex items-center gap-4 text-black font-bold text-sm uppercase tracking-widest px-8">
-            {item}
-            <span className="text-black text-lg">✦</span>
-          </span>
-        ))}
-      </div>
-      <style>{`
-        @keyframes marquee { from { transform: translateX(0) } to { transform: translateX(-50%) } }
-        .animate-marquee { animation: marquee 28s linear infinite; width: max-content; }
-      `}</style>
-    </div>
-  );
-}
+import React, { useState, useEffect } from "react";
+import { Link } from "react-router-dom";
+import {
+  ArrowRight, ArrowUpRight, Bot, BrainCircuit, Building2, Check, Code2, Cog, Compass, Handshake, Layers, Linkedin,
+  Mail, Rocket, Search, ShieldCheck, Smartphone, Sparkles, Target, TrendingUp, Workflow,
+} from "lucide-react";
+import { ClayStyles, Rise } from "../components/Clay";
+import RoadTimeline from "../components/RoadTimeline";
 
 // ── Nav ──
 function Navbar() {
@@ -73,391 +24,384 @@ function Navbar() {
 
 // ── HERO ──
 function Hero() {
+  const photo = "https://images.unsplash.com/photo-1522071820081-009f0129c71c?w=1600&q=80";
+  const intro = "We design exceptional brands, products, web apps, mobile apps, websites for startups and enterprises — turning complex ideas into powerful digital products.";
   return (
-    <section className="relative min-h-screen bg-black overflow-hidden flex items-center">
-      {/* Background image with overlay */}
-      <div className="absolute inset-0">
-        <img
-          src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?w=1600&q=80"
-          alt="team"
-          className="w-full h-full object-cover opacity-30"
-        />
-        <div className="absolute inset-0 bg-linear-to-r from-black via-black/80 to-black/40" />
-      </div>
+    <section className="ac-hero flex min-h-svh px-3 pb-3 pt-24 text-[#14170F] sm:px-5 sm:pb-5 sm:pt-28">
+      <div className="ac-clay ac-hero-panel relative flex w-full items-center">
+        {/* Team photo: right side of the panel (on phones it sits under the text) */}
+        <div className="ac-hero-photo absolute inset-y-4 right-4 hidden w-[38%] overflow-hidden md:block xl:w-[44%]">
+          <img src={photo} alt="Our team working together around a table" className="h-full w-full object-cover object-[62%_50%]" />
+        </div>
 
-      {/* Decorative badge */}
-      <div className="absolute top-32 right-8 md:right-24 w-28 h-28 md:w-36 md:h-36">
-        <div className="relative w-full h-full">
-          <svg viewBox="0 0 120 120" className="w-full h-full animate-spin-slow">
+        {/* Loose clay balls */}
+        <span aria-hidden="true" className="ac-clay ac-ball ac-butter ac-float absolute bottom-[9%] right-[39%] hidden h-24 w-24 xl:block" />
+        <span aria-hidden="true" className="ac-clay ac-ball ac-lime ac-float absolute bottom-[23%] right-[35.5%] hidden h-12 w-12 xl:block" style={{ animationDelay: "-2.5s" }} />
+
+        {/* Rotating badge */}
+        <div className="ac-clay ac-ball ac-ink absolute right-5 top-5 z-20 h-28 w-28 sm:right-8 sm:top-8 xl:right-10 xl:top-10 xl:h-36 xl:w-36">
+          <svg viewBox="0 0 120 120" className="ac-spin h-full w-full" role="img" aria-label="Since 2025, leading digital agency">
             <defs>
-              <path id="circle" d="M60,60 m-45,0 a45,45 0 1,1 90,0 a45,45 0 1,1 -90,0"/>
+              <path id="hero-badge-ring" d="M60,60 m-43,0 a43,43 0 1,1 86,0 a43,43 0 1,1 -86,0" />
             </defs>
-            <text fontSize="10.5" fill="#b5f23d" fontWeight="bold" letterSpacing="3">
-              <textPath href="#circle">SINCE 2001 · LEADING DIGITAL AGENCY ·</textPath>
+            <text fontSize="10" fill="#B7F63B" fontWeight="bold">
+              <textPath href="#hero-badge-ring" textLength="268" lengthAdjust="spacing">SINCE 2025 · LEADING DIGITAL AGENCY ·</textPath>
             </text>
           </svg>
-          <div className="absolute inset-0 flex items-center justify-center">
-            <svg className="w-8 h-8 text-[#b5f23d]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M7 17L17 7M7 7h10v10"/>
-            </svg>
+          <span className="absolute inset-0 flex items-center justify-center">
+            <span className="ac-clay ac-ball ac-flat ac-lime flex h-11 w-11 items-center justify-center text-[#14170F] xl:h-14 xl:w-14">
+              <ArrowUpRight className="h-6 w-6 xl:h-7 xl:w-7" strokeWidth={2.5} aria-hidden="true" />
+            </span>
+          </span>
+        </div>
+
+        <div className="relative z-10 mx-auto w-full max-w-7xl px-5 pb-5 pt-14 sm:px-8 sm:py-16">
+          <Rise>
+            <p className="ac-clay ac-chip ac-sage mb-9 inline-block px-5 py-2.5 text-xs font-bold uppercase tracking-[0.16em] sm:text-sm">Company Profile</p>
+          </Rise>
+
+          <Rise delay={0.1}>
+            <h1 className="text-5xl font-black leading-[1.05] sm:text-6xl md:text-6xl lg:text-7xl xl:text-8xl">
+              Creating{" "}
+              <span className="ac-clay ac-hero-pill ac-lime mt-2 lg:mt-0">brands</span>
+              <span className="mt-4 flex items-center gap-8">
+                <span className="shrink-0">and digital</span>
+                <span className="ac-clay ac-hero-note hidden max-w-sm p-6 text-sm font-normal leading-relaxed text-[#3A4330] md:block lg:text-base">{intro}</span>
+              </span>
+              <span className="ac-clay ac-hero-pill ac-lime mt-4">solutions</span>
+            </h1>
+
+            <p className="mt-8 max-w-md text-base leading-relaxed text-[#48523A] md:hidden">{intro}</p>
+          </Rise>
+
+          <div className="ac-hero-photo mt-8 overflow-hidden md:hidden">
+            <img src={photo} alt="Our team working together around a table" className="h-56 w-full object-cover sm:h-80" />
           </div>
         </div>
       </div>
-      <style>{`@keyframes spin-slow{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}.animate-spin-slow{animation:spin-slow 18s linear infinite;}`}</style>
-
-
-
-      <div className="relative z-10 max-w-7xl mx-auto px-6 pt-28 pb-20 w-full">
-  <Reveal dir="up" delay={0}>
-    <p className="text-[#b5f23d] font-bold text-sm uppercase tracking-[0.3em] mb-6">Company Profile</p>
-  </Reveal>
-
-  <Reveal dir="up" delay={0.1}>
-    <h1 className="text-5xl sm:text-6xl md:text-7xl lg:text-8xl font-black text-white leading-[1.05]">
-      Creating{" "}
-      <span className="inline-block">
-        <span className="text-black bg-[#b5f23d] px-3 py-1 rounded-[70px] leading-tight inline-block">
-          brands
-        </span>
-      </span>
-
-      {/* "and digital" + paragraph side by side */}
-      <span className="flex items-center gap-8 mt-4">
-        <span className="shrink-0">and digital</span>
-        <p className="text-white/60 text-sm sm:text-base leading-relaxed font-normal max-w-xs hidden sm:block">
-          We design exceptional brands, products, web apps, mobile apps, websites for startups and enterprises — turning complex ideas into powerful digital products.
-        </p>
-      </span>
-
-      <span className="inline-block mt-4">
-        <span className="text-black bg-[#b5f23d] px-3 py-1 rounded-[70px] leading-tight inline-block">
-          solutions
-        </span>
-      </span>
-    </h1>
-
-    {/* paragraph visible only on mobile (hidden on sm+) */}
-    <p className="text-white/60 text-base leading-relaxed mt-6 max-w-md sm:hidden">
-      We design exceptional brands, products, web apps, mobile apps, websites for startups and enterprises — turning complex ideas into powerful digital products.
-    </p>
-  </Reveal>
-
-</div>
     </section>
   );
 }
 
-// ── WHY kodavvy (Problems & Solutions style) ──
+// ── TICKER ──
+function Ticker() {
+  const items = ["Web Development", "UI/UX Design", "App Development", "Innovative Ideas", "Development Agency", "AI & GenAI", "Automation"];
+  const tones = ["ac-lime", "", "ac-sage", "ac-ink", "ac-butter", "", "ac-mint"];
+  return (
+    <div className="overflow-hidden pt-10 pb-6">
+      <div className="ac-marquee flex py-5">
+        {[0, 1, 2, 3].map((copy) => (
+          <ul key={copy} aria-hidden={copy > 0} className="flex">
+            {items.map((item, i) => (
+              <li key={item} className={`ac-clay ac-chip ${tones[i]} mr-5 whitespace-nowrap px-7 py-4 text-base font-bold`}>
+                {item}
+              </li>
+            ))}
+          </ul>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+// ── WHY ──
 function WhySection() {
   const cards = [
-    { title: "AI & GenAI Expertise", desc: "Custom LLM integrations, prompt engineering, AI automation workflows, and enterprise AI solutions.", num: "01" },
-    { title: "Scalable Architecture", desc: "High-performance backend systems, secure APIs, cloud-native deployments, and scalable SaaS products.", num: "02" },
-    { title: "Business-Focused Dev", desc: "Every solution is aligned with ROI, automation efficiency, and long-term digital transformation strategy.", num: "03" },
+    { title: "AI & GenAI Expertise", desc: "Custom LLM integrations, prompt engineering, AI automation workflows, and enterprise AI solutions.", Icon: BrainCircuit, tone: "ac-lime", ball: "ac-ink", iconColor: "text-[#B7F63B]" },
+    { title: "Scalable Architecture", desc: "High-performance backend systems, secure APIs, cloud-native deployments, and scalable SaaS products.", Icon: Layers, tone: "", ball: "ac-mint", iconColor: "" },
+    { title: "Business-Focused Dev", desc: "Every solution is aligned with ROI, automation efficiency, and long-term digital transformation strategy.", Icon: TrendingUp, tone: "ac-sage", ball: "", iconColor: "" },
   ];
   return (
-    <section className="bg-[#f5f5f0] py-28 px-6">
-      <div className="max-w-7xl mx-auto">
-        <div className="grid md:grid-cols-2 gap-16 items-start mb-20">
-          <Reveal dir="left">
-            <div className="flex items-start gap-4 mb-6">
-              <div className="w-12 h-1 bg-[#b5f23d] mt-3 shrink-0"></div>
-              <h2 className="text-4xl md:text-5xl font-black text-black leading-tight">
-                Digital agency problems<br />and their best solutions
-              </h2>
-            </div>
-          </Reveal>
-          <Reveal dir="right" delay={0.1}>
-            <p className="text-gray-500 text-lg leading-relaxed pt-4">
+    <section className="px-5 py-16 sm:px-6 md:py-24">
+      <div className="mx-auto max-w-7xl">
+        <div className="grid items-center gap-14 lg:grid-cols-[1.05fr_1fr] lg:gap-20">
+          <Rise>
+            <h2 className="ac-h2">Digital agency problems and their best solutions</h2>
+            <p className="mt-7 max-w-[56ch] text-base leading-relaxed text-[#48523A] md:text-lg">
               Crafting compelling digital experiences that captivate audiences and drive meaningful connections. Our digital agency combines innovation, strategy, and expertise to fuel your online success.
             </p>
-          </Reveal>
-        </div>
+          </Rise>
 
-        <div className="grid md:grid-cols-2 gap-10 items-center mb-20">
-          {/* Left image block */}
-          <Reveal dir="left">
-            <div className="relative">
-              <img
-                src="https://images.unsplash.com/photo-1552664730-d307ca884978?w=800&q=80"
-                alt="team working"
-                className="w-full rounded-2xl object-cover h-80 md:h-96"
-              />
-              {/* Badge overlay */}
-              <div className="absolute bottom-6 right-6 w-20 h-20">
-                <svg viewBox="0 0 120 120" className="w-full h-full animate-spin-slow">
-                  <defs>
-                    <path id="c2" d="M60,60 m-45,0 a45,45 0 1,1 90,0 a45,45 0 1,1 -90,0"/>
-                  </defs>
-                  <text fontSize="10" fill="white" fontWeight="bold" letterSpacing="3">
-                    <textPath href="#c2">SINCE 2001 · LEADING DIGITAL ·</textPath>
-                  </text>
-                </svg>
-                <div className="absolute inset-0 flex items-center justify-center">
-                  <svg className="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M7 17L17 7M7 7h10v10"/>
-                  </svg>
-                </div>
+          <Rise delay={0.1} className="relative pb-14">
+            <div className="ac-clay p-3 sm:p-4">
+              <img src="https://images.unsplash.com/photo-1552664730-d307ca884978?w=800&q=80" alt="Team planning a project around a whiteboard" loading="lazy" className="h-72 w-full rounded-[26px] object-cover sm:h-96" />
+            </div>
+            <div className="ac-clay absolute bottom-0 left-5 w-40 p-2.5 sm:left-8 sm:w-56">
+              <img src="https://images.unsplash.com/photo-1600880292203-757bb62b4baf?w=800&q=80" alt="Two colleagues reviewing work together" loading="lazy" className="h-24 w-full rounded-[22px] object-cover sm:h-32" />
+            </div>
+            <div className="ac-float absolute -top-7 right-2 sm:-right-5">
+              <div className="ac-clay ac-ball ac-lime flex h-28 w-28 flex-col items-center justify-center sm:h-32 sm:w-32">
+                <span className="text-3xl font-black tracking-tight sm:text-4xl">50+</span>
+                <span className="text-xs font-bold">AI Projects</span>
               </div>
             </div>
-          </Reveal>
-
-          {/* Right image block */}
-          <Reveal dir="right" delay={0.1}>
-            <div className="space-y-6">
-              <img
-                src="https://images.unsplash.com/photo-1600880292203-757bb62b4baf?w=800&q=80"
-                alt="office"
-                className="w-full rounded-2xl object-cover h-48"
-              />
-              <div className="grid grid-cols-2 gap-4">
-                {[{ val: "50+", label: "AI Projects" }, { val: "10+", label: "Industries" }].map((s, i) => (
-                  <div key={i} className="bg-black text-white rounded-xl p-5">
-                    <div className="text-3xl font-black text-[#b5f23d]">{s.val}</div>
-                    <div className="text-sm text-white/60 mt-1">{s.label}</div>
-                  </div>
-                ))}
+            <div className="ac-float absolute bottom-2 right-6 sm:right-14" style={{ animationDelay: "-2.5s" }}>
+              <div className="ac-clay ac-ball ac-ink flex h-24 w-24 flex-col items-center justify-center sm:h-28 sm:w-28">
+                <span className="text-2xl font-black tracking-tight text-[#B7F63B] sm:text-3xl">10+</span>
+                <span className="text-xs font-bold">Industries</span>
               </div>
             </div>
-          </Reveal>
+          </Rise>
         </div>
 
-        {/* 3 cards */}
-        <div className="grid sm:grid-cols-2 md:grid-cols-3 gap-6">
-          {cards.map((c, i) => (
-            <Reveal key={i} dir="up" delay={i * 0.1}>
-              <div className="group bg-white border-2 border-black/10 hover:border-[#b5f23d] rounded-2xl p-8 transition-all duration-300 hover:-translate-y-1 hover:shadow-xl cursor-pointer">
-                <div className="text-5xl font-black text-[#b5f23d] mb-4">{c.num}</div>
-                <h3 className="text-lg font-black text-black mb-3">{c.title}</h3>
-                <p className="text-gray-500 text-sm leading-relaxed">{c.desc}</p>
-                <div className="mt-6 w-8 h-0.5 bg-black group-hover:w-16 group-hover:bg-[#b5f23d] transition-all duration-300"></div>
-              </div>
-            </Reveal>
-          ))}
+        <div className="mt-16 grid gap-7 md:mt-20 md:grid-cols-2 lg:grid-cols-[1.35fr_1fr_1fr]">
+          {cards.map((item, i) => {
+            const { title, desc, Icon, tone, ball, iconColor } = item;
+            return (
+            <Rise key={title} delay={i * 0.1} className={i === 0 ? "md:col-span-2 lg:col-span-1" : ""}>
+              <article className={`ac-clay ac-lift ${tone} flex h-full flex-col p-8`}>
+                <span className={`ac-clay ac-ball ${ball} mb-10 flex h-16 w-16 items-center justify-center`}>
+                  <Icon className={`h-7 w-7 ${iconColor}`} strokeWidth={2.2} aria-hidden="true" />
+                </span>
+                <h3 className="mt-auto text-2xl font-black tracking-tight">{title}</h3>
+                <p className="mt-3 text-[15px] leading-relaxed text-[#3A4330]">{desc}</p>
+              </article>
+            </Rise>
+            );
+          })}
         </div>
       </div>
     </section>
   );
 }
 
-// ── Services ──
+// ── SERVICES ──
 function Services() {
   const services = [
-    { icon: "🔍", title: "Search Engine Optimization", items: ["Website Development", "App Development", "UI/UX Design"] },
-    { icon: "📱", title: "Mobile App Development", items: ["Website Development", "App Development", "UI/UX Design"], featured: true },
-    { icon: "📊", title: "Digital Strategy Consulting", items: ["Website Development", "App Development", "UI/UX Design"] },
-    { icon: "🌐", title: "Web Design & Development", items: ["Website Development", "App Development", "UI/UX Design"] },
+    { title: "Search Engine Optimization", items: ["Technical SEO audit", "Keyword & content plan", "Local search ranking"], Icon: Search, to: "/seo", tone: "", ball: "ac-butter" },
+    { title: "Mobile App Development", items: ["Android & iOS apps", "App UI/UX design", "Store launch & updates"], Icon: Smartphone, to: "/mobile", tone: "ac-ink", ball: "ac-lime" },
+    { title: "Digital Strategy Consulting", items: ["Process & system review", "Automation roadmap", "Growth planning"], Icon: Compass, to: "/contactus", tone: "ac-mint", ball: "" },
+    { title: "Web Design & Development", items: ["Business websites", "Custom web apps", "Speed & responsiveness"], Icon: Code2, to: "/web", tone: "", ball: "ac-lime" },
   ];
   return (
-    <section className="bg-[#f5f5f0] py-24 px-6 border-t border-black/10">
-      <div className="max-w-7xl mx-auto">
-        <Reveal dir="up">
-          <div className="flex items-center gap-4 mb-4">
-            <div className="w-8 h-0.5 bg-[#b5f23d]"></div>
-            <p className="text-sm font-bold uppercase tracking-widest text-gray-500">What We Offer</p>
-          </div>
-          <h2 className="text-4xl md:text-5xl font-black text-black mb-16">
-            Explore unique digital<br />agency service
-          </h2>
-        </Reveal>
+    <section className="px-5 py-16 sm:px-6 md:py-24">
+      <div className="mx-auto grid max-w-7xl gap-12 lg:grid-cols-[1fr_1.7fr] lg:gap-16">
+        <div>
+          <Rise className="lg:sticky lg:top-32">
+            <h2 className="ac-h2">Explore unique digital agency service</h2>
+            <p className="mt-6 max-w-[44ch] leading-relaxed text-[#48523A]">
+              From the first idea to launch and growth, one team handles the whole build.
+            </p>
+            <Link to="/contactus" className="ac-clay ac-chip ac-btn ac-lime mt-9 inline-flex items-center gap-3 px-8 py-4 font-bold">
+              Start a project <ArrowRight className="h-5 w-5" aria-hidden="true" />
+            </Link>
+          </Rise>
+        </div>
 
-        <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
-          {services.map((s, i) => (
-            <Reveal key={i} dir="up" delay={i * 0.08}>
-              <div className={`rounded-2xl p-7 h-full flex flex-col border-2 transition-all duration-300 cursor-pointer group hover:-translate-y-1 ${s.featured ? "bg-black border-black text-white" : "bg-white border-black/10 hover:border-[#b5f23d]"}`}>
-                <div className={`text-3xl mb-5`}>{s.icon}</div>
-                <h3 className={`font-black text-base mb-4 ${s.featured ? "text-white" : "text-black"}`}>{s.title}</h3>
-                <ul className="space-y-2 mt-auto">
-                  {s.items.map((item, j) => (
-                    <li key={j} className="flex items-center gap-2 text-sm">
-                      <span className={`w-1.5 h-1.5 rounded-full shrink-0 ${s.featured ? "bg-[#b5f23d]" : "bg-[#b5f23d]"}`}></span>
-                      <span className={s.featured ? "text-white/70" : "text-gray-500"}>{item}</span>
-                    </li>
-                  ))}
-                </ul>
-                <div className={`mt-6 flex items-center gap-2 text-xs font-bold uppercase tracking-widest group-hover:gap-3 transition-all ${s.featured ? "text-[#b5f23d]" : "text-black"}`}>
-                  Learn More
-                  <svg className="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={3} d="M7 17L17 7M7 7h10v10"/>
-                  </svg>
-                </div>
+        <div className="grid gap-7 sm:grid-cols-2 sm:pb-14">
+          {services.map((item, i) => {
+            const { title, items, Icon, to, tone, ball } = item;
+            const dark = tone === "ac-ink";
+            return (
+              <div key={title} className={i % 2 ? "sm:translate-y-14" : ""}>
+                <Rise delay={(i % 2) * 0.1} className="h-full">
+                  <Link to={to} className={`ac-clay ac-lift ${tone} group flex h-full flex-col p-8`}>
+                    <div className="flex items-start justify-between">
+                      <span className={`ac-clay ac-ball ${ball} flex h-16 w-16 items-center justify-center text-[#14170F]`}
+                        style={dark ? { boxShadow: "6px 8px 18px rgba(0,0,0,.4), inset 4px 5px 9px var(--lit), inset -6px -7px 12px var(--dim)" } : undefined}>
+                        <Icon className="h-7 w-7" strokeWidth={2.2} aria-hidden="true" />
+                      </span>
+                      <ArrowUpRight className="h-6 w-6 opacity-50 transition group-hover:opacity-100" aria-hidden="true" />
+                    </div>
+                    <h3 className="mt-9 text-2xl font-black leading-tight tracking-tight">{title}</h3>
+                    <ul className={`mt-5 space-y-2.5 text-[15px] ${dark ? "text-[#C9D3B9]" : "text-[#3A4330]"}`}>
+                      {items.map((item) => (
+                        <li key={item} className="flex items-center gap-3">
+                          <Check className={`h-4 w-4 shrink-0 ${dark ? "text-[#B7F63B]" : "text-[#4F7A00]"}`} strokeWidth={3} aria-hidden="true" />
+                          {item}
+                        </li>
+                      ))}
+                    </ul>
+                  </Link>
+                </Rise>
               </div>
-            </Reveal>
-          ))}
+            );
+          })}
         </div>
       </div>
     </section>
   );
 }
 
-// ── Story Section ──
+// ── STORY ──
 function StorySection() {
   return (
-    <section className="bg-black py-28 px-6 overflow-hidden">
-      <div className="max-w-7xl mx-auto grid md:grid-cols-2 gap-16 items-center">
-        <Reveal dir="left">
-          <p className="text-[#b5f23d] font-bold text-sm uppercase tracking-[0.3em] mb-6">kodavvy Story</p>
-          <h2 className="text-4xl md:text-5xl font-black text-white leading-tight mb-8">
-            Inspiration Behind<br />kodavvy Technologies
-          </h2>
-          <p className="text-white/50 text-base leading-relaxed mb-5">
-            kodavvy was founded to solve real-world business problems using intelligent technology. The vision was to build a company that blends innovation, originality, and reliability.
-          </p>
-          <p className="text-white/50 text-base leading-relaxed mb-5">
-            Many companies struggle with daily operational challenges and inefficient systems. kodavvy believes technology can provide simple yet powerful solutions to enhance productivity.
-          </p>
-          <p className="text-white/50 text-base leading-relaxed mb-10">
-            By developing AI-enabled platforms and enterprise software, kodavvy is committed to creating transformative digital ecosystems that drive measurable results.
-          </p>
-          <button className="group flex items-center gap-3 px-8 py-4 bg-[#b5f23d] text-black font-bold text-sm uppercase tracking-widest rounded-full hover:bg-white transition-all duration-300">
-            Our Story
-            <svg className="w-4 h-4 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M7 17L17 7M7 7h10v10"/>
-            </svg>
-          </button>
-        </Reveal>
-
-        <Reveal dir="right" delay={0.15}>
-          <div className="relative">
-            <div className="absolute -inset-2 rounded-3xl bg-[#b5f23d]/10 blur-2xl"></div>
-            <img
-              src="https://images.unsplash.com/photo-1573497019940-1c28c88b4f3e?w=800&q=80"
-              alt="kodavvy story"
-              className="relative rounded-3xl w-full h-105 object-cover border border-white/10"
-            />
-            {/* Floating stat card */}
-            <div className="absolute -bottom-6 -left-6 bg-[#b5f23d] rounded-2xl p-5 shadow-2xl">
-              <div className="text-3xl font-black text-black">100%</div>
-              <div className="text-xs font-bold text-black/60 uppercase tracking-wide">Automation</div>
-            </div>
+    <section className="px-3 py-16 sm:px-6 md:py-24">
+      <Rise className="mx-auto max-w-7xl">
+        <div className="ac-clay ac-ink grid items-center gap-10 p-5 sm:p-8 lg:grid-cols-[1fr_1.15fr] lg:gap-16 lg:p-10">
+          <div className="ac-clay ac-flat ac-lime p-3 sm:p-4">
+            <img src="https://images.unsplash.com/photo-1573497019940-1c28c88b4f3e?w=800&q=80" alt="A client conversation in the office" loading="lazy" className="h-72 w-full rounded-[26px] object-cover sm:h-104 lg:h-140" />
           </div>
-        </Reveal>
-      </div>
+          <div className="px-2 pb-6 sm:px-4 lg:py-8 lg:pr-8">
+            <h2 className="ac-h2">Inspiration Behind <span className="text-[#B7F63B]">kodavvy Technologies</span></h2>
+            <p className="mt-8 max-w-[58ch] text-lg leading-relaxed text-white md:text-xl">
+              kodavvy was founded to solve real-world business problems using intelligent technology. The vision was to build a company that blends innovation, originality, and reliability.
+            </p>
+            <p className="mt-5 max-w-[62ch] leading-relaxed text-[#B9C4A8]">
+              Many companies struggle with daily operational challenges and inefficient systems. kodavvy believes technology can provide simple yet powerful solutions to enhance productivity.
+            </p>
+            <p className="mt-4 max-w-[62ch] leading-relaxed text-[#B9C4A8]">
+              By developing AI-enabled platforms and enterprise software, kodavvy is committed to creating transformative digital ecosystems that drive measurable results.
+            </p>
+            <Link to="/portfolio" className="ac-clay ac-chip ac-flat ac-btn ac-lime mt-9 inline-flex items-center gap-3 px-8 py-4 font-bold text-[#14170F]">
+              See our work <ArrowRight className="h-5 w-5" aria-hidden="true" />
+            </Link>
+          </div>
+        </div>
+      </Rise>
     </section>
   );
 }
 
-// ── Timeline ──
+// ── JOURNEY ──
 function Timeline() {
   const steps = [
-    { year: "Phase 01", title: "Foundation & Vision", desc: "kodavvy was established to provide innovative IT solutions. Initially focused on web, software, and mobile application development while delivering cost-effective technology services.", tags: ["Web Development", "Software Solutions", "Mobile Apps"] },
-    { year: "Phase 02", title: "Expansion & Diversification", desc: "As the client base expanded, kodavvy integrated communication solutions including Bulk SMS, Voice Call automation, IVR, and enterprise eCommerce platforms.", tags: ["Bulk SMS", "IVR Systems", "Voice Automation", "Toll-Free"] },
-    { year: "Phase 03", title: "Major Projects & Market Presence", desc: "kodavvy strengthened its position by delivering scalable enterprise solutions using modern JavaScript frameworks and cloud-native architectures.", tags: ["Enterprise SaaS", "Automation Platforms", "React + Node"] },
-    { year: "Phase 04", title: "Innovation & Future Growth", desc: "kodavvy is now focused on AI-driven software, enterprise automation, and intelligent business ecosystems to expand globally.", tags: ["AI Platforms", "GenAI Automation", "Enterprise Software"] },
+    { title: "Foundation & Vision", desc: "kodavvy was established to provide innovative IT solutions. Initially focused on web, software, and mobile application development while delivering cost-effective technology services.", tags: ["Web Development", "Software Solutions", "Mobile Apps"], tone: "ac-butter" },
+    { title: "Expansion & Diversification", desc: "As the client base expanded, kodavvy integrated communication solutions including Bulk SMS, Voice Call automation, IVR, and enterprise eCommerce platforms.", tags: ["Bulk SMS", "IVR Systems", "Voice Automation", "Toll-Free"], tone: "ac-mint" },
+    { title: "Major Projects & Market Presence", desc: "kodavvy strengthened its position by delivering scalable enterprise solutions using modern JavaScript frameworks and cloud-native architectures.", tags: ["Enterprise SaaS", "Automation Platforms", "React + Node"], tone: "ac-sage" },
+    { title: "Innovation & Future Growth", desc: "kodavvy is now focused on AI-driven software, enterprise automation, and intelligent business ecosystems to expand globally.", tags: ["AI Platforms", "GenAI Automation", "Enterprise Software"], tone: "ac-lime" },
   ];
   return (
-    <section className="bg-[#f5f5f0] py-28 px-6">
-      <div className="max-w-7xl mx-auto">
-        <Reveal dir="up">
-          <div className="flex items-center gap-4 mb-4">
-            <div className="w-8 h-0.5 bg-[#b5f23d]"></div>
-            <p className="text-sm font-bold uppercase tracking-widest text-gray-500">Our Journey</p>
-          </div>
-          <h2 className="text-4xl md:text-5xl font-black text-black mb-20">Company Journey</h2>
-        </Reveal>
+    <section className="px-5 py-16 sm:px-6 md:py-24">
+      <div className="mx-auto max-w-6xl">
+        <Rise><h2 className="ac-h2 md:text-center">Company Journey</h2></Rise>
 
-        <div className="space-y-6">
-          {steps.map((s, i) => (
-            <Reveal key={i} dir={i % 2 === 0 ? "left" : "right"} delay={i * 0.08}>
-              <div className="group grid md:grid-cols-[200px_1fr_auto] gap-6 items-start bg-white border-2 border-black/10 hover:border-[#b5f23d] rounded-2xl p-8 transition-all duration-300 cursor-pointer hover:shadow-lg">
-                <div>
-                  <div className="text-xs font-black uppercase tracking-widest text-[#b5f23d] mb-1">{s.year}</div>
-                  <div className="w-8 h-0.5 bg-black/20"></div>
-                </div>
-                <div>
-                  <h3 className="text-xl font-black text-black mb-3">{s.title}</h3>
-                  <p className="text-gray-500 text-sm leading-relaxed">{s.desc}</p>
-                </div>
-                <div className="flex flex-wrap md:flex-col gap-2 mt-2 md:mt-0 min-w-max">
-                  {s.tags.map((t, j) => (
-                    <span key={j} className="px-3 py-1 bg-black/5 group-hover:bg-[#b5f23d]/15 text-black text-xs font-semibold rounded-full transition-colors duration-300">{t}</span>
-                  ))}
-                </div>
-              </div>
-            </Reveal>
-          ))}
-        </div>
+        <RoadTimeline steps={steps} className="mt-12 md:mt-16" />
       </div>
     </section>
   );
 }
 
-// ── Values ──
+// ── VALUES ──
 function Values() {
   const vals = [
-    { icon: "🎯", title: "Result-Oriented", desc: "Every line of code we write is measured against business outcomes and real-world impact." },
-    { icon: "🔒", title: "Trust & Reliability", desc: "We build long-term partnerships based on transparency, honesty, and consistent delivery." },
-    { icon: "🚀", title: "Innovation First", desc: "We constantly push boundaries using the latest AI, cloud, and software technologies." },
-    { icon: "🤝", title: "Client-Centric", desc: "Your success is our success. We align every decision with your goals and growth strategy." },
+    { title: "Result-Oriented", desc: "Every line of code we write is measured against business outcomes and real-world impact.", Icon: Target, tone: "ac-lime" },
+    { title: "Trust & Reliability", desc: "We build long-term partnerships based on transparency, honesty, and consistent delivery.", Icon: ShieldCheck, tone: "ac-mint" },
+    { title: "Innovation First", desc: "We constantly push boundaries using the latest AI, cloud, and software technologies.", Icon: Rocket, tone: "ac-butter" },
+    { title: "Client-Centric", desc: "Your success is our success. We align every decision with your goals and growth strategy.", Icon: Handshake, tone: "ac-sage" },
   ];
   return (
-    <section className="bg-black py-28 px-6">
-      <div className="max-w-7xl mx-auto">
-        <Reveal dir="up">
-          <div className="flex items-center gap-4 mb-4">
-            <div className="w-8 h-0.5 bg-[#b5f23d]"></div>
-            <p className="text-sm font-bold uppercase tracking-widest text-white/40">What Drives Us</p>
-          </div>
-          <h2 className="text-4xl md:text-5xl font-black text-white mb-16">Our Core Values</h2>
-        </Reveal>
-
-        <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
-          {vals.map((v, i) => (
-            <Reveal key={i} dir="up" delay={i * 0.08}>
-              <div className="group border-2 border-white/10 hover:border-[#b5f23d] rounded-2xl p-7 transition-all duration-300 hover:-translate-y-1">
-                <div className="text-4xl mb-5">{v.icon}</div>
-                <h3 className="text-lg font-black text-white mb-3">{v.title}</h3>
-                <p className="text-white/40 text-sm leading-relaxed">{v.desc}</p>
-                <div className="mt-6 w-6 h-0.5 bg-white/20 group-hover:w-12 group-hover:bg-[#b5f23d] transition-all duration-300"></div>
-              </div>
-            </Reveal>
-          ))}
+    <section className="px-3 py-16 sm:px-6 md:py-24">
+      <div className="ac-well mx-auto max-w-7xl px-5 py-14 sm:px-10 md:py-20">
+        <Rise><h2 className="ac-h2 text-center">Our Core Values</h2></Rise>
+        <div className="mt-20 grid gap-x-6 gap-y-16 sm:grid-cols-2 lg:grid-cols-4">
+          {vals.map((item, i) => {
+            const { title, desc, Icon, tone } = item;
+            return (
+            <Rise key={title} delay={i * 0.08} className="h-full">
+              <article className="ac-clay ac-lift relative flex h-full flex-col items-center px-6 pb-9 pt-20 text-center">
+                <span className={`ac-clay ac-ball ${tone} absolute -top-10 flex h-24 w-24 items-center justify-center`}>
+                  <Icon className="h-10 w-10" strokeWidth={2} aria-hidden="true" />
+                </span>
+                <h3 className="text-xl font-black tracking-tight">{title}</h3>
+                <p className="mt-3 text-[15px] leading-relaxed text-[#48523A]">{desc}</p>
+              </article>
+            </Rise>
+            );
+          })}
         </div>
       </div>
     </section>
   );
 }
 
-// ── Team ──
-function Team() {
-  const members = [
-    { name: "Alex Rivera", role: "CEO & Founder", img: "https://images.unsplash.com/photo-1560250097-0b93528c311a?w=400&q=80" },
-    { name: "Priya Sharma", role: "Head of AI", img: "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=400&q=80" },
-    { name: "Jordan Kim", role: "Lead Developer", img: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=400&q=80" },
-    { name: "Maya Patel", role: "UX Director", img: "https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=400&q=80" },
-  ];
-  return (
-    <section className="bg-[#f5f5f0] py-28 px-6">
-      <div className="max-w-7xl mx-auto">
-        <Reveal dir="up">
-          <div className="flex items-center gap-4 mb-4">
-            <div className="w-8 h-0.5 bg-[#b5f23d]"></div>
-            <p className="text-sm font-bold uppercase tracking-widest text-gray-500">Know Who We Are</p>
-          </div>
-          <h2 className="text-4xl md:text-5xl font-black text-black mb-16">Meet the Team</h2>
-        </Reveal>
+// ── TEAM ──
+// To show a real photo, import it and set `photo`. To show social icons, fill `linkedin` / `email`.
+const TEAM = [
+  { name: "Faizan Saifi", role: "Co-Founder", about: "Turns ideas into working products, from the first screen to the final release.", look: "glasses", tone: "ac-mint", clay: ["#F2FFF6", "#8FCBA6", "#4E8A66"], photo: null, linkedin: "", email: "" },
+  { name: "Shahwaz Saifi", role: "Founder & CEO", about: "Sets the direction for kodavvy and stays close to every client we work with.", look: "tie", tone: "ac-lime", clay: ["#FBFFE9", "#D3E6A2", "#8CA653"], photo: null, linkedin: "", email: "", lead: true },
+  // TODO: replace with the third member's real name and role
+  { name: "Team Member", role: "Tech Expert", about: "Builds and maintains the systems that keep our clients' products running.", look: "headset", tone: "ac-butter", clay: ["#FFFEF0", "#E8D67C", "#A8923A"], photo: null, linkedin: "", email: "" },
+];
 
-        <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
-          {members.map((m, i) => (
-            <Reveal key={i} dir="up" delay={i * 0.08}>
-              <div className="group relative overflow-hidden rounded-2xl bg-white border-2 border-black/10 hover:border-[#b5f23d] transition-all duration-300 hover:-translate-y-1 cursor-pointer">
-                <div className="relative overflow-hidden">
-                  <img src={m.img} alt={m.name} className="w-full h-64 object-cover group-hover:scale-105 transition-transform duration-500" />
-                  <div className="absolute inset-0 bg-linear-to-t from-black/60 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-4">
-                    <div className="flex gap-3">
-                      {["linkedin", "twitter"].map(s => (
-                        <div key={s} className="w-8 h-8 bg-[#b5f23d] rounded-full flex items-center justify-center">
-                          <svg className="w-4 h-4 text-black" fill="currentColor" viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm-7 3c1.93 0 3.5 1.57 3.5 3.5S14.93 14 13 14s-3.5-1.57-3.5-3.5S11.07 7 13 7zm7 13H6v-.23c0-.62.28-1.2.76-1.58C8.47 17.82 10.64 17 13 17s4.53.82 6.24 2.19c.48.38.76.97.76 1.58V20z"/></svg>
-                        </div>
-                      ))}
+// Neutral clay figure, used until a real photo is added
+function ClayFigure({ look, clay: [light, mid, deep] }) {
+  const id = `ac-fig-${look}`;
+  return (
+    <svg viewBox="0 0 240 240" className="absolute inset-x-0 bottom-0 mx-auto h-[94%]" aria-hidden="true">
+      <defs>
+        <radialGradient id={`${id}-head`} cx="36%" cy="28%" r="78%">
+          <stop offset="0" stopColor={light} /><stop offset=".55" stopColor={mid} /><stop offset="1" stopColor={deep} />
+        </radialGradient>
+        <radialGradient id={`${id}-ink`} cx="34%" cy="18%" r="90%">
+          <stop offset="0" stopColor="#56634A" /><stop offset=".5" stopColor="#2A3322" /><stop offset="1" stopColor="#11150D" />
+        </radialGradient>
+        <filter id={`${id}-soft`} x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="6" /></filter>
+      </defs>
+      {/* body */}
+      <path d="M22 250 C22 186 62 164 120 164 S218 186 218 250Z" fill={`url(#${id}-ink)`} />
+      <ellipse cx="120" cy="170" rx="38" ry="13" fill="#000" opacity=".35" filter={`url(#${id}-soft)`} />
+      <rect x="99" y="138" width="42" height="42" rx="20" fill={deep} />
+      {look === "tie" && <path d="M112 182h16l-4 12 8 34-12 14-12-14 8-34Z" fill="#B7F63B" />}
+      {look === "glasses" && <path d="M92 174c6 20 50 20 56 0" stroke="#B7F63B" strokeWidth="7" strokeLinecap="round" fill="none" />}
+      {look === "headset" && <circle cx="160" cy="208" r="9" fill="#B7F63B" />}
+      {/* head */}
+      <circle cx="59" cy="101" r="12" fill={deep} /><circle cx="181" cy="101" r="12" fill={deep} />
+      <circle cx="120" cy="94" r="62" fill={`url(#${id}-head)`} />
+      <ellipse cx="96" cy="58" rx="22" ry="11" fill="#fff" opacity=".55" transform="rotate(-28 96 58)" filter={`url(#${id}-soft)`} />
+      {/* face */}
+      <ellipse cx="98" cy="98" rx="6" ry="8" fill="#14170F" /><ellipse cx="142" cy="98" rx="6" ry="8" fill="#14170F" />
+      <circle cx="100" cy="95" r="2" fill="#fff" /><circle cx="144" cy="95" r="2" fill="#fff" />
+      <path d="M106 119c7 9 21 9 28 0" stroke="#14170F" strokeWidth="5" strokeLinecap="round" fill="none" />
+      {look === "glasses" && (
+        <g stroke="#1C2216" strokeWidth="6" fill="rgba(255,255,255,.22)">
+          <rect x="77" y="80" width="38" height="35" rx="15" /><rect x="125" y="80" width="38" height="35" rx="15" />
+          <path d="M115 95h10M77 94 60 90M163 94l17-4" fill="none" strokeLinecap="round" />
+        </g>
+      )}
+      {look === "headset" && (
+        <g>
+          <path d="M57 96C52 6 188 6 183 96" stroke={`url(#${id}-ink)`} strokeWidth="12" strokeLinecap="round" fill="none" />
+          <rect x="44" y="78" width="24" height="44" rx="12" fill={`url(#${id}-ink)`} /><rect x="172" y="78" width="24" height="44" rx="12" fill={`url(#${id}-ink)`} />
+          <path d="M184 120c0 20-18 26-34 26" stroke="#2A3322" strokeWidth="6" strokeLinecap="round" fill="none" />
+          <circle cx="148" cy="146" r="7" fill="#B7F63B" />
+        </g>
+      )}
+    </svg>
+  );
+}
+
+function Team() {
+  return (
+    <section className="px-5 py-16 sm:px-6 md:py-24">
+      <div className="mx-auto max-w-6xl">
+        <Rise className="mx-auto max-w-2xl text-center">
+          <h2 className="ac-h2">Meet the Team</h2>
+          <p className="mt-5 leading-relaxed text-[#48523A] md:text-lg">
+            Three people who plan, design and build your product, and who you talk to directly.
+          </p>
+        </Rise>
+
+        <div className="mt-14 grid items-start gap-9 md:grid-cols-3 md:gap-6 lg:gap-9">
+          {TEAM.map((m, i) => (
+            <Rise key={m.name} delay={i * 0.12} className={m.lead ? "order-first md:order-none" : "md:pt-16"}>
+              <article className={`ac-clay ac-lift ${m.lead ? "ac-ink" : ""} p-4 text-center`}>
+                <div className={`ac-clay ${m.lead ? "ac-flat" : ""} ${m.tone} relative overflow-hidden ${m.lead ? "h-80 md:h-72 lg:h-88" : "h-72 md:h-60 lg:h-72"}`}>
+                  {m.photo
+                    ? <img src={m.photo} alt={m.name} loading="lazy" className="h-full w-full object-cover" />
+                    : <ClayFigure look={m.look} clay={m.clay} />}
+                </div>
+                <div className="px-3 pb-5 pt-7">
+                  <h3 className="text-2xl font-black tracking-tight">{m.name}</h3>
+                  <p className={`mt-1.5 font-bold ${m.lead ? "text-[#B7F63B]" : "text-[#4F7A00]"}`}>{m.role}</p>
+                  <p className={`mt-4 text-[15px] leading-relaxed ${m.lead ? "text-[#C9D3B9]" : "text-[#48523A]"}`}>{m.about}</p>
+                  {(m.linkedin || m.email) && (
+                    <div className="mt-6 flex justify-center gap-3 text-[#14170F]">
+                      {m.linkedin && (
+                        <a href={m.linkedin} target="_blank" rel="noreferrer" aria-label={`${m.name} on LinkedIn`} className="ac-clay ac-chip ac-lime flex h-12 w-12 items-center justify-center">
+                          <Linkedin className="h-5 w-5" aria-hidden="true" />
+                        </a>
+                      )}
+                      {m.email && (
+                        <a href={`mailto:${m.email}`} aria-label={`Email ${m.name}`} className="ac-clay ac-chip ac-lime flex h-12 w-12 items-center justify-center">
+                          <Mail className="h-5 w-5" aria-hidden="true" />
+                        </a>
+                      )}
                     </div>
-                  </div>
+                  )}
                 </div>
-                <div className="p-5">
-                  <h4 className="font-black text-black text-base">{m.name}</h4>
-                  <p className="text-[#b5f23d] font-bold text-xs uppercase tracking-widest mt-1">{m.role}</p>
-                </div>
-              </div>
-            </Reveal>
+              </article>
+            </Rise>
           ))}
         </div>
       </div>
@@ -467,65 +411,64 @@ function Team() {
 
 // ── CTA ──
 function CTA() {
-  const features = ["AI Automation Systems", "Generative AI SaaS Platforms", "Enterprise AI Integration"];
+  const features = [
+    { label: "AI Automation Systems", Icon: Workflow },
+    { label: "Generative AI SaaS Platforms", Icon: Sparkles },
+    { label: "Enterprise AI Integration", Icon: Building2 },
+  ];
+  const capabilities = [
+    { label: "AI Agents", Icon: Bot, tone: "ac-lime" },
+    { label: "GenAI Models", Icon: BrainCircuit, tone: "ac-mint" },
+    { label: "Automation", Icon: Cog, tone: "ac-butter" },
+  ];
   return (
-    <section className="relative py-28 px-6 bg-[#b5f23d] overflow-hidden">
-      {/* Decorative circles */}
-      <div className="absolute -top-32 -right-32 w-96 h-96 rounded-full border-4 border-black/10"></div>
-      <div className="absolute -bottom-20 -left-20 w-64 h-64 rounded-full border-4 border-black/10"></div>
-
-      <div className="max-w-7xl mx-auto grid md:grid-cols-2 gap-16 items-center relative z-10">
-        <Reveal dir="left">
-          <p className="text-black/50 font-bold text-sm uppercase tracking-[0.3em] mb-4">Get Started</p>
-          <h2 className="text-4xl md:text-5xl font-black text-black leading-tight mb-8">
-            Looking for a<br />Custom AI Product?
-          </h2>
-          <p className="text-black/60 text-base leading-relaxed mb-8">
-            We design and develop intelligent AI-powered software tailored to your business workflow, automation needs, and digital transformation goals.
-          </p>
-          <div className="space-y-3 mb-10">
-            {features.map((f, i) => (
-              <div key={i} className="flex items-center gap-3 bg-black/10 rounded-xl px-5 py-3">
-                <span className="w-2 h-2 rounded-full bg-black shrink-0"></span>
-                <span className="text-black font-semibold text-sm">{f}</span>
-              </div>
-            ))}
+    <section className="px-3 pb-20 pt-10 sm:px-6 md:pb-28">
+      <Rise className="mx-auto max-w-7xl">
+        <div className="ac-clay ac-lime grid items-center gap-10 p-5 pt-10 sm:p-10 lg:grid-cols-[1.1fr_1fr] lg:gap-14 lg:p-14">
+          <div className="px-2 sm:px-0">
+            <h2 className="ac-h2">Looking for a Custom AI Product?</h2>
+            <p className="mt-6 max-w-[54ch] text-base leading-relaxed text-[#26300F] md:text-lg">
+              We design and develop intelligent AI-powered software tailored to your business workflow, automation needs, and digital transformation goals.
+            </p>
+            <Link to="/contactus" className="ac-clay ac-chip ac-btn ac-ink mt-9 inline-flex items-center gap-3 px-9 py-5 text-lg font-bold"
+              style={{ boxShadow: "8px 12px 24px rgba(60,92,0,.45), inset 3px 4px 8px var(--lit), inset -5px -6px 12px var(--dim)" }}>
+              Request a Quote <ArrowRight className="h-5 w-5 text-[#B7F63B]" aria-hidden="true" />
+            </Link>
           </div>
-          <button className="group flex items-center gap-3 px-8 py-4 bg-black text-white font-bold text-sm uppercase tracking-widest rounded-full hover:bg-white hover:text-black transition-all duration-300">
-            Request a Quote
-            <svg className="w-4 h-4 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M7 17L17 7M7 7h10v10"/>
-            </svg>
-          </button>
-        </Reveal>
 
-        <Reveal dir="right" delay={0.15}>
-          <div className="bg-black rounded-3xl p-8">
-            <h3 className="text-xl font-black text-[#b5f23d] mb-8">AI Engineering Capabilities</h3>
-            <div className="grid grid-cols-3 gap-4 mb-8">
-              {[{ icon: "🤖", label: "AI Agents" }, { icon: "🧠", label: "GenAI Models" }, { icon: "⚙️", label: "Automation" }].map((c, i) => (
-                <div key={i} className="group/card p-4 border border-white/10 rounded-xl text-center hover:border-[#b5f23d] hover:-translate-y-1 transition-all duration-300 cursor-pointer">
-                  <div className="text-2xl mb-2">{c.icon}</div>
-                  <p className="text-white/60 text-xs font-semibold">{c.label}</p>
-                </div>
-              ))}
-            </div>
-            <div className="border-t border-white/10 pt-6 grid grid-cols-3 gap-4 text-center">
-              {[{ val: "50+", label: "AI Projects" }, { val: "10+", label: "Industries" }, { val: "100%", label: "Automation" }].map((s, i) => (
-                <div key={i}>
-                  <div className="text-2xl font-black text-[#b5f23d]">{s.val}</div>
-                  <div className="text-white/40 text-xs mt-1">{s.label}</div>
-                </div>
-              ))}
-            </div>
+          <div className="ac-clay ac-flat ac-ink p-6 sm:p-9" style={{ "--drop": "rgba(60,92,0,.4)" }}>
+            <h3 className="text-xl font-black tracking-tight sm:text-2xl">AI Engineering Capabilities</h3>
+            <ul className="mt-8 grid grid-cols-3 gap-3">
+              {capabilities.map((item) => {
+                const { label, Icon, tone } = item;
+                return (
+                <li key={label} className="flex flex-col items-center gap-4 text-center">
+                  <span className={`ac-clay ac-ball ac-flat ${tone} flex h-20 w-20 items-center justify-center text-[#14170F] sm:h-24 sm:w-24`}>
+                    <Icon className="h-9 w-9" strokeWidth={2} aria-hidden="true" />
+                  </span>
+                  <span className="text-sm font-bold">{label}</span>
+                </li>
+                );
+              })}
+            </ul>
+            <ul className="mt-9 space-y-3">
+              {features.map((item) => {
+                const { label, Icon } = item;
+                return (
+                <li key={label} className="flex items-center gap-4 rounded-full px-6 py-4 text-[15px] font-semibold"
+                  style={{ background: "#171C12", boxShadow: "inset 4px 5px 10px rgba(0,0,0,.6), inset -2px -3px 6px rgba(214,240,160,.10)" }}>
+                  <Icon className="h-5 w-5 shrink-0 text-[#B7F63B]" aria-hidden="true" />
+                  {label}
+                </li>
+                );
+              })}
+            </ul>
           </div>
-        </Reveal>
-      </div>
+        </div>
+      </Rise>
     </section>
   );
 }
-
-
 
 // ── ROOT ──
 export default function About() {
@@ -539,14 +482,17 @@ export default function About() {
       `}</style>
       <Navbar />
       <Hero />
-      <Ticker />
-      <WhySection />
-      <Services />
-      <StorySection />
-      <Timeline />
-      <Values />
-      <Team />
-      <CTA />
+      <div className="ac-root">
+        <ClayStyles />
+        <Ticker />
+        <WhySection />
+        <Services />
+        <StorySection />
+        <Timeline />
+        <Values />
+        <Team />
+        <CTA />
+      </div>
     </div>
   );
 }

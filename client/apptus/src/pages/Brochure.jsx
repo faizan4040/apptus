@@ -1,313 +1,280 @@
-import React, { useState } from 'react';
-import { motion, AnimatePresence } from "framer-motion";
-import { Download, Mail, FileText, CheckCircle, Eye, Star, Shield, Zap, Users } from "lucide-react";
+import { useEffect, useState } from "react";
+import { Link } from "react-router-dom";
+import { ArrowDownToLine, ArrowUpRight, BookOpen, Check, Copy, ExternalLink, Mail, MessageCircle } from "lucide-react";
+import { ClayStyles, Rise } from "../components/Clay";
+import { PdfPage, PdfReader } from "../components/PdfBook";
+import useSize from "../components/useSize";
 
-const Brochure = () => {
-  const [email, setEmail] = useState("");
-  const [submitted, setSubmitted] = useState(false);
-  const [error, setError] = useState("");
-  const [loading, setLoading] = useState(false);
+// The brochure is public/brochure.pdf. Replace that file and the cover, the page
+// previews, the page count and the file size on this page all update by themselves.
+const FILE_URL = `${import.meta.env.BASE_URL}brochure.pdf`;
+const FILE_NAME = "kodavvy-brochure.pdf";
+const EMAIL = "info@kodavvy.com";
+const WHATSAPP = "916375380848";
 
-  const validate = (val) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val);
+async function loadBrochure() {
+  const response = await fetch(FILE_URL, { cache: "no-cache" });
+  const data = response.ok ? new Uint8Array(await response.arrayBuffer()) : new Uint8Array();
+  // A missing file can come back as the site's HTML with status 200, so check the PDF signature
+  if (String.fromCharCode(...data.slice(0, 4)) !== "%PDF") return { status: "missing" };
+  const bytes = data.length;
+  try {
+    const [pdfjs, worker] = await Promise.all([
+      import("pdfjs-dist/legacy/build/pdf.min.mjs"),
+      import("pdfjs-dist/legacy/build/pdf.worker.min.mjs?url"),
+    ]);
+    pdfjs.GlobalWorkerOptions.workerSrc = worker.default;
+    const doc = await pdfjs.getDocument({ data }).promise;
+    const { width, height } = (await doc.getPage(1)).getViewport({ scale: 1 });
+    return { status: "ready", bytes, doc, ratio: width / height };
+  } catch (error) {
+    console.error(error);
+    return { status: "ready", bytes, doc: null, ratio: 210 / 297 }; // download still works without previews
+  }
+}
 
-  const handleDownload = () => {
-    if (!validate(email)) {
-      setError("Please enter a valid email address.");
-      return;
-    }
-    setError("");
-    setLoading(true);
-    setTimeout(() => {
-      setLoading(false);
-      setSubmitted(true);
-      // Trigger actual download — replace "/brochure.pdf" with your real file path
-      const link = document.createElement("a");
-      link.href = "/brochure.pdf";
-      link.download = "kodavvy-brochure-2026.pdf";
-      document.body.appendChild(link);
-      link.click();
-      document.body.removeChild(link);
-    }, 1800);
-  };
+function useBrochure() {
+  const [brochure, setBrochure] = useState({ status: "loading", doc: null, ratio: 210 / 297 });
+  useEffect(() => {
+    let left = false;
+    let doc;
+    loadBrochure()
+      .catch(() => ({ status: "missing" }))
+      .then((result) => {
+        doc = result.doc;
+        if (left) doc?.loadingTask.destroy();
+        else setBrochure((current) => ({ ...current, ...result }));
+      });
+    return () => {
+      left = true;
+      doc?.loadingTask.destroy();
+    };
+  }, []);
+  return brochure;
+}
 
-  const highlights = [
-    { icon: Zap,    label: "AI & GenAI Solutions" },
-    { icon: Shield, label: "Enterprise Security" },
-    { icon: Users,  label: "50+ Client Case Studies" },
-    { icon: Star,   label: "Award-Winning Products" },
-  ];
+const readableSize = (bytes) => (bytes < 1024 * 1024 ? `${Math.round(bytes / 1024)} KB` : `${(bytes / 1024 / 1024).toFixed(1)} MB`);
 
-  const stats = [
-    { val: "48", label: "Pages" },
-    { val: "2026", label: "Edition" },
-    { val: "PDF", label: "Format" },
-    { val: "Free", label: "Download" },
-  ];
+const button = "ac-clay ac-chip ac-btn inline-flex items-center gap-2 px-4 py-3.5 text-[15px] font-bold sm:gap-3 sm:px-8 sm:text-base md:px-6 xl:px-8";
 
+/* First pages of the brochure, fanned out */
+function CoverStack({ brochure }) {
+  const [ref, size] = useSize();
+  const { doc, ratio } = brochure;
+  const count = Math.min(doc?.numPages ?? 3, 3);
+  const width = Math.floor(Math.min(size.width * 0.58, size.height * 0.8 * ratio));
+  // The cover is last so that it lies on top
+  const sheets = [
+    { number: 3, move: "translate(34%, 3%) rotate(11deg)" },
+    { number: 2, move: "translate(-34%, 3%) rotate(-11deg)" },
+    { number: 1, move: "none" },
+  ].filter((sheet) => sheet.number <= count);
   return (
-    <section className="py-28 px-6 bg-[#f5f5f0] relative overflow-hidden">
+    <div ref={ref} className="ac-hero-photo ac-clay ac-lime relative h-full w-full overflow-hidden">
+      {width > 0 &&
+        sheets.map(({ number, move }) => (
+          <div key={number} className="absolute inset-0 m-auto h-fit" style={{ width, transform: move }}>
+            <PdfPage
+              doc={doc}
+              number={number}
+              width={width}
+              ratio={ratio}
+              label={number === 1 ? "Brochure cover" : undefined}
+              className="rounded-xl shadow-[0_18px_34px_-10px_rgba(20,23,15,0.55)]"
+            />
+          </div>
+        ))}
+    </div>
+  );
+}
 
-      {/* Decorative circles */}
-      <div className="absolute -top-24 -left-24 w-72 h-72 rounded-full border-4 border-black/5 pointer-events-none" />
-      <div className="absolute -bottom-16 -right-16 w-56 h-56 rounded-full border-4 border-black/5 pointer-events-none" />
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-150 h-150 rounded-full border border-black/5 pointer-events-none" />
-
-      <div className="max-w-7xl mx-auto relative z-10">
-
-        {/* Section Label */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6 }}
-          className="flex items-center gap-4 mb-4"
-        >
-          <div className="w-8 h-0.5 bg-[#b5f23d]" />
-          <p className="text-sm font-black uppercase tracking-[0.3em] text-gray-500">Company Resource</p>
-        </motion.div>
-
-        <div className="grid lg:grid-cols-2 gap-16 items-center">
-
-          {/* ── LEFT CONTENT ── */}
-          <motion.div
-            initial={{ opacity: 0, x: -60 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.7 }}
-          >
-            {/* Badge */}
-            <div className="inline-flex items-center gap-2 bg-black text-[#b5f23d] px-4 py-2 rounded-full text-xs font-black uppercase tracking-widest mb-6">
-              <FileText size={13} />
-              PDF · 2026 Edition
-            </div>
-
-            <h2 className="text-4xl md:text-5xl lg:text-6xl font-black text-black leading-[1.05] mb-6">
-              Download{" "}
-              <span className="inline-block">
-                <span className="text-black bg-[#b5f23d] px-3 py-1 rounded-[70px] inline-block leading-tight">
-                  kodavvy
-                </span>
-              </span>
-              <span className="block mt-3">Brochure</span>
-            </h2>
-
-            <p className="text-gray-500 text-base leading-relaxed mb-8 max-w-md">
-              Explore our AI solutions, enterprise case studies, product offerings,
-              and digital transformation strategies — all in one beautifully designed document.
-            </p>
-
-            {/* Highlights */}
-            <div className="grid grid-cols-2 gap-3 mb-10">
-              {highlights.map((h, i) => {
-                const Icon = h.icon;
-                return (
-                  <motion.div
-                    key={i}
-                    initial={{ opacity: 0, y: 10 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    transition={{ delay: i * 0.08 }}
-                    className="flex items-center gap-3 bg-white border-2 border-black/10 hover:border-[#b5f23d] rounded-xl px-4 py-3 transition-all duration-200 group cursor-default"
-                  >
-                    <div className="w-7 h-7 bg-[#b5f23d] rounded-lg flex items-center justify-center shrink-0 group-hover:scale-110 transition-transform duration-200">
-                      <Icon size={13} className="text-black" />
-                    </div>
-                    <span className="text-xs font-black text-black uppercase tracking-wide">{h.label}</span>
-                  </motion.div>
-                );
-              })}
-            </div>
-
-            {/* Form */}
-            <AnimatePresence mode="wait">
-              {!submitted ? (
-                <motion.div
-                  key="form"
-                  initial={{ opacity: 0 }}
-                  animate={{ opacity: 1 }}
-                  exit={{ opacity: 0, y: -10 }}
-                >
-                  <div className="flex flex-col sm:flex-row gap-3 mb-2">
-                    {/* Email input */}
-                    <div className="relative flex-1">
-                      <Mail
-                        size={16}
-                        className="absolute top-1/2 -translate-y-1/2 left-4 text-gray-400 pointer-events-none"
-                      />
-                      <input
-                        type="email"
-                        value={email}
-                        onChange={(e) => { setEmail(e.target.value); setError(""); }}
-                        placeholder="Enter your email address"
-                        className={`w-full pl-11 pr-4 py-4 rounded-full bg-white border-2 text-black placeholder-gray-400 text-sm font-medium outline-none transition-all duration-200 ${
-                          error
-                            ? "border-red-400 focus:border-red-500"
-                            : "border-black/10 focus:border-[#b5f23d]"
-                        }`}
-                      />
-                    </div>
-
-                    {/* Download button */}
-                    <motion.button
-                      whileHover={{ scale: 1.04 }}
-                      whileTap={{ scale: 0.96 }}
-                      onClick={handleDownload}
-                      disabled={loading}
-                      className="relative flex items-center justify-center gap-2 px-8 py-4 rounded-full bg-black text-white font-black text-sm uppercase tracking-widest overflow-hidden transition-all duration-300 hover:bg-[#b5f23d] hover:text-black disabled:opacity-70 disabled:cursor-not-allowed min-w-40"
-                    >
-                      {loading ? (
-                        <span className="flex items-center gap-2">
-                          <svg className="animate-spin w-4 h-4" fill="none" viewBox="0 0 24 24">
-                            <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4"/>
-                            <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v8z"/>
-                          </svg>
-                          Sending...
-                        </span>
-                      ) : (
-                        <span className="flex items-center gap-2 cursor-pointer">
-                          <Download size={15} />
-                          Download
-                        </span>
-                      )}
-                    </motion.button>
-                  </div>
-
-                  {/* Error */}
-                  <AnimatePresence>
-                    {error && (
-                      <motion.p
-                        initial={{ opacity: 0, y: -4 }}
-                        animate={{ opacity: 1, y: 0 }}
-                        exit={{ opacity: 0 }}
-                        className="text-red-500 text-xs font-bold ml-4 mb-1"
-                      >
-                        {error}
-                      </motion.p>
-                    )}
-                  </AnimatePresence>
-
-                  <p className="text-xs text-gray-400 font-medium ml-4">
-                    🔒 We respect your privacy. No spam ever.
-                  </p>
-                </motion.div>
+function Hero({ brochure, onRead }) {
+  const { status, doc, bytes } = brochure;
+  const missing = status === "missing";
+  return (
+    <section className="ac-hero flex min-h-[min(100svh,820px)] px-3 pb-3 pt-22 text-[#14170F] sm:px-5 sm:pb-5 sm:pt-26">
+      <div className="ac-clay ac-hero-panel relative flex w-full flex-col md:flex-row md:items-center">
+        <div className="relative z-10 w-full max-w-7xl px-4 pb-4 pt-7 sm:px-8 sm:py-[min(4svh,2rem)] md:w-[58%] md:shrink-0 xl:pl-14">
+          <Rise>
+            <span className="ac-clay ac-chip ac-sage mb-[min(3svh,1.5rem)] inline-block px-4 py-2.5 text-[11px] font-bold uppercase tracking-[0.08em] sm:px-5 sm:text-sm sm:tracking-[0.16em]">
+              Company profile
+            </span>
+            <h1 className="text-[clamp(2.6rem,min(12vw,8svh),4rem)] font-black leading-[1.05] md:text-[clamp(2.5rem,min(4.6vw,9.2svh),5rem)]">
+              Download Kodavvy <span className="ac-clay ac-hero-pill ac-lime mt-2">Brochure</span>
+            </h1>
+          </Rise>
+          <Rise delay={0.1}>
+            {missing ? (
+              <p role="status" className="mt-[min(2.5svh,1.25rem)] max-w-lg text-base leading-relaxed text-[#48523A] xl:[@media(min-height:760px)]:text-lg">
+                The brochure can’t be opened right now. Write to us and we’ll send you a copy.
+              </p>
+            ) : (
+              <p className="mt-[min(2.5svh,1.25rem)] max-w-lg text-base leading-relaxed text-[#48523A] xl:[@media(min-height:760px)]:text-lg">
+                Our services, how we run a project, and the work we have done, in one PDF. No sign-up needed.
+              </p>
+            )}
+            <div className="mt-[min(3.5svh,1.75rem)] flex flex-wrap gap-2.5 sm:gap-4">
+              {missing ? (
+                <a href={`mailto:${EMAIL}?subject=${encodeURIComponent("Please send me the Kodavvy brochure")}`} className={`${button} ac-ink`}>
+                  Ask for the brochure <Mail className="h-5 w-5 text-[#B7F63B]" aria-hidden="true" />
+                </a>
               ) : (
-                /* Success state */
-                <motion.div
-                  key="success"
-                  initial={{ opacity: 0, scale: 0.95 }}
-                  animate={{ opacity: 1, scale: 1 }}
-                  className="flex items-center gap-4 bg-[#b5f23d] rounded-2xl px-6 py-5"
-                >
-                  <div className="w-10 h-10 bg-black rounded-full flex items-center justify-center shrink-0">
-                    <CheckCircle size={18} className="text-[#b5f23d]" />
-                  </div>
-                  <div>
-                    <p className="font-black text-black text-sm">Download started!</p>
-                    <p className="text-black/60 text-xs mt-0.5">Check your downloads folder for the PDF.</p>
-                  </div>
-                </motion.div>
+                <>
+                  <a href={FILE_URL} download={FILE_NAME} className={`${button} ac-ink`}>
+                    Download PDF <ArrowDownToLine className="h-5 w-5 text-[#B7F63B]" aria-hidden="true" />
+                  </a>
+                  {doc ? (
+                    <button type="button" onClick={() => onRead(1)} className={`${button} cursor-pointer`}>
+                      Read online <BookOpen className="h-5 w-5" aria-hidden="true" />
+                    </button>
+                  ) : (
+                    <a href={FILE_URL} target="_blank" rel="noreferrer" className={button}>
+                      Read online <ExternalLink className="h-5 w-5" aria-hidden="true" />
+                    </a>
+                  )}
+                </>
               )}
-            </AnimatePresence>
-          </motion.div>
-
-          {/* ── RIGHT CARD ── */}
-          <motion.div
-            initial={{ opacity: 0, x: 60 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.7 }}
-            className="relative"
-          >
-            {/* Glow behind card */}
-            <div className="absolute -inset-4 bg-[#b5f23d]/20 blur-3xl rounded-3xl pointer-events-none" />
-
-            <div className="relative rounded-3xl overflow-hidden border-2 border-black/10 bg-white shadow-2xl group">
-
-              {/* Top bar */}
-              <div className="flex items-center justify-between px-5 py-3 bg-black">
-                <div className="flex gap-1.5">
-                  <div className="w-3 h-3 rounded-full bg-red-500" />
-                  <div className="w-3 h-3 rounded-full bg-yellow-400" />
-                  <div className="w-3 h-3 rounded-full bg-[#b5f23d]" />
-                </div>
-                <span className="text-[#b5f23d] text-xs font-black uppercase tracking-widest">kodavvy-brochure-2026.pdf</span>
-                <div className="w-16" />
-              </div>
-
-              {/* Brochure preview area */}
-              <div className="relative overflow-hidden bg-linear-to-br from-black via-gray-900 to-black h-72 flex items-center justify-center">
-                {/* Mock brochure cover design */}
-                <div className="absolute inset-0 opacity-10"
-                  style={{
-                    backgroundImage: "radial-gradient(circle at 20% 50%, #b5f23d 0%, transparent 50%), radial-gradient(circle at 80% 20%, #b5f23d 0%, transparent 40%)"
-                  }}
-                />
-
-                {/* Brochure mock */}
-                <div className="relative w-44 h-60 bg-white rounded-xl shadow-2xl overflow-hidden border border-white/10 group-hover:scale-105 transition-transform duration-500">
-                  <div className="bg-black h-20 flex items-end p-3">
-                    <div>
-                      <div className="w-6 h-6 bg-[#b5f23d] rounded-full flex items-center justify-center mb-1">
-                        <span className="text-black font-black text-[8px]">K</span>
-                      </div>
-                      <p className="text-[#b5f23d] font-black text-[9px] uppercase tracking-widest">kodavvy</p>
-                    </div>
-                  </div>
-                  <div className="p-3 space-y-2">
-                    <div className="bg-[#b5f23d] h-1.5 w-16 rounded-full" />
-                    <div className="bg-gray-200 h-1 w-full rounded-full" />
-                    <div className="bg-gray-200 h-1 w-4/5 rounded-full" />
-                    <div className="bg-gray-200 h-1 w-3/5 rounded-full" />
-                    <div className="mt-3 bg-gray-100 rounded-lg h-14 flex items-center justify-center">
-                      <div className="w-8 h-8 bg-[#b5f23d]/30 rounded-full" />
-                    </div>
-                    <div className="bg-gray-200 h-1 w-full rounded-full" />
-                    <div className="bg-gray-200 h-1 w-2/3 rounded-full" />
-                  </div>
-                </div>
-
-                {/* Floating badge */}
-                <div className="absolute top-4 right-4 bg-[#b5f23d] text-black text-[10px] font-black uppercase tracking-widest px-3 py-1.5 rounded-full">
-                  2026 Edition
-                </div>
-
-                {/* Preview button overlay */}
-                <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300 bg-black/40">
-                  <button className="flex items-center gap-2 bg-white text-black font-black text-xs uppercase tracking-widest px-5 py-2.5 rounded-full">
-                    <Eye size={13} /> Preview
-                  </button>
-                </div>
-              </div>
-
-              {/* Stats strip */}
-              <div className="grid grid-cols-4 divide-x-2 divide-black/10 border-t-2 border-black/10">
-                {stats.map((s, i) => (
-                  <div key={i} className="py-4 text-center">
-                    <p className="text-lg font-black text-black">{s.val}</p>
-                    <p className="text-[10px] font-bold text-gray-400 uppercase tracking-widest">{s.label}</p>
-                  </div>
-                ))}
-              </div>
-
-              {/* Card footer */}
-              <div className="px-6 py-5 border-t-2 border-black/10">
-                <h3 className="text-base font-black text-black mb-1">
-                  Company Overview & Services
-                </h3>
-                <p className="text-gray-500 text-xs leading-relaxed">
-                  Explore our AI solutions, case studies, product offerings, and enterprise success strategies — all in 48 pages.
-                </p>
-                <div className="flex items-center gap-2 mt-4">
-                  {[...Array(5)].map((_, i) => (
-                    <Star key={i} size={12} className="fill-[#b5f23d] text-[#b5f23d]" />
-                  ))}
-                  <span className="text-xs font-bold text-gray-400 ml-1">Trusted by 200+ businesses</span>
-                </div>
-              </div>
-
             </div>
-          </motion.div>
-
+            <p className="mt-5 min-h-6 text-sm font-bold text-[#48523A]">
+              {bytes && ["PDF", doc && `${doc.numPages} ${doc.numPages === 1 ? "page" : "pages"}`, readableSize(bytes)].filter(Boolean).join(" · ")}
+            </p>
+          </Rise>
         </div>
+
+        {!missing && (
+          <div className="relative mx-4 mb-4 min-h-72 grow md:absolute md:inset-y-4 md:right-4 md:m-0 md:w-[38%] xl:w-[42%]">
+            <div className="absolute inset-0">
+              <CoverStack brochure={brochure} />
+            </div>
+          </div>
+        )}
+        <span aria-hidden="true" className="ac-clay ac-ball ac-butter ac-float absolute bottom-[8%] right-[39%] z-10 hidden h-20 w-20 xl:block" />
       </div>
     </section>
   );
-};
+}
 
-export default Brochure;
+function PageCard({ brochure, number, onRead }) {
+  const [ref, size] = useSize();
+  const { doc, ratio } = brochure;
+  return (
+    <button
+      type="button"
+      onClick={() => onRead(number)}
+      aria-label={`Read page ${number}`}
+      className="ac-clay ac-lift group block w-full cursor-pointer p-2.5 text-left sm:p-4"
+    >
+      <div ref={ref}>
+        <PdfPage doc={doc} number={number} width={size.width} ratio={ratio} className="rounded-2xl" />
+      </div>
+      <span className="flex items-center justify-between px-1 pt-3 text-sm font-bold sm:text-base">
+        Page {number}
+        <ArrowUpRight className="h-5 w-5 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" aria-hidden="true" />
+      </span>
+    </button>
+  );
+}
+
+function CopyLink({ link }) {
+  const [state, setState] = useState("idle");
+  const copy = async () => {
+    try {
+      await navigator.clipboard.writeText(link);
+      setState("copied");
+      setTimeout(() => setState("idle"), 2500);
+    } catch {
+      setState("failed");
+    }
+  };
+  return (
+    <>
+      <button type="button" onClick={copy} className={`${button} cursor-pointer`}>
+        {state === "copied" ? <Check className="h-5 w-5" aria-hidden="true" /> : <Copy className="h-5 w-5" aria-hidden="true" />}
+        <span aria-live="polite">{state === "copied" ? "Link copied" : "Copy link"}</span>
+      </button>
+      {state === "failed" && (
+        <p role="status" className="basis-full break-all text-sm">
+          Copy this link: <span className="select-all font-bold">{link}</span>
+        </p>
+      )}
+    </>
+  );
+}
+
+function Share() {
+  const link = new URL(FILE_URL, window.location.origin).href;
+  const message = `Kodavvy brochure: ${link}`;
+  return (
+    <div className="ac-clay ac-mint h-full p-6 sm:p-10">
+      <h2 className="text-3xl font-black leading-tight sm:text-4xl">Send it to your team</h2>
+      <p className="mt-3 max-w-md leading-relaxed text-[#3A4330]">Share the PDF with whoever else is part of the decision.</p>
+      <div className="mt-7 flex flex-wrap gap-3">
+        <a href={`https://wa.me/?text=${encodeURIComponent(message)}`} target="_blank" rel="noreferrer" className={button}>
+          <MessageCircle className="h-5 w-5" aria-hidden="true" /> WhatsApp
+        </a>
+        <a href={`mailto:?subject=${encodeURIComponent("Kodavvy brochure")}&body=${encodeURIComponent(message)}`} className={button}>
+          <Mail className="h-5 w-5" aria-hidden="true" /> Email
+        </a>
+        <CopyLink link={link} />
+      </div>
+    </div>
+  );
+}
+
+function Talk() {
+  return (
+    <div className="ac-clay ac-ink h-full p-6 text-[#F5F9EB] sm:p-10">
+      <h2 className="text-3xl font-black leading-tight sm:text-4xl">Have a project in mind?</h2>
+      <p className="mt-3 max-w-md leading-relaxed text-[#CFE0AE]">Tell us what you want to build and we’ll talk it through.</p>
+      <div className="mt-7 flex flex-wrap gap-3">
+        <Link to="/contactus" className={`${button} ac-flat ac-lime text-[#14170F]`}>
+          Contact us <ArrowUpRight className="h-5 w-5" aria-hidden="true" />
+        </Link>
+        <a
+          href={`https://wa.me/${WHATSAPP}?text=${encodeURIComponent("Hi Kodavvy, I read your brochure and would like to discuss a project.")}`}
+          target="_blank"
+          rel="noreferrer"
+          className="inline-flex items-center gap-2 rounded-full px-4 py-3.5 font-bold underline decoration-[#B7F63B] decoration-2 underline-offset-4"
+        >
+          Chat on WhatsApp
+        </a>
+      </div>
+    </div>
+  );
+}
+
+export default function Brochure() {
+  const brochure = useBrochure();
+  const [openPage, setOpenPage] = useState(null);
+  const { doc, status, ratio } = brochure;
+  return (
+    <div className="font-sans antialiased" style={{ fontFamily: "'Syne', sans-serif" }}>
+      <ClayStyles />
+      <Hero brochure={brochure} onRead={setOpenPage} />
+
+      <div className="ac-root">
+        <div className="mx-auto max-w-7xl space-y-16 px-4 py-16 sm:px-8 sm:py-24 md:space-y-24">
+          {doc && (
+            <section aria-labelledby="look-inside">
+              <h2 id="look-inside" className="ac-h2">Look inside</h2>
+              <p className="mt-4 max-w-lg text-base leading-relaxed text-[#48523A] sm:text-lg">Pick any page to start reading there.</p>
+              <div className="mt-10 grid grid-cols-2 gap-4 sm:gap-6 md:grid-cols-3 lg:grid-cols-4 lg:gap-8">
+                {Array.from({ length: doc.numPages }, (_, i) => (
+                  <PageCard key={i} brochure={brochure} number={i + 1} onRead={setOpenPage} />
+                ))}
+              </div>
+            </section>
+          )}
+          <section aria-label="Share and contact" className={`grid gap-6 lg:gap-8 ${status === "missing" ? "" : "lg:grid-cols-2"}`}>
+            {status !== "missing" && <Share />}
+            <Talk />
+          </section>
+        </div>
+      </div>
+
+      {openPage && doc && (
+        <PdfReader doc={doc} ratio={ratio} startAt={openPage} onClose={() => setOpenPage(null)} fileUrl={FILE_URL} fileName={FILE_NAME} />
+      )}
+    </div>
+  );
+}

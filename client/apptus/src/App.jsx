@@ -1,3 +1,4 @@
+import { lazy, Suspense } from 'react'
 import { Routes, Route } from 'react-router-dom'
 import Header from './components/Header'
 import Footer from './components/Footer'
@@ -7,6 +8,7 @@ import Portfolio from './pages/Portfolio'
 import Design from './pages/Design'
 import TermsAndCondition from './pages/TermsAndCondition'
 import ScrollToTop from './components/ScrollToTop'
+import BackToTop from './components/BackToTop'
 import Seo from './pages/Seo'
 import Smo from './pages/Smo'
 import Ppc from './pages/Ppc'
@@ -20,6 +22,8 @@ import About from './pages/About'
 import Blogs from './pages/Blogs'
 import Brochure from './pages/Brochure'
 import Career from './pages/Career'
+
+const BlogPost = lazy(() => import('./pages/BlogPost'))
 
 const App = () => {
   return (
@@ -43,6 +47,7 @@ const App = () => {
           <Route path="/ai-solution" element={<AiSolution/>} />
           <Route path="/about" element={<About/>} />
           <Route path="/blogs" element={<Blogs/>} />
+          <Route path="/blogs/:slug" element={<Suspense fallback={<div className="min-h-svh bg-black" />}><BlogPost/></Suspense>} />
           <Route path="/brochure" element={<Brochure/>} />
           <Route path="/career" element={<Career/>} />
           <Route path="/terms-and-condition" element={<TermsAndCondition />} />
@@ -51,6 +56,7 @@ const App = () => {
       </main>
 
       <Footer />
+      <BackToTop />
     </>
   )
 }

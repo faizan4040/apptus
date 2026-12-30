@@ -1,0 +1,14 @@
+@keyframes ecom-fill { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+.ecom-fill { transform-origin: left; animation: ecom-fill 6s linear forwards; }
+.ecom-fill.is-paused { animation-play-state: paused; }
+.ecom-hide-scroll { scrollbar-width: none; }
+.ecom-hide-scroll::-webkit-scrollbar { display: none; }
+.ecom-dialog::backdrop { background: rgb(8 9 8 / 0.75); backdrop-filter: blur(4px); }
+.ecom-dialog[open] { animation: ecom-pop 0.28s cubic-bezier(0.2, 0.8, 0.2, 1); }
+@keyframes ecom-pop { from { opacity: 0; transform: translateY(24px) scale(0.97); } }
+.ecom-platform { transition: flex-grow 0.55s cubic-bezier(0.2, 0.8, 0.2, 1), background-color 0.3s; }
+.ecom-platform-row { transition: height 0.55s cubic-bezier(0.2, 0.8, 0.2, 1); }
+@media (prefers-reduced-motion: reduce) {
+  .ecom-fill, .ecom-dialog[open] { animation: none; }
+  .ecom-platform, .ecom-platform-row { transition: none; }
+}

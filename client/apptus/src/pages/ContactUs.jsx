@@ -1,4 +1,5 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
+import { useLocation } from "react-router-dom";
 import hireuiux from "../assets/images/hireuiux.png";
 
 /* Palette: bg #080908 | lime #B7F63B | white #FFFFFF | grey #A3A3A3 | surface #1A1D18 */
@@ -66,10 +67,18 @@ const steps = [
 ];
 
 const ContactUs = () => {
-  const [values, setValues] = useState(initial);
+  // Another page can send a ready message: <Link to="/contactus" state={{ message }}>
+  const prefill = useLocation().state?.message || "";
+  const [values, setValues] = useState({ ...initial, message: prefill });
   const [errors, setErrors] = useState({});
   const [status, setStatus] = useState("idle"); // idle | sending | success | error
   const [mode, setMode] = useState("sent");
+
+  useEffect(() => {
+    if (!prefill) return;
+    const frame = requestAnimationFrame(() => document.getElementById("contact-form")?.scrollIntoView());
+    return () => cancelAnimationFrame(frame);
+  }, [prefill]);
 
   const set = (field, value) => {
     const next = { ...values, [field]: value };

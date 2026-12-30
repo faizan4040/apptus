@@ -2,6 +2,7 @@
 import { ArrowRight, MapPin, Mail, Phone } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import logo from "../assets/icons/logo.png";
+import logoDark from "../assets/icons/logo-dark.png";
 import {
   FaInstagram,
   FaLinkedin,
@@ -24,7 +25,7 @@ const Footer = () => {
     { name: "Home", href: "/" },
     { name: "About Us", href: "/about" },
     { name: "Company History", href: "/history" },
-    { name: "Our Blog", href: "/blog" },
+    { name: "Our Blog", href: "/blogs" },
     { name: "Contact Us", href: "/contact" },
     { name: "Terms & Condition", href: "/terms-and-condition" },
   ];
@@ -315,15 +316,15 @@ const Footer = () => {
               </span>
 
               <img
-                src={logo} 
+                src={logoDark}
                 alt="Kodavvy"
-                className="h-6 w-auto max-w-[100px] object-contain"
+                className="h-6 w-auto"
               />
             </div>
 
             <Link
-              to="/contact"
-              className="font-semibold transition-colors duration-300 hover:text-white"
+              to="/contactus"
+              className="font-semibold transition-colors duration-300 hover:underline"
             >
               Contact Support
             </Link>

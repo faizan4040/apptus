@@ -208,7 +208,7 @@ const Achievement = () => {
         }
         .ac-card:hover .ac-icon { transform: scale(1.12) rotate(-8deg); }
 
-        .ac-chip {
+        .ach-chip {
           background: linear-gradient(145deg, #20241c, #1A1D18);
           border-radius: 9999px;
           box-shadow:
@@ -299,7 +299,7 @@ const Achievement = () => {
 
         <div className="relative max-w-7xl mx-auto px-4">
           <div className="text-center mb-16 sm:mb-20">
-            <span className="ac-chip inline-block px-5 py-2 text-xs font-bold uppercase tracking-[0.25em] text-[#B7F63B]">
+            <span className="ach-chip inline-block px-5 py-2 text-xs font-bold uppercase tracking-[0.25em] text-[#B7F63B]">
               Our Track Record
             </span>
             <h2 className="mt-5 text-4xl sm:text-5xl font-extrabold tracking-tight text-[#080908]">

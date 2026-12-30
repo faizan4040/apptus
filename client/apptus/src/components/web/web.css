@@ -1,0 +1,52 @@
+/* The demo websites. Colours come from three looks, all in the brand palette. */
+.mob .site { --bg: #fff; --card: #F1F2EF; --tx: #080908; --mut: #5c6057; --line: rgba(8,9,8,.12); --btn: #080908; --btx: #B7F63B; --hero: #080908; --htx: #fff; --hmut: #A3A3A3; --hbtn: #B7F63B; --hbtx: #080908; }
+.mob .site[data-look="dark"] { --bg: #080908; --card: #1A1D18; --tx: #fff; --mut: #A3A3A3; --line: rgba(255,255,255,.12); --btn: #B7F63B; --btx: #080908; --hero: #1A1D18; }
+.mob .site[data-look="lime"] { --hero: #B7F63B; --htx: #080908; --hmut: #2f3a14; --hbtn: #080908; --hbtx: #B7F63B; }
+.mob .site { background: var(--bg); color: var(--tx); transition: background .3s, color .3s; }
+.mob .site button, .mob .site a { cursor: pointer; }
+.mob .site button { transition: transform .15s, background .2s, color .2s, opacity .2s; }
+.mob .site button:active { transform: scale(.96); }
+.mob .site button:focus-visible, .mob .site input:focus-visible { outline: 2px solid var(--tx) !important; outline-offset: 2px; }
+.mob .s-btn { background: var(--btn); color: var(--btx); font-weight: 700; border-radius: 999px; }
+.mob .s-btn:disabled { opacity: .45; cursor: default; }
+.mob .s-card { background: var(--card); border-radius: 1.25rem; }
+.mob .s-in { background: var(--card); color: var(--tx); border-radius: 999px; border: 1px solid var(--line); min-width: 0; }
+.mob .s-in::placeholder { color: var(--mut); }
+.mob .s-mut { color: var(--mut); }
+.mob .s-scroll { scrollbar-width: thin; scrollbar-color: #5c6057 transparent; }
+
+.mob .win { background: #1A1D18; border-radius: 1.6rem; overflow: hidden; display: flex; flex-direction: column; box-shadow: 0 0 0 1px #3a4034, 0 28px 55px rgba(0,0,0,.5), 0 0 70px rgba(183,246,59,.12), inset 0 2px 3px rgba(255,255,255,.12); }
+.mob .hero-win { height: clamp(390px, calc(100svh - 330px), 560px); }
+@media (max-width: 639px) { .mob .hero-win { height: 520px; } }
+
+/* The room of the 3D tour */
+.mob .room { perspective: 420px; touch-action: pan-y; cursor: grab; user-select: none; }
+.mob .room:active { cursor: grabbing; }
+.mob .room-in { position: absolute; left: 50%; top: 50%; transform-style: preserve-3d; }
+.mob .wall { position: absolute; backface-visibility: hidden; width: 440px; height: 260px; left: -220px; top: -130px; display: grid; place-items: center; }
+
+.mob dialog.site-full { width: 100vw; height: 100dvh; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; background: #080908; }
+.mob dialog.site-full::backdrop { background: #080908; }
+@keyframes web-bar { from { width: 0 } }
+.mob .web-bar { animation: web-bar .5s ease-out; }
+@keyframes web-fire { 50% { transform: scale(1.08) } }
+.mob .web-beat { animation: web-fire 1.6s ease-in-out infinite; }
+.mob .web-map { background: linear-gradient(35deg, transparent 47%, #fff 47% 53%, transparent 53%), linear-gradient(115deg, transparent 30%, #fff 30% 35%, transparent 35%), repeating-linear-gradient(90deg, transparent 0 56px, #fff 56px 61px), #d9ddd3; }
+
+/* The same website before design: only grey blocks */
+.mob .wire { --bg: #eceee9; --card: #dfe2da; --hero: #d6dad0; --line: transparent; }
+.mob .wire * { color: transparent !important; text-shadow: none !important; }
+.mob .wire :is(h1, h2, h3, h4, p, b, button, a, input, small) { background: #b4baab !important; border-radius: .5rem; box-shadow: none !important; }
+.mob .wire :is(svg, img) { opacity: .15; }
+.mob .wire input::placeholder { color: transparent; }
+.mob .grow-x { animation: grow-x linear both; transform-origin: left; }
+@keyframes grow-x { from { transform: scaleX(0) } }
+
+/* Small raised pieces that sit inside a dark card: no white light around them */
+.mob .clay .clay, .mob .clay-inset .clay {
+  box-shadow:
+    5px 5px 12px rgba(0,0,0,.5),
+    -3px -3px 10px rgba(255,255,255,.04),
+    inset 3px 3px 6px rgba(255,255,255,.08),
+    inset -4px -4px 8px rgba(0,0,0,.45);
+}
