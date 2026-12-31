@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from "react";
 import { useLocation } from "react-router-dom";
+import { ClayStyles } from "../components/Clay";
 import hireuiux from "../assets/images/hireuiux.png";
 
 /* Palette: bg #080908 | lime #B7F63B | white #FFFFFF | grey #A3A3A3 | surface #1A1D18 */
@@ -113,107 +114,109 @@ const ContactUs = () => {
 
   const field = (id, label, props) => (
     <div>
-      <label htmlFor={`f-${id}`} className="block text-sm text-[#A3A3A3] mb-2">{label}</label>
+      <label htmlFor={`f-${id}`} className="block text-sm text-[#A3A3A3] mb-1.5">{label}</label>
       {id === "message" ? (
-        <textarea id={`f-${id}`} rows="4" {...props} className="field" />
+        <textarea id={`f-${id}`} rows="3" {...props} className="field" />
       ) : (
         <input id={`f-${id}`} {...props} className="field" />
       )}
-      {errors[id] && <p id={`e-${id}`} role="alert" className="mt-2 text-sm text-[#ff8f7f]">{errors[id]}</p>}
+      {errors[id] && <p id={`e-${id}`} role="alert" className="mt-1 text-sm text-[#ff8f7f]">{errors[id]}</p>}
     </div>
   );
 
   return (
     <div className="w-full bg-[#080908] text-white overflow-x-hidden">
-      {/* ============ INTRO (white) ============ */}
-      <section className="light bg-white text-[#080908] py-20 md:py-28">
-        <div className="max-w-7xl mx-auto px-6 grid md:grid-cols-2 gap-14 items-center">
-          <div>
-            <span className="clay-lime inline-block text-sm font-bold px-4 py-2 rounded-full mb-6">
-              Get in Touch Today
-            </span>
-            <h1 className="text-4xl md:text-6xl font-extrabold leading-[1.08] mb-6">
-              Let&apos;s discuss how kodavvy can transform your business.
-            </h1>
-            <p className="text-[#5c6057] leading-relaxed text-lg max-w-xl">
-              We&apos;re here to help you bring your ideas to life. Whether you need custom software,
-              mobile apps, web design or digital marketing, our team is ready to assist you.
-            </p>
-            <div className="mt-10 flex flex-wrap gap-5">
-              <a href="#contact-form" className="clay-lime inline-flex items-center gap-2 px-8 py-3.5 rounded-full font-bold btn-press">
-                Send a message <Icon d={ICONS.arrow} />
-              </a>
-              <a href={ABOUT_LINK} className="clay px-8 py-3.5 rounded-full font-semibold btn-press">
-                About kodavvy
-              </a>
+      {/* ============ INTRO (same one-screen frame as the other pages) ============ */}
+      <section className="light ac-hero flex lg:min-h-[min(100svh,820px)] px-3 pb-3 pt-22 text-[#14170F] sm:px-5 sm:pb-5 sm:pt-26" style={{ background: "#080908" }}>
+        <ClayStyles />
+        <div className="ac-clay ac-hero-panel flex w-full min-w-0 items-center">
+          <div className="mx-auto grid w-full max-w-7xl items-center gap-6 px-5 py-8 sm:px-8 md:grid-cols-2 md:gap-10 md:px-12 lg:py-5">
+            <div>
+              <span className="ac-chip ac-ink inline-block bg-[#20271A] px-4 py-2 text-sm font-bold">
+                Get in Touch Today
+              </span>
+              <h1 className="mt-5 text-3xl font-extrabold leading-[1.12] sm:text-4xl xl:text-5xl">
+                <span className="relative z-10">Let&apos;s discuss how kodavvy can</span>{" "}
+                <span className="ac-clay ac-hero-pill ac-lime">transform</span> your business.
+              </h1>
+              <p className="mt-5 max-w-xl leading-relaxed text-[#4c5442] lg:text-lg">
+                We&apos;re here to help you bring your ideas to life. Whether you need custom software,
+                mobile apps, web design or digital marketing, our team is ready to assist you.
+              </p>
+              <div className="mt-7 flex flex-wrap gap-4">
+                <a href="#contact-form" className="ac-clay ac-lime ac-btn inline-flex items-center gap-2 px-6 py-3 font-bold" style={{ borderRadius: 9999 }}>
+                  Send a message <Icon d={ICONS.arrow} />
+                </a>
+                <a href={ABOUT_LINK} className="ac-clay ac-btn px-6 py-3 font-semibold" style={{ borderRadius: 9999 }}>
+                  About kodavvy
+                </a>
+              </div>
             </div>
-          </div>
 
-          <div className="clay rounded-[3rem] p-6 sm:p-10 grid place-items-center">
-            <img src={hireuiux} alt="kodavvy team ready to help" className="w-full max-w-md h-auto" />
+            <img src={hireuiux} alt="kodavvy team ready to help" className="mx-auto h-auto max-h-56 w-auto max-w-full object-contain md:max-h-[min(56svh,460px)]" />
           </div>
         </div>
       </section>
 
       {/* ============ CONTACT (black) ============ */}
-      <section id="contact-form" className="relative py-24 scroll-mt-4 overflow-hidden">
+      <section id="contact-form" className="relative flex items-center overflow-hidden pb-12 pt-24 lg:min-h-[min(100svh,820px)] lg:pb-10">
         <div className="absolute -top-32 -left-32 w-96 h-96 rounded-full bg-[#B7F63B]/10 blur-3xl" />
-        <div className="relative max-w-7xl mx-auto px-6 grid lg:grid-cols-2 gap-14">
-          {/* Left: info */}
-          <div>
-            <h2 className="text-4xl md:text-5xl font-extrabold leading-tight">
+        <div className="relative mx-auto grid w-full max-w-6xl gap-8 px-4 sm:px-6 lg:grid-cols-2 lg:gap-10">
+          {/* Left: info. Both columns stretch, so their bottoms line up */}
+          <div className="flex min-w-0 flex-col">
+            <h2 className="text-3xl font-extrabold leading-tight xl:text-4xl">
               Let&apos;s build something great together
             </h2>
-            <p className="mt-4 text-[#A3A3A3] max-w-md">
+            <p className="mt-3 max-w-md text-[#A3A3A3]">
               Reach out anytime. Our team is always ready to turn your ideas into powerful
               digital solutions.
             </p>
 
-            <div className="mt-10 grid gap-6">
-              <div className="clay rounded-[2rem] p-6 flex gap-5">
-                <span className="clay-lime shrink-0 w-12 h-12 rounded-full grid place-items-center"><Icon d={ICONS.mail} /></span>
-                <div>
+            <div className="mt-6 grid flex-1 gap-4 sm:grid-cols-2">
+              <div className="clay flex min-w-0 flex-col rounded-3xl p-5">
+                <div className="mb-3 flex items-center gap-3">
+                  <span className="clay-lime grid h-10 w-10 shrink-0 place-items-center rounded-full"><Icon d={ICONS.mail} /></span>
                   <h3 className="text-sm text-[#A3A3A3]">Our email</h3>
-                  {EMAILS.map((m) => (
-                    <a key={m} href={`mailto:${m}`} className="block text-lg font-semibold hover:text-[#B7F63B] transition-colors">{m}</a>
-                  ))}
                 </div>
+                {EMAILS.map((m) => (
+                  <a key={m} href={`mailto:${m}`} className="block py-0.5 font-semibold hover:text-[#B7F63B] transition-colors">{m}</a>
+                ))}
               </div>
 
-              <div className="clay rounded-[2rem] p-6 flex gap-5">
-                <span className="clay-lime shrink-0 w-12 h-12 rounded-full grid place-items-center"><Icon d={ICONS.pin} /></span>
+              <div className="clay flex min-w-0 flex-col rounded-3xl p-5">
+                <div className="mb-3 flex items-center gap-3">
+                  <span className="clay-lime grid h-10 w-10 shrink-0 place-items-center rounded-full"><Icon d={ICONS.phone} /></span>
+                  <h3 className="text-sm text-[#A3A3A3]">24×7 support</h3>
+                </div>
+                {PHONES.map((p) => (
+                  <a key={p} href={telHref(p)} className="block py-0.5 font-semibold hover:text-[#B7F63B] transition-colors">{p}</a>
+                ))}
+                <a href={whatsappHref} target="_blank" rel="noopener noreferrer" className="clay-lime mt-3 inline-flex items-center gap-1.5 self-start whitespace-nowrap rounded-full px-4 py-2 text-sm font-bold btn-press">
+                  Chat on WhatsApp <Icon d={ICONS.arrow} />
+                </a>
+              </div>
+
+              <div className="clay flex min-w-0 items-center gap-4 rounded-3xl p-5 sm:col-span-2">
+                <span className="clay-lime grid h-10 w-10 shrink-0 place-items-center self-start rounded-full"><Icon d={ICONS.pin} /></span>
                 <div>
                   <h3 className="text-sm text-[#A3A3A3]">Office address</h3>
-                  <address className="not-italic text-white/90 mt-1 leading-relaxed">
+                  <address className="mt-1 text-sm not-italic leading-relaxed text-white/90">
                     {ADDRESS.map((l) => <span key={l} className="block">{l}</span>)}
                   </address>
-                  <a href={mapsHref} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 mt-3 text-sm font-semibold text-[#B7F63B] hover:underline">
+                  <a href={mapsHref} target="_blank" rel="noopener noreferrer" className="mt-2 inline-flex items-center gap-1 text-sm font-semibold text-[#B7F63B] hover:underline">
                     Get directions <Icon d={ICONS.arrow} />
-                  </a>
-                </div>
-              </div>
-
-              <div className="clay rounded-[2rem] p-6 flex gap-5">
-                <span className="clay-lime shrink-0 w-12 h-12 rounded-full grid place-items-center"><Icon d={ICONS.phone} /></span>
-                <div>
-                  <h3 className="text-sm text-[#A3A3A3]">24×7 support</h3>
-                  {PHONES.map((p) => (
-                    <a key={p} href={telHref(p)} className="block text-lg font-semibold hover:text-[#B7F63B] transition-colors">{p}</a>
-                  ))}
-                  <a href={whatsappHref} target="_blank" rel="noopener noreferrer" className="clay-lime inline-flex items-center gap-2 mt-4 px-5 py-2.5 rounded-full text-sm font-bold btn-press">
-                    Chat on WhatsApp <Icon d={ICONS.arrow} />
                   </a>
                 </div>
               </div>
             </div>
           </div>
 
-          {/* Right: form */}
-          <div className="clay rounded-[2.5rem] p-8 sm:p-10 h-max lg:sticky lg:top-8">
+          {/* Right: form. Below lg it comes first, so links to #contact-form land on it */}
+          <div className="clay order-first flex w-full min-w-0 flex-col justify-center lg:order-none rounded-[2rem] p-5 sm:p-6">
             {status === "success" ? (
-              <div className="text-center py-10" role="status">
-                <span className="clay-lime w-16 h-16 rounded-full grid place-items-center mx-auto mb-6 text-2xl font-bold">✓</span>
-                <h3 className="text-3xl font-extrabold mb-3">
+              <div className="grid min-h-96 content-center text-center" role="status">
+                <span className="clay-lime w-14 h-14 rounded-full grid place-items-center mx-auto mb-5 text-2xl font-bold">✓</span>
+                <h3 className="text-2xl font-extrabold mb-2">
                   {mode === "mailto" ? "Almost done" : "Message sent"}
                 </h3>
                 <p className="text-[#A3A3A3] max-w-sm mx-auto">
@@ -221,16 +224,17 @@ const ContactUs = () => {
                     ? "Your email app should open with the message filled in. Press send there to reach us."
                     : "Thanks for reaching out. We'll get back to you soon."}
                 </p>
-                <button onClick={reset} className="clay mt-8 px-8 py-3 rounded-full font-semibold btn-press">
+                <button onClick={reset} className="clay mx-auto mt-6 px-7 py-3 rounded-full font-semibold btn-press">
                   Send another message
                 </button>
               </div>
             ) : (
               <>
-                <h3 className="text-3xl font-extrabold mb-2">Let&apos;s talk</h3>
-                <p className="text-[#A3A3A3] mb-8">Drop us a message and we&apos;ll get back to you quickly.</p>
+                <h3 className="text-2xl font-extrabold">Let&apos;s talk</h3>
+                <p className="mb-4 mt-1 text-sm text-[#A3A3A3]">Drop us a message and we&apos;ll get back to you quickly.</p>
 
-                <form onSubmit={onSubmit} noValidate className="space-y-5">
+                <form onSubmit={onSubmit} noValidate className="space-y-3.5">
+                  <div className="grid gap-3.5 sm:grid-cols-2">
                   {field("name", "Full name", {
                     type: "text", autoComplete: "name", placeholder: "Your name",
                     value: values.name, onChange: (e) => set("name", e.target.value),
@@ -241,20 +245,21 @@ const ContactUs = () => {
                     value: values.email, onChange: (e) => set("email", e.target.value),
                     "aria-invalid": !!errors.email, "aria-describedby": errors.email ? "e-email" : undefined,
                   })}
+                  </div>
 
                   <div>
-                    <label htmlFor="f-phone" className="block text-sm text-[#A3A3A3] mb-2">Phone number</label>
+                    <label htmlFor="f-phone" className="block text-sm text-[#A3A3A3] mb-1.5">Phone number</label>
                     <div className="flex gap-3">
                       <span className="clay-inset px-4 grid place-items-center rounded-2xl text-[#A3A3A3]">+91</span>
                       <input
                         id="f-phone" type="tel" inputMode="numeric" maxLength={10} autoComplete="tel-national"
-                        placeholder="10-digit mobile number" className="field flex-1"
+                        placeholder="10-digit mobile number" className="field min-w-0 flex-1"
                         value={values.phone}
                         onChange={(e) => set("phone", e.target.value.replace(/\D/g, ""))}
                         aria-invalid={!!errors.phone} aria-describedby={errors.phone ? "e-phone" : undefined}
                       />
                     </div>
-                    {errors.phone && <p id="e-phone" role="alert" className="mt-2 text-sm text-[#ff8f7f]">{errors.phone}</p>}
+                    {errors.phone && <p id="e-phone" role="alert" className="mt-1 text-sm text-[#ff8f7f]">{errors.phone}</p>}
                   </div>
 
                   {field("message", "Your project", {
@@ -277,7 +282,7 @@ const ContactUs = () => {
                       />
                       I accept all Terms &amp; Conditions.
                     </label>
-                    {errors.terms && <p id="e-terms" role="alert" className="mt-2 text-sm text-[#ff8f7f]">{errors.terms}</p>}
+                    {errors.terms && <p id="e-terms" role="alert" className="mt-1 text-sm text-[#ff8f7f]">{errors.terms}</p>}
                   </div>
 
                   {status === "error" && (
@@ -289,7 +294,7 @@ const ContactUs = () => {
                   <button
                     type="submit"
                     disabled={status === "sending"}
-                    className="clay-lime w-full py-4 rounded-full font-bold btn-press disabled:opacity-60 disabled:cursor-wait"
+                    className="clay-lime w-full py-3 rounded-full font-bold btn-press disabled:opacity-60 disabled:cursor-wait"
                   >
                     {status === "sending" ? "Sending..." : "Send message"}
                   </button>
@@ -301,17 +306,19 @@ const ContactUs = () => {
       </section>
 
       {/* ============ WHAT HAPPENS NEXT (white) ============ */}
-      <section className="light bg-white text-[#080908] py-24">
-        <div className="max-w-7xl mx-auto px-6">
-          <h2 className="text-4xl md:text-5xl font-extrabold mb-12 max-w-xl leading-tight">
+      <section className="light bg-white text-[#080908] py-12 md:py-16">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6">
+          <h2 className="text-3xl xl:text-4xl font-extrabold mb-7 md:mb-9 leading-tight">
             What happens after you write to us
           </h2>
-          <ol className="grid md:grid-cols-3 gap-8">
+          <ol className="grid md:grid-cols-3 gap-5 lg:gap-7">
             {steps.map(([t, d], i) => (
-              <li key={t} className={`clay rounded-[2rem] p-8 ${i === 1 ? "md:translate-y-6" : ""}`}>
-                <span className="clay-lime w-12 h-12 rounded-full grid place-items-center font-extrabold mb-5">{i + 1}</span>
-                <h3 className="text-xl font-bold mb-2">{t}</h3>
-                <p className="text-[#5c6057] leading-relaxed">{d}</p>
+              <li key={t} className="clay flex gap-4 rounded-3xl p-5 md:flex-col lg:p-6">
+                <span className="clay-lime w-11 h-11 shrink-0 rounded-full grid place-items-center font-extrabold">{i + 1}</span>
+                <div>
+                  <h3 className="text-lg font-bold mb-1">{t}</h3>
+                  <p className="text-[#5c6057] leading-relaxed">{d}</p>
+                </div>
               </li>
             ))}
           </ol>
@@ -362,7 +369,7 @@ const ContactUs = () => {
           background: #0f110e;
           color: #fff;
           border-radius: 1rem;
-          padding: .9rem 1.1rem;
+          padding: .6rem 1rem;
           box-shadow: inset 6px 6px 12px rgba(0,0,0,.7), inset -4px -4px 10px rgba(255,255,255,.04);
           border: 2px solid transparent;
           outline: none;
@@ -371,7 +378,7 @@ const ContactUs = () => {
         .field::placeholder { color: #A3A3A3; opacity: .7; }
         .field:focus { border-color: #B7F63B; }
         .field[aria-invalid="true"] { border-color: #ff8f7f; }
-        textarea.field { resize: vertical; min-height: 7rem; }
+        textarea.field { resize: vertical; min-height: 5.5rem; }
 
         .btn-press { transition: transform .2s; }
         .btn-press:hover { transform: translateY(-3px); }

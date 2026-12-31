@@ -11,7 +11,7 @@ const faqs = [
       "SEM means promoting your website through paid search ads on platforms like Google Ads and Bing Ads. Your ads appear when people search for your products or services, so you get visitors who are already looking to buy, and you can start seeing results within days.",
   },
   {
-    question: "How does Apptus Technology get more from my Google Ads budget?",
+    question: "How does Kodavvy get more from my Google Ads budget?",
     answer:
       "We start with keyword research, then write clear ad copy, manage bids and test different ads against each other. We track clicks, leads and cost per lead, and move budget to what works so you pay less for each result.",
   },
@@ -70,7 +70,7 @@ export default function SemFaqSection() {
               <p className="font-semibold">How soon will I see results from SEO?</p>
             </div>
             <div className="faq-lime rounded-[1.5rem] rounded-br-md px-5 py-4 max-w-[85%] ml-auto">
-              <p className="text-sm text-[#080908]/70 mb-1">Apptus team</p>
+              <p className="text-sm text-[#080908]/70 mb-1">Kodavvy team</p>
               <p className="font-semibold">Most websites improve in 3 to 6 months, and you get a monthly report.</p>
             </div>
           </div>

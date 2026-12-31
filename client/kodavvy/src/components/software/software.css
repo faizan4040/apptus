@@ -3,9 +3,13 @@
 .mob .soft-flow { background: linear-gradient(90deg, transparent, #b7f63b, transparent); background-size: 50% 100%; background-repeat: no-repeat; animation: soft-flow 2s linear infinite; }
 @keyframes soft-flow { from { background-position: -100% 0; } to { background-position: 200% 0; } }
 @media (prefers-reduced-motion: reduce) { .mob .soft-scan, .mob .soft-flow { animation: none; } }
-/* Hero: the card fills the screen under the navbar */
+/* Hero: pale clay card on black, one screen high */
+.mob .soft-hero-sec { background: #fff; }
+.mob .soft-hero-sec .ac-hero-pill { padding-bottom: .1em; }
+.mob .soft-hero-sec .clay-inset { box-shadow: 5px 6px 14px rgba(20,23,15,.22), inset 4px 4px 9px rgba(255,255,255,.08), inset -5px -5px 10px rgba(0,0,0,.5); }
+.mob .soft-hero-sec .soft-win :is(button, a):focus-visible { outline-color: #b7f63b; }
 .mob .soft-win { height: 560px; }
-@media (min-width: 1024px) { .mob .soft-win { height: clamp(500px, calc(100svh - 224px), 760px); } }
+@media (min-width: 1024px) { .mob .soft-win { height: clamp(480px, calc(100svh - 166px), 640px); } }
 @media (min-width: 1500px) and (min-height: 850px) {
   .mob .soft-hero h1 { font-size: 3.75rem; line-height: 1.12; }
   .mob .soft-hero h1 + p { font-size: 1.0625rem; }

@@ -12,3 +12,8 @@
   .ecom-fill, .ecom-dialog[open] { animation: none; }
   .ecom-platform, .ecom-platform-row { transition: none; }
 }
+/* Hero: pale clay card on black, one screen high */
+.ac-hero.ecom-hero { background: #f9fafc; }
+.ecom-hero .ac-hero-panel .ac-hero-pill { padding-bottom: .1em; }
+.ecom-stage { height: 400px; }
+@media (min-width: 1024px) { .ecom-stage { height: clamp(430px, calc(100svh - 210px), 580px); } }

@@ -10,6 +10,8 @@ import {
   FaCloud,
   FaShoppingCart,
 } from "react-icons/fa";
+import faizanPhoto from "../assets/images/team/faizan-saifi.webp";
+import shahwazPhoto from "../assets/images/team/shahwaz-saifi.webp";
 
 /* ------------------------------------------------------------------ */
 /*  DATA                                                               */
@@ -38,8 +40,8 @@ const points = [
 ];
 
 const founders = [
-  { name: "Shahwaz Saifi", role: "Founder & CEO", initials: "SS" },
-  { name: "Faizan Saifi", role: "Co-Founder", initials: "FS" },
+  { name: "Shahwaz Saifi", role: "Founder & CEO", photo: shahwazPhoto },
+  { name: "Faizan Saifi", role: "Co-Founder", photo: faizanPhoto },
 ];
 
 const viewport = { once: true, amount: 0.2 };
@@ -241,9 +243,7 @@ const Aboutus = () => {
             <div className="mt-8 grid gap-5 sm:grid-cols-2">
               {founders.map((f) => (
                 <div key={f.name} className="ab-tile flex items-center gap-4 p-4">
-                  <div className="ab-ball grid h-14 w-14 shrink-0 place-items-center text-lg font-extrabold">
-                    {f.initials}
-                  </div>
+                  <img src={f.photo} alt="" loading="lazy" className="h-16 w-16 shrink-0 rounded-full object-cover object-top ring-2 ring-[#B7F63B]" />
                   <div className="min-w-0">
                     <p className="truncate font-bold leading-tight text-white">{f.name}</p>
                     <p className="mt-1 text-xs font-semibold uppercase tracking-wide text-[#B7F63B]">

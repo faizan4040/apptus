@@ -193,7 +193,7 @@ const Smo = () => {
                 Social media profiles people want to follow
               </h2>
               <p className="text-[#A3A3A3] mb-6 leading-relaxed">
-                At Apptus Technology we turn ordinary profiles into engaging, well-organized
+                At Kodavvy we turn ordinary profiles into engaging, well-organized
                 pages: strong visuals, a clear message and a strategy behind every post.
               </p>
               <a href="#services" className="clay-lime inline-flex items-center gap-2 px-7 py-3 rounded-full font-bold btn-press">

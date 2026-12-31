@@ -83,7 +83,13 @@
 .mob .ph-art { background: radial-gradient(circle at 80% 15%, rgba(255,255,255,.55), transparent 42%), linear-gradient(140deg, #B7F63B, #86bd1c); color: #080908; }
 .mob .ph-art.alt { background: radial-gradient(circle at 80% 15%, rgba(183,246,59,.42), transparent 48%), #262b21; color: #B7F63B; }
 
-.mob .hero-ph { height: clamp(500px, calc(100svh - 190px), 660px); }
+/* Hero: pale clay card on black, one screen high (same frame as the About and Web heroes) */
+.mob .hero-ph { height: clamp(484px, calc(100svh - 166px), 654px); }
+.mob .mob-hero { background: #080908; } /* same as the section below, so the rounded corners do not show */
+.mob .mob-hero .ac-hero-pill { padding-bottom: .1em; }
+.mob .mob-hero .clay-round { box-shadow: 5px 6px 12px rgba(20,23,15,.28), inset 2px 2px 4px rgba(255,255,255,.12); }
+.mob .mob-hero .clay-inset { box-shadow: 5px 6px 14px rgba(20,23,15,.22), inset 4px 4px 9px rgba(255,255,255,.08), inset -5px -5px 10px rgba(0,0,0,.5); }
+.mob .mob-hero .hero-ph { box-shadow: 0 0 0 2px #454a41, 0 14px 30px rgba(20,23,15,.35), inset 0 0 6px 2px #000; }
 @media (max-width: 359px) { .mob .ph { zoom: .82; } }
 .mob .duo { display: flex; justify-content: center; }
 @media (max-width: 639px) { .mob .duo.two { zoom: .54; } }

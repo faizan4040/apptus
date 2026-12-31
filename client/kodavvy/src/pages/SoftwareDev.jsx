@@ -20,7 +20,7 @@ export default function SoftwareDev() {
   const set = (change) => setDream((d) => ({ ...d, ...change }));
   const name = dream.name.trim() || "Your Company";
   return (
-    <div className="mob overflow-x-clip bg-white pt-28 text-[#080908]">
+    <div className="mob overflow-x-clip bg-white text-[#080908]">
       <Hero dream={dream} set={set} />
       <Showcase id="saas" items={saas} demos={saasDemos} name={name}
         head={{ badge: "SaaS projects", before: "SaaS Products", mark: "People Pay For", after: "Every Month", desc: "Sign-ups, plans, billing and teams: the parts every SaaS needs. Use each one yourself." }} />

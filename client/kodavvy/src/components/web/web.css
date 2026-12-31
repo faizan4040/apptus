@@ -16,7 +16,11 @@
 .mob .s-scroll { scrollbar-width: thin; scrollbar-color: #5c6057 transparent; }
 
 .mob .win { background: #1A1D18; border-radius: 1.6rem; overflow: hidden; display: flex; flex-direction: column; box-shadow: 0 0 0 1px #3a4034, 0 28px 55px rgba(0,0,0,.5), 0 0 70px rgba(183,246,59,.12), inset 0 2px 3px rgba(255,255,255,.12); }
-.mob .hero-win { height: clamp(390px, calc(100svh - 330px), 560px); }
+/* Hero: pale clay panel on black, one screen high (same frame as the About hero) */
+.mob .hero-win { height: clamp(390px, calc(100svh - 228px), 560px); }
+@media (max-width: 1023px) { .mob .hero-win { height: clamp(390px, calc(100svh - 330px), 560px); } }
+.mob .web-hero { background: #fff; }
+.mob .web-hero .ac-hero-pill { padding-bottom: .1em; }
 @media (max-width: 639px) { .mob .hero-win { height: 520px; } }
 
 /* The room of the 3D tour */

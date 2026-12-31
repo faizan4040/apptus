@@ -8,7 +8,7 @@ export default function Head({ badge, before, mark, after, desc, dark }) {
       <h2 className="text-3xl font-extrabold leading-tight sm:text-5xl">
         {before} <span className={dark ? "text-[#B7F63B]" : "box-decoration-clone rounded-xl bg-[#B7F63B] px-3"}>{mark}</span> {after}
       </h2>
-      {desc && <p className={`mx-auto mt-5 max-w-3xl text-lg leading-relaxed ${dark ? "text-[#A3A3A3]" : "text-[#5c6057]"}`}>{desc}</p>}
+      {desc && <p className={`mx-auto mt-5 max-w-3xl text-balance text-lg leading-relaxed ${dark ? "text-[#A3A3A3]" : "text-[#5c6057]"}`}>{desc}</p>}
     </Reveal>
   );
 }

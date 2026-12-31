@@ -6,6 +6,8 @@ import {
 } from "lucide-react";
 import { ClayStyles, Rise } from "../components/Clay";
 import RoadTimeline from "../components/RoadTimeline";
+import faizanPhoto from "../assets/images/team/faizan-saifi.webp";
+import shahwazPhoto from "../assets/images/team/shahwaz-saifi.webp";
 
 // ── Nav ──
 function Navbar() {
@@ -27,8 +29,8 @@ function Hero() {
   const photo = "https://images.unsplash.com/photo-1522071820081-009f0129c71c?w=1600&q=80";
   const intro = "We design exceptional brands, products, web apps, mobile apps, websites for startups and enterprises — turning complex ideas into powerful digital products.";
   return (
-    <section className="ac-hero flex min-h-svh px-3 pb-3 pt-24 text-[#14170F] sm:px-5 sm:pb-5 sm:pt-28">
-      <div className="ac-clay ac-hero-panel relative flex w-full items-center">
+    <section className="ac-hero flex min-h-[min(100svh,820px)] px-3 pb-3 pt-22 text-[#14170F] sm:px-5 sm:pb-5 sm:pt-26">
+      <div className="ac-clay ac-hero-panel relative flex w-full md:items-center">
         {/* Team photo: right side of the panel (on phones it sits under the text) */}
         <div className="ac-hero-photo absolute inset-y-4 right-4 hidden w-[38%] overflow-hidden md:block xl:w-[44%]">
           <img src={photo} alt="Our team working together around a table" className="h-full w-full object-cover object-[62%_50%]" />
@@ -39,7 +41,7 @@ function Hero() {
         <span aria-hidden="true" className="ac-clay ac-ball ac-lime ac-float absolute bottom-[23%] right-[35.5%] hidden h-12 w-12 xl:block" style={{ animationDelay: "-2.5s" }} />
 
         {/* Rotating badge */}
-        <div className="ac-clay ac-ball ac-ink absolute right-5 top-5 z-20 h-28 w-28 sm:right-8 sm:top-8 xl:right-10 xl:top-10 xl:h-36 xl:w-36">
+        <div className="ac-clay ac-ball ac-ink absolute right-4 top-4 z-20 h-24 w-24 sm:right-8 sm:top-8 xl:right-10 xl:top-10 xl:h-36 xl:w-36">
           <svg viewBox="0 0 120 120" className="ac-spin h-full w-full" role="img" aria-label="Since 2025, leading digital agency">
             <defs>
               <path id="hero-badge-ring" d="M60,60 m-43,0 a43,43 0 1,1 86,0 a43,43 0 1,1 -86,0" />
@@ -55,27 +57,27 @@ function Hero() {
           </span>
         </div>
 
-        <div className="relative z-10 mx-auto w-full max-w-7xl px-5 pb-5 pt-14 sm:px-8 sm:py-16">
+        <div className="relative z-10 mx-auto flex w-full max-w-7xl flex-col px-4 pb-4 pt-7 sm:px-8 sm:py-[min(4svh,2rem)] md:block">
           <Rise>
-            <p className="ac-clay ac-chip ac-sage mb-9 inline-block px-5 py-2.5 text-xs font-bold uppercase tracking-[0.16em] sm:text-sm">Company Profile</p>
+            <p className="ac-clay ac-chip ac-sage mb-[min(3svh,1.5rem)] inline-block px-5 py-2.5 text-xs font-bold uppercase tracking-[0.16em] sm:text-sm">Company Profile</p>
           </Rise>
 
           <Rise delay={0.1}>
-            <h1 className="text-5xl font-black leading-[1.05] sm:text-6xl md:text-6xl lg:text-7xl xl:text-8xl">
+            <h1 className="text-[clamp(2.4rem,min(12vw,7svh),4rem)] font-black leading-[1.05] md:text-[clamp(2.5rem,min(6.4vw,11svh),6rem)]">
               Creating{" "}
               <span className="ac-clay ac-hero-pill ac-lime mt-2 lg:mt-0">brands</span>
-              <span className="mt-4 flex items-center gap-8">
+              <span className="mt-[min(2svh,1rem)] flex items-center gap-8">
                 <span className="shrink-0">and digital</span>
-                <span className="ac-clay ac-hero-note hidden max-w-sm p-6 text-sm font-normal leading-relaxed text-[#3A4330] md:block lg:text-base">{intro}</span>
+                <span className="ac-clay ac-hero-note hidden max-w-md px-6 py-4 text-sm font-normal leading-relaxed text-[#3A4330] md:block xl:[@media(min-height:760px)]:text-base">{intro}</span>
               </span>
-              <span className="ac-clay ac-hero-pill ac-lime mt-4">solutions</span>
+              <span className="ac-clay ac-hero-pill ac-lime mt-[min(2svh,1rem)]">solutions</span>
             </h1>
 
-            <p className="mt-8 max-w-md text-base leading-relaxed text-[#48523A] md:hidden">{intro}</p>
+            <p className="mt-[min(2.5svh,1.25rem)] max-w-md text-base leading-relaxed text-[#48523A] md:hidden">{intro}</p>
           </Rise>
 
-          <div className="ac-hero-photo mt-8 overflow-hidden md:hidden">
-            <img src={photo} alt="Our team working together around a table" className="h-56 w-full object-cover sm:h-80" />
+          <div className="ac-hero-photo relative mt-5 min-h-28 grow overflow-hidden md:hidden">
+            <img src={photo} alt="Our team working together around a table" className="absolute inset-0 h-full w-full object-cover" />
           </div>
         </div>
       </div>
@@ -226,24 +228,28 @@ function Services() {
 // ── STORY ──
 function StorySection() {
   return (
-    <section className="px-3 py-16 sm:px-6 md:py-24">
-      <Rise className="mx-auto max-w-7xl">
-        <div className="ac-clay ac-ink grid items-center gap-10 p-5 sm:p-8 lg:grid-cols-[1fr_1.15fr] lg:gap-16 lg:p-10">
-          <div className="ac-clay ac-flat ac-lime p-3 sm:p-4">
-            <img src="https://images.unsplash.com/photo-1573497019940-1c28c88b4f3e?w=800&q=80" alt="A client conversation in the office" loading="lazy" className="h-72 w-full rounded-[26px] object-cover sm:h-104 lg:h-140" />
-          </div>
-          <div className="px-2 pb-6 sm:px-4 lg:py-8 lg:pr-8">
-            <h2 className="ac-h2">Inspiration Behind <span className="text-[#B7F63B]">kodavvy Technologies</span></h2>
-            <p className="mt-8 max-w-[58ch] text-lg leading-relaxed text-white md:text-xl">
+    <section className="px-3 py-14 sm:px-6 md:py-16">
+      <Rise className="mx-auto max-w-6xl">
+        <div className="ac-clay ac-ink grid items-center gap-7 p-4 sm:p-6 md:grid-cols-[auto_1fr] md:gap-8 lg:gap-12">
+          <figure className="ac-clay ac-flat ac-lime mx-auto w-full max-w-[17rem] p-3 text-[#14170F] md:w-64 lg:w-[clamp(17rem,calc((100svh-17rem)*.8),23rem)] lg:max-w-none">
+            <img src={faizanPhoto} alt="Faizan Saifi, Co-Founder of kodavvy Technologies" width="1023" height="1152" loading="lazy" className="h-auto w-full rounded-[26px]" />
+            <figcaption className="px-3 pb-1 pt-3">
+              <span className="block text-xl font-black tracking-tight">Faizan Saifi</span>
+              <span className="block text-[15px] font-bold">Co-Founder</span>
+            </figcaption>
+          </figure>
+          <div className="px-2 pb-4 md:py-2 lg:pr-6">
+            <h2 className="ac-h2" style={{ fontSize: "clamp(1.9rem, 3.4vw, 2.9rem)" }}>Inspiration Behind <span className="text-[#B7F63B]">kodavvy Technologies</span></h2>
+            <p className="mt-5 max-w-[58ch] text-[17px] leading-relaxed text-white lg:text-lg">
               kodavvy was founded to solve real-world business problems using intelligent technology. The vision was to build a company that blends innovation, originality, and reliability.
             </p>
-            <p className="mt-5 max-w-[62ch] leading-relaxed text-[#B9C4A8]">
+            <p className="mt-4 max-w-[62ch] text-[15px] leading-relaxed text-[#B9C4A8]">
               Many companies struggle with daily operational challenges and inefficient systems. kodavvy believes technology can provide simple yet powerful solutions to enhance productivity.
             </p>
-            <p className="mt-4 max-w-[62ch] leading-relaxed text-[#B9C4A8]">
+            <p className="mt-3 max-w-[62ch] text-[15px] leading-relaxed text-[#B9C4A8]">
               By developing AI-enabled platforms and enterprise software, kodavvy is committed to creating transformative digital ecosystems that drive measurable results.
             </p>
-            <Link to="/portfolio" className="ac-clay ac-chip ac-flat ac-btn ac-lime mt-9 inline-flex items-center gap-3 px-8 py-4 font-bold text-[#14170F]">
+            <Link to="/portfolio" className="ac-clay ac-chip ac-flat ac-btn ac-lime mt-6 inline-flex items-center gap-3 px-7 py-3.5 font-bold text-[#14170F]">
               See our work <ArrowRight className="h-5 w-5" aria-hidden="true" />
             </Link>
           </div>
@@ -308,8 +314,8 @@ function Values() {
 // ── TEAM ──
 // To show a real photo, import it and set `photo`. To show social icons, fill `linkedin` / `email`.
 const TEAM = [
-  { name: "Faizan Saifi", role: "Co-Founder", about: "Turns ideas into working products, from the first screen to the final release.", look: "glasses", tone: "ac-mint", clay: ["#F2FFF6", "#8FCBA6", "#4E8A66"], photo: null, linkedin: "", email: "" },
-  { name: "Shahwaz Saifi", role: "Founder & CEO", about: "Sets the direction for kodavvy and stays close to every client we work with.", look: "tie", tone: "ac-lime", clay: ["#FBFFE9", "#D3E6A2", "#8CA653"], photo: null, linkedin: "", email: "", lead: true },
+  { name: "Faizan Saifi", role: "Co-Founder", about: "Turns ideas into working products, from the first screen to the final release.", look: "glasses", tone: "ac-mint", clay: ["#F2FFF6", "#8FCBA6", "#4E8A66"], photo: faizanPhoto, linkedin: "", email: "" },
+  { name: "Shahwaz Saifi", role: "Founder & CEO", about: "Sets the direction for kodavvy and stays close to every client we work with.", look: "tie", tone: "ac-lime", clay: ["#FBFFE9", "#D3E6A2", "#8CA653"], photo: shahwazPhoto, linkedin: "", email: "", lead: true },
   // TODO: replace with the third member's real name and role
   { name: "Team Member", role: "Tech Expert", about: "Builds and maintains the systems that keep our clients' products running.", look: "headset", tone: "ac-butter", clay: ["#FFFEF0", "#E8D67C", "#A8923A"], photo: null, linkedin: "", email: "" },
 ];
@@ -372,13 +378,13 @@ function Team() {
           </p>
         </Rise>
 
-        <div className="mt-14 grid items-start gap-9 md:grid-cols-3 md:gap-6 lg:gap-9">
+        <div className="mt-14 grid gap-9 md:grid-cols-3 md:gap-6 lg:gap-9">
           {TEAM.map((m, i) => (
-            <Rise key={m.name} delay={i * 0.12} className={m.lead ? "order-first md:order-none" : "md:pt-16"}>
-              <article className={`ac-clay ac-lift ${m.lead ? "ac-ink" : ""} p-4 text-center`}>
-                <div className={`ac-clay ${m.lead ? "ac-flat" : ""} ${m.tone} relative overflow-hidden ${m.lead ? "h-80 md:h-72 lg:h-88" : "h-72 md:h-60 lg:h-72"}`}>
+            <Rise key={m.name} delay={i * 0.12} className={m.lead ? "order-first md:order-none" : "md:pt-10"}>
+              <article className={`ac-clay ac-lift ${m.lead ? "ac-ink flex h-full flex-col" : ""} p-4 text-center`}>
+                <div className={`ac-clay ${m.lead ? "ac-flat" : ""} ${m.tone} relative aspect-[1023/1152] overflow-hidden ${m.lead ? "md:aspect-auto md:flex-1" : ""}`}>
                   {m.photo
-                    ? <img src={m.photo} alt={m.name} loading="lazy" className="h-full w-full object-cover" />
+                    ? <img src={m.photo} alt={m.name} loading="lazy" className="absolute inset-0 h-full w-full object-cover object-top" />
                     : <ClayFigure look={m.look} clay={m.clay} />}
                 </div>
                 <div className="px-3 pb-5 pt-7">

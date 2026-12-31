@@ -18,7 +18,7 @@ export default function Webapps() {
   const [dream, setDream] = useState(start);
   const set = (change) => setDream((d) => ({ ...d, ...change }));
   return (
-    <div className="mob overflow-x-hidden bg-white pt-28 text-[#080908]">
+    <div className="mob overflow-x-hidden bg-white text-[#080908]">
       <Hero dream={dream} set={set} />
       <Stack dream={dream} />
       <Solutions dream={dream} />
